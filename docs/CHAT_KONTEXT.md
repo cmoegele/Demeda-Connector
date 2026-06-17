@@ -4,6 +4,12 @@ Kurzprotokoll für Folge-Chats: Was wurde geändert, warum, offene Punkte.
 
 ## Protokoll
 
+### 2026-06-17 — GitHub: cmoegele/Demeda-Connector veröffentlicht
+
+- **Remote:** https://github.com/cmoegele/Demeda-Connector
+- **Branch:** `main`, Initial-Commit gepusht
+- **README/INSTALLATION:** Clone-URLs aktualisiert
+
 ### 2026-06-17 — GitHub-Vorbereitung: Demeda-Connector
 
 - **Ziel:** Repo „Demeda-Connector“ mit README, Stud.IP-Setup, Git-Initialisierung

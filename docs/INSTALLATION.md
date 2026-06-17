@@ -20,7 +20,7 @@ Konfiguration: `deploy/studip-test-network.conf`
 
 ```bash
 sudo mkdir -p /opt/demeda
-sudo git clone https://github.com/<ORG>/Demeda-Connector.git /opt/demeda/Demeda-Connector
+sudo git clone https://github.com/cmoegele/Demeda-Connector.git /opt/demeda/Demeda-Connector
 sudo chown -R "$USER":www-data /opt/demeda/Demeda-Connector
 ```
 

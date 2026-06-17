@@ -27,7 +27,7 @@ Basis: [Moses-Connector](https://github.com/uniol-development/MosesConnector) v1
 ## Schnellinstallation
 
 ```bash
-git clone https://github.com/<ORG>/Demeda-Connector.git
+git clone https://github.com/cmoegele/Demeda-Connector.git
 cd Demeda-Connector
 
 # Umgebungsvariablen (Beispiel)

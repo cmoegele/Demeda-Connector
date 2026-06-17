@@ -34,7 +34,7 @@ git init
 git add .
 git commit -m "Initial commit: Demeda-Connector"
 git branch -M main
-git remote add origin git@github.com:<ORG>/Demeda-Connector.git
+git remote add origin git@github.com:cmoegele/Demeda-Connector.git
 git push -u origin main
 ```
 
