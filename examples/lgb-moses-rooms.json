@@ -1,0 +1,28 @@
+{
+  "buildings": [
+    {
+      "id": 4711,
+      "name": "Lehrgebäude",
+      "langname": "Lehrgebäude (LGB)",
+      "campusEid": "uol"
+    }
+  ],
+  "rooms": [
+    {"id": 10001, "gebaeudeId": 4711, "name": "großer Hörsaal LGB", "anzahlPlaetze": 190},
+    {"id": 10002, "gebaeudeId": 4711, "name": "Hörsaal 3 LGB (01.026/01.027)", "anzahlPlaetze": 85},
+    {"id": 10003, "gebaeudeId": 4711, "name": "Hörsaal 4 LGB (01.029/01.030)", "anzahlPlaetze": 85},
+    {"id": 10004, "gebaeudeId": 4711, "name": "01.001", "anzahlPlaetze": 12},
+    {"id": 10005, "gebaeudeId": 4711, "name": "01.002", "anzahlPlaetze": 12},
+    {"id": 10006, "gebaeudeId": 4711, "name": "01.003", "anzahlPlaetze": 12},
+    {"id": 10007, "gebaeudeId": 4711, "name": "01.004", "anzahlPlaetze": 12},
+    {"id": 10008, "gebaeudeId": 4711, "name": "01.005", "anzahlPlaetze": 12},
+    {"id": 10009, "gebaeudeId": 4711, "name": "01.006", "anzahlPlaetze": 12},
+    {"id": 10010, "gebaeudeId": 4711, "name": "01.007", "anzahlPlaetze": 12},
+    {"id": 10011, "gebaeudeId": 4711, "name": "01.008", "anzahlPlaetze": 12},
+    {"id": 10012, "gebaeudeId": 4711, "name": "01.010", "anzahlPlaetze": 12},
+    {"id": 10013, "gebaeudeId": 4711, "name": "01.011", "anzahlPlaetze": 12},
+    {"id": 10014, "gebaeudeId": 4711, "name": "01.014", "anzahlPlaetze": 12},
+    {"id": 10015, "gebaeudeId": 4711, "name": "01.015", "anzahlPlaetze": 13},
+    {"id": 10016, "gebaeudeId": 4711, "name": "01.016", "anzahlPlaetze": 13}
+  ]
+}

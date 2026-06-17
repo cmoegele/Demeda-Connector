@@ -1,0 +1,38 @@
+# Secrets & lokale Konfiguration
+.env
+.env.*
+*.local
+
+# Stud.IP / System
+vendor/
+node_modules/
+composer.lock
+package-lock.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & Cache
+*.log
+cache/
+tmp/
+
+# Große Exporte (lokal ablegen, nicht ins Repo)
+Moses-export-*.csv
+Moses_Gebaude_Raum.txt
+
+# Build / Release-Artefakte
+assets/style.css
+assets/style.css.map
+dist/
+*.zip
+
+# Cursor / Agent (optional)
+.cursor/

@@ -1,0 +1,2088 @@
+<?xml version="1.0"?>
+
+<xs:schema version="1.0"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="https://www.mathplan.de/moses/xsd/default"
+           targetNamespace="https://www.mathplan.de/moses/xsd/default"
+           elementFormDefault="qualified">
+
+    <!-- ======================================================================= -->
+    <!--                             Grundstruktur                               -->
+    <!-- ======================================================================= -->
+
+    <xs:element name="import" type="MImport"></xs:element>
+
+    <xs:complexType name="MImport">
+        <xs:sequence>
+            <xs:element name="list" type="MList" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="execute" type="xs:boolean" default="false"/>
+        <xs:attribute name="asyncJobId" type="xs:string"/>
+    </xs:complexType>
+
+    <xs:complexType name="MList">
+        <xs:choice>
+            <xs:element name="organisationseinheittyp" type="MOrganisationseinheittyp" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="organisationseinheit" type="MOrganisationseinheit" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="personengruppeoerechte" type="MPersonengruppeOERechte" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="personengruppeklausurplanungoerechte" type="MPersonengruppeKlausurplanungOERechte"
+                        minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="personengruppeklausurkoordinationoerechte"
+                        type="MPersonengruppeKlausurkoordinationOERechte" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="personengruppeklausurplanungfachschaftrechte"
+                        type="MPersonengruppeKlausurplanungFachschaftRechte" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="personengruppekursrechte" type="MPersonengruppeKursrechte" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="person" type="MPerson" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="titel" type="MTitel" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="lehrformat" type="MLehrformat" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="qualifikation" type="MQualifikation" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="kurs" type="MKurs" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="lvvorlage" type="MLvVorlage" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="lehrveranstaltung" type="MLehrveranstaltung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="lv" type="MLv" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="termingruppe" type="MTermingruppe" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="termin" type="MTermin" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="raumpraeferenz" type="MRaumpraeferenz" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="terminplanungsperrzeit" type="MTerminplanungSperrzeit" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="terminplanungwunschtermin" type="MTerminplanungWunschtermin" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="dauer" type="MDauer" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="campus" type="MCampus" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="campusdistanz" type="MCampusDistanz" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="gebaeude" type="MGebaeude" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="raum" type="MRaum" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="raumgruppe" type="MRaumgruppe" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="roomspacinginfo" type="MRoomSpacingInfo" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="spacingtype" type="MSpacingType" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="raumtyp" type="MRaumtyp" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="raumausstattung" type="MRaumausstattung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="raumfreitextfeld" type="MRaumFreitextfeld" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="raumfreitextfeldkey" type="MRaumFreitextfeldKey" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="studiengang" type="MStudiengang" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="studiengangart" type="MStudiengangart" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="stupo" type="MStupo" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="stupokombination" type="MStupokombination" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="vertiefungsrichtung" type="MVertiefungsrichtung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="kursgruppe" type="MKursgruppe" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="gruppe" type="MGruppe" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="verlaufsplanzuordnung" type="MVerlaufsplanzuordnung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="fachsemestereintrag" type="MFachsemestereintrag" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="semester" type="MSemester" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="ferien" type="MFerien" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="raumbelegung" type="MRaumbelegung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="klausurplanung" type="MKlausurplanung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="klausurplanungperiode" type="MKlausurplanungperiode" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="klausurplanungzeitraum" type="MKlausurplanungzeitraum" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="modul" type="MModul" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="modulversion" type="MModulversion" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="modulbeschreibung" type="MModulbeschreibung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="modulbestandteilgruppe" type="MModulversionBestandteilGruppe" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="modulbestandteil" type="MModulversionBestandteil" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="modultitel" type="MModulbeschreibungTitel" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="modulpruefung" type="MModulPruefung" minOccurs="0" maxOccurs="unbounded"/>
+            <!--<xs:element name="studiengangsstruktur" type="MStudiengangsstruktur" minOccurs="0" maxOccurs="unbounded"/>-->
+            <xs:element name="studiengangsbereich" type="MStudiengangsbereich" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="studiengangszuordnung" type="MStudiengangszuordnung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="lehrleistungsollwert" type="MLehrleistungSollwert" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="dozentensemesterwunsch" type="MDozentenSemesterWunsch" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="dozentensemesterwunschtermin" type="MDozentenSemesterWunschTermin" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <!-- ******************** Entities fuer den MSM 2.0 ******************** -->
+            <xs:element name="mpl_studium" type="MMplStudium" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_einschreibestatus" type="MMplEinschreibestatus" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_po_modul" type="MMplPoModul" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_po_modulberechtigung" type="MMplPoModulBerechtigung" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="mpl_studienordnung" type="MMplStudienordnung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_fachsemester" type="MMplFachsemester" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_fachsemestersemestereintrag" type="MMplFachsemesterSemesterEintrag" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="mpl_fachsemestermoduleintrag" type="MMplFachsemesterModulEintrag" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="mpl_modul" type="MMplModul" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_submodul" type="MMplSubmodul" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_modullvvorlageeintrag" type="MMplModulLvVorlageEintrag" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="mpl_lv_vorlage" type="MMplLvVorlage" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_lv_planung" type="MMplLvPlanung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_lv_gruppe" type="MMplLvGruppe" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_lv_einheit" type="MMplLvEinheit" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_lv" type="MMplLv" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_lv_raumpraeferenz" type="MMplLvRaumpraeferenz" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_lehrformat" type="MMplLehrformat" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_fach" type="MMplFach" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="mpl_lv_einrichtungsplanung" type="MMplLvEinrichtungsplanung" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="mpl_einrichtung" type="MMplEinrichtung" minOccurs="0" maxOccurs="unbounded"/>
+            <!-- ******************** VPL Abfolgebedingungen ******************** -->
+            <xs:element name="vpl_paar_terminplanung_constraint" type="MVplPaarTerminplanungConstraint" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="vpl_menge_terminplanung_constraint" type="MVplMengeTerminplanungConstraint" minOccurs="0"
+                        maxOccurs="unbounded"/>
+            <xs:element name="cal_planung" type="MCalPlanung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="cal_terminplanung" type="MCalTerminplanung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="cal_betreuungsplanung" type="MCalBetreuungsplanung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="cal_veranstaltung" type="MCalVeranstaltung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="buchungsgruppe" type="MBuchungsgruppe" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="buchung" type="MBuchung" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="buchungProto" type="MBuchungProto" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="buchungBetreuung" type="MBuchungBetreuung" minOccurs="0" maxOccurs="unbounded"/>
+            <!-- ******************** Kundenspezfika, die nicht ueber Proxies geloest werden koennen ******************** -->
+            <xs:element name="llp_termin" type="LlpTermin" minOccurs="0" maxOccurs="unbounded"/>
+            <!-- ******************** BIRD-Spezifika ******************** -->
+            <xs:element name="bird_academy" type="MBirdAcademy" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="bird_program" type="MBirdProgram" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="bird_module" type="MBirdModule" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="bird_course" type="MBirdCourse" minOccurs="0" maxOccurs="unbounded"/>
+            <!-- ******************** PUSH-Modification ******************** -->
+            <xs:element name="modification" type="MModification" minOccurs="0" maxOccurs="1"/>
+        </xs:choice>
+        <xs:attribute name="type" type="MType" use="required"/>
+        <xs:attribute name="context" type="MContext"/>
+        <xs:attribute name="mode" type="MMode"/>
+        <xs:attribute name="semesterFilter" type="xs:string"/>
+        <xs:attribute name="order" type="ordertype" default="1000"/>
+    </xs:complexType>
+
+    <xs:simpleType name="ordertype">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]*"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MContext" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-zA-Z0-9]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MMode" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="add"/>
+            <xs:enumeration value="sync"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MId">
+        <xs:restriction base="xs:string">
+            <!-- Keine Pipe-Zeichen und keine führenden/nachgestellten Whitespaces -->
+            <xs:pattern value="[^\s|]|[^\s|][^|]*[^\s|]"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MType" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="organisationseinheittyp"/>
+            <xs:enumeration value="organisationseinheit"/>
+            <xs:enumeration value="personengruppeoerechte"/>
+            <xs:enumeration value="personengruppekursrechte"/>
+            <xs:enumeration value="personengruppeklausurplanungoerechte"/>
+            <xs:enumeration value="personengruppeklausurkoordinationoerechte"/>
+            <xs:enumeration value="personengruppeklausurplanungfachschaftrechte"/>
+            <xs:enumeration value="person"/>
+            <xs:enumeration value="titel"/>
+            <xs:enumeration value="lehrformat"/>
+            <xs:enumeration value="qualifikation"/>
+            <xs:enumeration value="kurs"/>
+            <xs:enumeration value="lvvorlage"/>
+            <xs:enumeration value="lehrveranstaltung"/>
+            <xs:enumeration value="lv"/>
+            <xs:enumeration value="termingruppe"/>
+            <xs:enumeration value="termin"/>
+            <xs:enumeration value="raumpraeferenz"/>
+            <xs:enumeration value="terminplanungsperrzeit"/>
+            <xs:enumeration value="terminplanungwunschtermin"/>
+            <xs:enumeration value="dauer"/>
+            <xs:enumeration value="campus"/>
+            <xs:enumeration value="campusdistanz"/>
+            <xs:enumeration value="gebaeude"/>
+            <xs:enumeration value="raum"/>
+            <xs:enumeration value="raumgruppe"/>
+            <xs:enumeration value="roomspacinginfo"/>
+            <xs:enumeration value="spacingtype"/>
+            <xs:enumeration value="raumtyp"/>
+            <xs:enumeration value="raumausstattung"/>
+            <xs:enumeration value="raumfreitextfeld"/>
+            <xs:enumeration value="raumfreitextfeldkey"/>
+            <xs:enumeration value="studiengang"/>
+            <xs:enumeration value="studiengangart"/>
+            <xs:enumeration value="stupo"/>
+            <xs:enumeration value="stupokombination"/>
+            <xs:enumeration value="vertiefungsrichtung"/>
+            <xs:enumeration value="kursgruppe"/>
+            <xs:enumeration value="gruppe"/>
+            <xs:enumeration value="verlaufsplanzuordnung"/>
+            <xs:enumeration value="fachsemestereintrag"/>
+            <xs:enumeration value="semester"/>
+            <xs:enumeration value="ferien"/>
+            <xs:enumeration value="raumbelegung"/>
+            <xs:enumeration value="klausurplanung"/>
+            <xs:enumeration value="klausurplanungperiode"/>
+            <xs:enumeration value="klausurplanungzeitraum"/>
+            <xs:enumeration value="modul"/>
+            <xs:enumeration value="modulversion"/>
+            <xs:enumeration value="modulbeschreibung"/>
+            <xs:enumeration value="modulbestandteilgruppe"/>
+            <xs:enumeration value="modulbestandteil"/>
+            <xs:enumeration value="modultitel"/>
+            <xs:enumeration value="modulpruefung"/>
+            <xs:enumeration value="studiengangsstruktur"/>
+            <xs:enumeration value="studiengangsbereich"/>
+            <xs:enumeration value="studiengangszuordnung"/>
+            <xs:enumeration value="lehrleistungsollwert"/>
+            <xs:enumeration value="dozentensemesterwunsch"/>
+            <xs:enumeration value="dozentensemesterwunschtermin"/>
+            <xs:enumeration value="pim"/>
+
+            <!-- ******************** Entities fuer den MSM 2.0 ******************** -->
+            <xs:enumeration value="mpl_studium"/>
+            <xs:enumeration value="mpl_einschreibestatus"/>
+            <xs:enumeration value="mpl_po_modul"/>
+            <xs:enumeration value="mpl_po_modulberechtigung"/>
+            <xs:enumeration value="mpl_studienordnung"/>
+            <xs:enumeration value="mpl_fachsemester"/>
+            <xs:enumeration value="mpl_fachsemestersemestereintrag"/>
+            <xs:enumeration value="mpl_fachsemestermoduleintrag"/>
+            <xs:enumeration value="mpl_modul"/>
+            <xs:enumeration value="mpl_submodul"/>
+            <xs:enumeration value="mpl_modullvvorlageeintrag"/>
+            <xs:enumeration value="mpl_lv_vorlage"/>
+            <xs:enumeration value="mpl_lv_planung"/>
+            <xs:enumeration value="mpl_lv_gruppe"/>
+            <xs:enumeration value="mpl_lv_einheit"/>
+            <xs:enumeration value="mpl_lv"/>
+            <xs:enumeration value="mpl_lehrformat"/>
+            <xs:enumeration value="mpl_fach"/>
+            <xs:enumeration value="mpl_lv_einrichtungsplanung"/>
+            <xs:enumeration value="mpl_einrichtung"/>
+            <!-- ******************** VPL Abfolgebedingungen ******************** -->
+            <xs:enumeration value="vpl_paar_terminplanung_constraint"/>
+            <xs:enumeration value="vpl_menge_terminplanung_constraint"/>
+            <xs:enumeration value="cal_planung"/>
+            <xs:enumeration value="cal_terminplanung"/>
+            <xs:enumeration value="cal_betreuungsplanung"/>
+            <xs:enumeration value="cal_veranstaltung"/>
+            <xs:enumeration value="buchungsgruppe"/>
+            <xs:enumeration value="buchung"/>
+            <xs:enumeration value="buchungProto"/>
+            <xs:enumeration value="buchungBetreuung"/>
+            <!-- ******************** Kundenspezfika, die nicht ueber Proxies geloest werden koennen ******************** -->
+            <xs:enumeration value="llp_termin"/>
+            <!-- ******************** BIRD-Spezifika ******************** -->
+            <xs:enumeration value="bird_academy"/>
+            <xs:enumeration value="bird_program"/>
+            <xs:enumeration value="bird_module"/>
+            <xs:enumeration value="bird_course"/>
+            <!-- ******************** Modification ******************** -->
+            <xs:enumeration value="modification" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ======================================================================= -->
+    <!--                               Basistypen                                -->
+    <!-- ======================================================================= -->
+
+    <xs:complexType name="MBaseEntity">
+        <xs:sequence>
+            <xs:element name="ignore" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="ignoreIfSet" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="id" type="MId"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="MNamedEntity">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMultiNamedEntity">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="multiname" type="MMultistring"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- ======================================================================= -->
+    <!--                               Datentypen                                -->
+    <!-- ======================================================================= -->
+
+    <xs:complexType name="MTimeInterval">
+        <xs:sequence>
+            <xs:element name="startzeit" type="xs:time"/>
+            <xs:element name="endzeit" type="xs:time"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="MDateTimeInterval">
+        <xs:sequence>
+            <xs:element name="startzeitpunkt" type="xs:dateTime"/>
+            <xs:element name="endzeitpunkt" type="xs:dateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="MTimeOfDay">
+        <xs:sequence>
+            <xs:element name="wochentag" type="MWochentag"/>
+            <xs:element name="zeit" type="xs:time"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="MRaumkriterium">
+        <xs:sequence>
+            <xs:element name="raumtypId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="ausstattungId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="zentralverwaltet" type="xs:boolean" default="true" minOccurs="0"/>
+            <xs:element name="dezentralverwaltet" type="xs:boolean" default="false" minOccurs="0"/>
+            <xs:element name="campusId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="gebaeudeId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+            <xs:element name="minSitzplaetze" type="xs:integer" default="0" minOccurs="0"/>
+            <xs:element name="maxSitzplaetze" type="xs:integer" default="9999" minOccurs="0"/>
+            <xs:element name="keinRaumBenoetigt" type="xs:boolean" minOccurs="0"/>
+            <xs:element name="organisationseinheitId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="MMultistring">
+        <xs:sequence>
+            <xs:element name="displayDefault" type="MLanguageId" minOccurs="0" maxOccurs="1" />
+            <xs:element name="translation" type="MTranslation" maxOccurs="unbounded" minOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="MTranslation">
+        <xs:sequence>
+            <xs:element name="lang" type="MLanguageId" />
+            <xs:element name="value" type="xs:string" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="MLanguageId">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-z]{2,3}_[A-Z]{2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ======================================================================= -->
+    <!--                           Enumerationstypen                             -->
+    <!-- ======================================================================= -->
+
+    <xs:simpleType name="MSemestertyp" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="WiSe"/>
+            <xs:enumeration value="SoSe"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MPflichttyp" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Pflicht"/>
+            <xs:enumeration value="Wahlpflicht"/>
+            <xs:enumeration value="Wahlvorschlag"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MMikroturnus" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Wöchentlich"/>
+            <xs:enumeration value="Gerade Wochen"/>
+            <xs:enumeration value="Ungerade Wochen"/>
+            <xs:enumeration value="Erste Semesterhälfte"/>
+            <xs:enumeration value="Zweite Semesterhälfte"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MMakroturnus" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="WiSe"/>
+            <xs:enumeration value="SoSe"/>
+            <xs:enumeration value="WiSe/SoSe"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MWochentag" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Mo"/>
+            <xs:enumeration value="Di"/>
+            <xs:enumeration value="Mi"/>
+            <xs:enumeration value="Do"/>
+            <xs:enumeration value="Fr"/>
+            <xs:enumeration value="Sa"/>
+            <xs:enumeration value="So"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MTageszeit" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="vormittags"/>
+            <xs:enumeration value="nachmittags"/>
+            <xs:enumeration value="ganztags"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MTerminart" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Ersttermin"/>
+            <xs:enumeration value="Zweittermin"/>
+            <xs:enumeration value="Wiederholung im Folgesemester"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MFachstatus" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Hauptfach"/>
+            <xs:enumeration value="Nebenfach"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MMplStatus" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ersteingeschrieben"/>
+            <xs:enumeration value="neueingeschrieben"/>
+            <xs:enumeration value="beurlaubt"/>
+            <xs:enumeration value="zurueckgemeldet"/>
+            <xs:enumeration value="abweichend"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MMplSubmodultyp" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Regulaer"/>
+            <xs:enumeration value="Prolog"/>
+            <xs:enumeration value="Epilog"/>
+            <xs:enumeration value="Vorlesungswoche"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MGeschlecht" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="maennlich"/>
+            <xs:enumeration value="weiblich"/>
+            <xs:enumeration value="anderes"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MDauerFeature" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Veranstaltungsplanung"/>
+            <xs:enumeration value="Klausurplanung"/>
+            <xs:enumeration value="Tutorienplanung"/>
+            <xs:enumeration value="Vpl modern"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MRundungstyp" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="symmetrisch"/>
+            <xs:enumeration value="aufrunden"/>
+            <xs:enumeration value="abrunden"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MGruppentyp" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="pflicht"/>
+            <xs:enumeration value="wahl_anzahl"/>
+            <xs:enumeration value="wahl_ects"/>
+            <xs:enumeration value="frei"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MWunschTerminStatus" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="GOOD"/>
+            <xs:enumeration value="NEUTRAL"/>
+            <xs:enumeration value="BAD"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MRaumstatus" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="FIXIERUNG"/>
+            <xs:enumeration value="EINS"/>
+            <xs:enumeration value="ZWEI"/>
+            <xs:enumeration value="DREI"/>
+            <xs:enumeration value="SPERR"/>
+        </xs:restriction>
+    </xs:simpleType>
+    
+    <xs:simpleType name="MPreparationEffort" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="LOW" />
+            <xs:enumeration value="NORMAL" />
+            <xs:enumeration value="HIGH" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MBetreuungsart" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="DOZIEREND" />
+            <xs:enumeration value="AUFSICHT" />
+        </xs:restriction>
+    </xs:simpleType>
+
+
+    <xs:simpleType name="MRaumzugehoerigkeit" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ZENTRAL" />
+            <xs:enumeration value="INSTITUT" />
+        </xs:restriction>
+    </xs:simpleType>
+
+
+    <!-- ======================================================================= -->
+    <!--                        Importierbare Entitäten                          -->
+    <!-- ======================================================================= -->
+
+    <xs:complexType name="MOrganisationseinheittyp">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity"/>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MOrganisationseinheit">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="kurzname" type="xs:string"/>
+                    <xs:element name="typId" type="MId"/>
+                    <xs:element name="elterId" type="MId" minOccurs="0"/>
+                    <xs:element name="campusId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MPersonengruppeOERechte">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="organisationseinheitId" type="MId"/>
+                    <xs:element name="personId" type="MId" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MPersonengruppeKlausurplanungOERechte">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="organisationseinheitId" type="xs:string"/>
+                    <xs:element name="personId" type="xs:string" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MPersonengruppeKlausurkoordinationOERechte">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="organisationseinheitId" type="xs:string"/>
+                    <xs:element name="personId" type="xs:string" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MPersonengruppeKlausurplanungFachschaftRechte">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="personId" type="xs:string" maxOccurs="unbounded" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MPersonengruppeKursrechte">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="kursId" type="MId"/>
+                    <xs:element name="personId" type="MId" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MPerson">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="ordnungsmerkmal" type="xs:string" minOccurs="0"/>
+                    <xs:element name="matrikelnummer" type="xs:string" minOccurs="0"/>
+                    <xs:element name="benutzername" type="xs:string" minOccurs="0"/>
+                    <xs:element name="vorname" type="xs:string"/>
+                    <xs:element name="nachname" type="xs:string"/>
+                    <xs:element name="geburtsdatum" type="xs:date" minOccurs="0"/>
+                    <xs:element name="email" type="xs:string" minOccurs="0"/>
+                    <xs:element name="lehrend" type="xs:boolean" default="false"/>
+                    <xs:element name="verwaltend" type="xs:boolean" default="false"/>
+                    <xs:element name="studierend" type="xs:boolean" default="false"/>
+                    <xs:element name="externerDozent" type="xs:boolean" minOccurs="0" default="false"/>
+                    <xs:element name="professor" type="xs:boolean" minOccurs="0" default="false"/>
+                    <xs:element name="organisationseinheitId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="geschlecht" type="MGeschlecht" minOccurs="0" default="anderes"/>
+                    <xs:element name="titelId" type="xs:string" minOccurs="0"/>
+                    <xs:element name="qualifikationId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="adresse" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+    <xs:complexType name="MTitel">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity"/>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MLehrformat">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0" />
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="kurzname" type="xs:string"/>
+                    <xs:element name="aktiv" type="xs:boolean" minOccurs="0" default="true"/>
+                    <xs:element name="qualifikationId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MQualifikation">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity"/>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MKurs">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0" />
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="kurzname" type="xs:string" minOccurs="0"/>
+                    <xs:element name="organisationseinheitId" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MLvVorlage">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="kursId" type="MId"/>
+                    <xs:element name="lehrformatId" type="MId"/>
+                    <xs:element name="turnus" type="MMakroturnus" default="WiSe/SoSe" nillable="true"/>
+                    <xs:element name="defaultLvNummer" type="xs:string" minOccurs="0"/>
+                    <xs:element name="ects" type="xs:int" default="0" minOccurs="0"/>
+                    <xs:element name="sws" type="xs:int" default="0" minOccurs="0"/>
+                    <xs:element name="modulnummer" type="xs:string" minOccurs="0"/>
+                    <xs:element name="sprache" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MLehrveranstaltung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="lvVorlageId" type="MId"/>
+                    <xs:element name="semesterId" type="MId"/>
+                    <xs:element name="verantwortlichId" type="MId" minOccurs="0"/>
+                    <xs:element name="lvNummer" type="xs:string" minOccurs="0"/>
+                    <xs:element name="name" minOccurs="0"
+                                type="xs:string"/> <!-- minOccurs="0" and no MNamedEntity for backward compatibility -->
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MLv">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0"/>
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="semesterId" type="MId"/>
+                    <xs:element name="lehrformatId" type="MId"/>
+                    <xs:element name="turnus" type="MMakroturnus" default="WiSe/SoSe" nillable="true"/>
+                    <xs:element name="kurzname" type="xs:string" minOccurs="0"/>
+                    <xs:element name="lvNummer" type="xs:string" minOccurs="0"/>
+                    <xs:element name="verantwortlichId" type="MId" minOccurs="0"/>
+                    <xs:element name="organisationseinheitId" type="xs:string" minOccurs="0"/>
+                    <xs:element name="vorgaengerId" type="MId" minOccurs="0"/>
+                    <xs:element name="verknuepfteLvId" type="MId" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MTermingruppe">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="lehrveranstaltungId" type="MId"/>
+                    <xs:element name="teilnehmeranzahl" default="0" nillable="true">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:integer">
+                                <xs:minInclusive value="0"/>
+                                <xs:maxInclusive value="10000"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                    <xs:element name="turnus" type="MMikroturnus" default="Wöchentlich" nillable="true"/>
+                    <xs:element name="dozierendId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="verlaufsplanAusschlussId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="kleingruppe" type="xs:boolean" minOccurs="0" default="false"/>
+                    <xs:element name="gruppeId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="sollUe" type="xs:double" minOccurs="0"/>
+                    <xs:element name="lvNummer" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MTerminplanungSperrzeit">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="termingruppeId" type="MId"/>
+                    <xs:element name="wochentag" type="MWochentag"/>
+                    <xs:element name="startzeit" type="xs:time"/>
+                    <xs:element name="endzeit" type="xs:time"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MTermin">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="termingruppeId" type="MId"/>
+                    <xs:element name="dauerId" type="MId" minOccurs="0"/>
+                    <xs:element name="raumkriterium" type="MRaumkriterium" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MRaumpraeferenz">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="terminId" type="MId"/>
+                    <xs:element name="raumId" type="MId"/>
+                    <xs:element name="status" type="MRaumstatus" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MTerminplanungWunschtermin">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="terminId" type="MId"/>
+                    <xs:element name="dayOfWeek" type="xs:int"/>
+                    <xs:element name="startTime" type="xs:time"/>
+                    <xs:element name="endTime" type="xs:time"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MDauer">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="minuten" default="90" nillable="true">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:integer">
+                                <xs:minInclusive value="0"/>
+                                <xs:maxInclusive value="720"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                    <!-- DEPRECATED --><xs:element name="sws" default="2" nillable="true" minOccurs="0">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:integer">
+                                <xs:minInclusive value="0"/>
+                                <xs:maxInclusive value="16"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                    <xs:element name="feature" type="MDauerFeature" default="Veranstaltungsplanung" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MCampus">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="kurzname" type="xs:string"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MCampusDistanz">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="campus1Id" type="MId"/>
+                    <xs:element name="campus2Id" type="MId"/>
+                    <xs:element name="reisezeit" type="xs:integer" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MGebaeude">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="langname" type="xs:string"/>
+                    <xs:element name="campusId" type="MId"/>
+                    <xs:element name="adresse" type="xs:string" minOccurs="0"/>
+                    <xs:element name="url" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MRaum">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="langname" type="xs:string" minOccurs="0"/>
+                    <xs:element name="raumtypId" type="MId"/>
+                    <xs:element name="gebaeudeId" type="MId"/>
+                    <xs:element name="anzahlPlaetze" type="xs:integer" nillable="true"/>
+                    <xs:element name="klausurplaetzeWeit" type="xs:integer" default="1" minOccurs="0"/>
+                    <xs:element name="klausurplaetzeEng" type="xs:integer" default="1" minOccurs="0"/>
+                    <xs:element name="zentralverwaltet" type="xs:boolean" minOccurs="0"/>
+                    <xs:element name="organisationseinheitId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="ausstattungId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="url" type="xs:string" minOccurs="0"/>
+                    <xs:element name="groesse" type="xs:double" default="0.0" minOccurs="0"/>
+                    <xs:element name="berechtigtePersonId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="stockwerk" type="xs:string" minOccurs="0"/>
+                    <xs:element name="hinweise" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MRaumgruppe">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="raumId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="raumzugehoerigkeit" type="MRaumzugehoerigkeit" minOccurs="0" />
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MRoomSpacingInfo">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="spacingTypeId" type="MId"/>
+                    <xs:element name="raumId" type="MId"/>
+                    <xs:element name="amountOfSeats" type="xs:integer"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MSpacingType">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="standardFactor" type="xs:double"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MRaumtyp">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity"/>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MRaumausstattung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0" />
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="kategorieId" type="MId" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MRaumFreitextfeld">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="raumId" type="MId"/>
+                    <xs:element name="keyId" type="xs:string"/>
+                    <xs:element name="value" type="xs:string"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MRaumFreitextfeldKey">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MStudiengang">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0" />
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="kurzname" type="xs:string"/>
+                    <xs:element name="studiengangartId" type="MId" minOccurs="0"/>
+                    <xs:element name="turnus" type="MMakroturnus" default="WiSe/SoSe" nillable="true"/>
+                    <xs:element name="organisationseinheitId" type="MId" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MStudiengangart">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="kurzname" type="xs:string"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MStupo">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="studiengangId" type="MId"/>
+                    <xs:element name="erstesEinschreibesemesterId" type="MId" minOccurs="0"/>
+                    <xs:element name="letztesEinschreibesemesterId" type="MId" minOccurs="0"/>
+                    <xs:element name="anzahlStudierendeSemester1" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester2" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester3" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester4" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester5" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester6" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester7" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester8" type="xs:integer" default="0" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MStupokombination">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0" />
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="stupoId" type="MId" minOccurs="2" maxOccurs="unbounded"/>
+                    <xs:element name="anzahlStudierendeSemester1" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester2" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester3" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester4" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester5" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester6" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester7" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="anzahlStudierendeSemester8" type="xs:integer" default="0" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MVertiefungsrichtung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0" />
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="kurzname" type="xs:string"/>
+                    <xs:element name="stupoId" type="xs:string"/>
+                    <xs:element name="teilnahmequote" default="0" minOccurs="0">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:integer">
+                                <xs:minInclusive value="0"/>
+                                <xs:maxInclusive value="100"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MKursgruppe">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0" />
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="stupoId" type="MId" minOccurs="0"/>
+                    <xs:element name="erstesEinschreibesemesterId" type="MId" minOccurs="0"/>
+                    <xs:element name="letztesEinschreibesemesterId" type="MId" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- Diese MEntity wird nur intern verwendet, sie ist nicht dazu gedacht importiert zu werden. Daher ist sie auch
+    nicht in der Kundendokumentation enthalten.
+    Hintergrund: Der MGruppeImporter leitet aus den erhaltenen MGruppe-Objekten her, welche MGruppeBaseDtos es geben
+    muss. Diese legt er an und ruft den MGruppeBaseImporter auf, um sie zu synchen. Die MGruppeBaseDto ist also hier
+    angelegt, damit man die ganze MImport-Infrastruktur "out of the box" nutzen kann. -->
+    <xs:complexType name="MGruppeBaseDto">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="semesterId" type="MId"/>
+                    <xs:element name="stupoId" type="MId"/>
+                    <xs:element name="fachsemester" type="xs:int"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MGruppe">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="kurzname" type="xs:string"/>
+                    <xs:element name="semesterId" type="MId"/>
+                    <xs:element name="stupoId" type="MId"/>
+                    <xs:element name="vertiefungsrichtungId" type="MId" minOccurs="0"/>
+                    <xs:element name="fachsemester" type="xs:int"/>
+                    <xs:element name="anzahlStudierende" type="xs:int"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MVerlaufsplanzuordnung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="lvVorlageId" type="MId"/>
+                    <xs:element name="verlaufsplanId" type="MId"/>
+                    <xs:element name="pflichttyp" type="MPflichttyp" default="Pflicht" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MFachsemestereintrag">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="lvVorlageId" type="MId"/>
+                    <xs:element name="verlaufsplanId" type="MId"/>
+                    <xs:element name="semestertyp" type="MSemestertyp" nillable="true"/>
+                    <xs:element name="fachsemester" nillable="true">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:integer">
+                                <xs:minInclusive value="1"/>
+                                <xs:maxInclusive value="20"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MSemester">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="semestertyp" type="MSemestertyp" nillable="true"/>
+                    <xs:element name="anfangsdatum" type="xs:date" nillable="true"/>
+                    <xs:element name="enddatum" type="xs:date" nillable="true"/>
+                    <xs:element name="anfangsdatumVorlesung" type="xs:date" nillable="true"/>
+                    <xs:element name="enddatumVorlesung" type="xs:date" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MFerien">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="startzeitpunkt" type="xs:dateTime" nillable="true"/>
+                    <xs:element name="endzeitpunkt" type="xs:dateTime" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MRaumbelegung">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="raumId" type="MId"/>
+                    <xs:element name="wochentag" type="MWochentag" nillable="true"/>
+                    <xs:element name="startzeitpunkt" type="xs:time" nillable="true"/>
+                    <xs:element name="endzeitpunkt" type="xs:time" nillable="true"/>
+                    <xs:element name="semesterId" type="MId"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MKlausurplanungperiode">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="semesterId" type="MId"/>
+                    <xs:element name="anfangsdatumAnmeldezeitraum" type="xs:date" minOccurs="0"/>
+                    <xs:element name="enddatumAnmeldezeitraum" type="xs:date" minOccurs="0"/>
+                    <xs:element name="anfangsdatumAnmeldezeitraum2" type="xs:date" minOccurs="0"/>
+                    <xs:element name="enddatumAnmeldezeitraum2" type="xs:date" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MKlausurplanungzeitraum">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="klausurplanungperiodeId" type="MId"/>
+                    <xs:element name="anfangsdatum" type="xs:date" nillable="true"/>
+                    <xs:element name="enddatum" type="xs:date" nillable="true"/>
+                    <xs:element name="vorgaengerKlausurplanungzeitraumId" type="xs:string" minOccurs="0"/>
+                    <xs:element name="nachfolgerKlausurplanungzeitraumId" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+
+    <xs:complexType name="MKlausurplanung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="klausurplanungzeitraumId" type="MId" minOccurs="0"/>
+                    <!-- DEPRECATED --><xs:element name="vorbereitungszeit" default="2" minOccurs="0"/>
+                    <xs:element name="preparationEffort" type="MPreparationEffort" minOccurs="0" default="NORMAL"/>
+                    <xs:element name="anzahlRaeume" nillable="true">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:integer">
+                                <xs:minInclusive value="0"/>
+                                <xs:maxInclusive value="100"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                    <xs:element name="anzahlTeilnehmer" nillable="true">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:integer">
+                                <xs:minInclusive value="0"/>
+                                <xs:maxInclusive value="10000"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                    <xs:element name="klausurplaetzeWeit" type="xs:boolean" default="true" nillable="true"/>
+                    <xs:element name="reservierungsdauerVorBeginn" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="reservierungsdauerNachEnde" type="xs:integer" default="0" nillable="true"/>
+                    <xs:element name="tageszeit" type="MTageszeit" default="ganztags" nillable="true"/>
+                    <xs:element name="terminart" type="MTerminart" default="Ersttermin" nillable="true"/>
+                    <!-- DEPRECATED --><xs:element name="verantwortlicherId" type="MId" minOccurs="0"/>
+                    <xs:element name="ansprechpartnerId" type="MId" minOccurs="0"/>
+                    <xs:element name="lehrveranstaltungId" type="MId" minOccurs="0"/>
+                    <xs:element name="dauer" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="aufsichtspersonId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="verlaufsplanAusschlussId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="vorgaengerKlausurplanungId" type="xs:string" minOccurs="0"/>
+                    <xs:element name="nachfolgerKlausurplanungId" type="xs:string" minOccurs="0"/>
+                    <xs:element name="pruefer1Id" type="xs:string" minOccurs="0"/>
+                    <xs:element name="pruefer2Id" type="xs:string" minOccurs="0"/>
+                    <xs:element name="semester" type="xs:string" minOccurs="0" maxOccurs="1"/>
+                    <xs:element name="raumkriterium" type="MRaumkriterium" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MModul">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="organisationseinheitId" type="MId" minOccurs="0"/>
+                    <xs:element name="nummer" type="xs:int"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MModulversion">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="modulId" type="MId"/>
+                    <xs:element name="versionsnummer" type="xs:int"/>
+                    <xs:element name="semesterstartId" type="MId"/>
+                    <xs:element name="semesterendId" type="MId" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MModulbeschreibung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="anmeldeformalitaeten" type="xs:string"/>
+                    <xs:element name="modulversionId" type="MId"/>
+                    <xs:element name="lehrlernformen" type="xs:string"/>
+                    <xs:element name="lehrveranstaltungsvoraussetzungen" type="xs:string"/>
+                    <xs:element name="lernergebnisseDeutsch" type="xs:string"/>
+                    <xs:element name="lernergebnisseEnglisch" type="xs:string"/>
+                    <xs:element name="lerninhalteDeutsch" type="xs:string"/>
+                    <xs:element name="lerninhalteEnglisch" type="xs:string"/>
+                    <xs:element name="lpMin" type="xs:int"/>
+                    <xs:element name="lpMax" type="xs:int"/>
+                    <xs:element name="aufwandRunden" type="MRundungstyp" default="aufrunden"/>
+                    <xs:element name="skriptVorhanden" type="xs:boolean" default="false"/>
+                    <xs:element name="eskriptVorhanden" type="xs:boolean" default="false"/>
+                    <xs:element name="studierendenAnzahlBegrenzt" type="xs:boolean" default="false"/>
+                    <xs:element name="useVerwendbarkeitsbeschreibung" type="xs:boolean" default="false"/>
+                    <xs:element name="verwendbarkeitsbeschreibung" type="xs:string"/>
+                    <xs:element name="sonstiges" type="xs:string"/>
+                    <xs:element name="skriptBeschreibung" type="xs:string"/>
+                    <xs:element name="eskriptBeschreibung" type="xs:string"/>
+                    <xs:element name="standardsprache">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:length value="2"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MModulversionBestandteilGruppe">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="modulbeschreibungId" type="MId"/>
+                    <xs:element name="typ" type="MGruppentyp"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MModulversionBestandteil">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="lvVorlageId" type="MId"/>
+                    <xs:element name="modulbesschreibungId" type="MId"/>
+                    <xs:element name="modulversionBestandteilGruppeId" type="MId"/>
+                    <xs:element name="stunden" type="xs:int"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MModulbeschreibungTitel">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="modulbeschreibungId" type="MId"/>
+                    <xs:element name="standard" type="xs:boolean"/>
+                    <xs:element name="sprache">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:length value="2"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                    <xs:element name="titel">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:minLength value="1"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MModulPruefung">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="modulbeschreibungId" type="MId"/>
+                    <xs:element name="benotet" type="xs:boolean"/>
+                    <xs:element name="beschreibung" type="xs:string"/>
+                    <xs:element name="dauerumfang" type="xs:string"/>
+                    <xs:element name="sprache">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                                <xs:length value="2"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- Entity wartet auf EID (Stand 10/2020)-->
+    <!-- <xs:complexType name="MModulPruefungselement">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="gewicht" type="xs:int" default="1" />
+                    <xs:element name="pruefungId" type="MId" />
+                    <xs:element name="kategorie" type="MId" minOccurs="0" />
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType> -->
+
+<!--    <xs:complexType name="MStudiengangsstruktur">-->
+<!--        <xs:complexContent>-->
+<!--            <xs:extension base="MBaseEntity">-->
+<!--                <xs:sequence>-->
+<!--                    <xs:element name="stupoId" type="MId" minOccurs="0"/>-->
+<!--                    <xs:element name="abgeschlossen" type="xs:boolean" default="false"/>-->
+<!--                </xs:sequence>-->
+<!--            </xs:extension>-->
+<!--        </xs:complexContent>-->
+<!--    </xs:complexType>-->
+
+    <xs:complexType name="MStudiengangsbereich">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="parentId" type="MId" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MStudiengangszuordnung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="studiengangsbereichId" type="MId"/>
+                    <xs:element name="bolognamodulversionId" type="MId"/>
+                    <xs:element name="semesterabId" type="MId"/>
+                    <xs:element name="semesterbisId" type="MId"/>
+                    <xs:element name="modultitel" type="xs:string" minOccurs="0"/>
+                    <xs:element name="modullp" type="xs:int" minOccurs="0"/>
+                    <xs:element name="modulpruefungsformId" type="MId" minOccurs="0"/>
+                    <xs:element name="modulbenotet" type="xs:boolean" minOccurs="0"/>
+                    <xs:element name="modulgewichtung" type="xs:double" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MLehrleistungSollwert">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="personId" type="MId"/>
+                    <xs:element name="semesterId" type="MId"/>
+                    <xs:element name="sollwert" type="xs:int"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MDozentenSemesterWunsch">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="personId" type="MId"/>
+                    <xs:element name="semesterId" type="MId"/>
+                    <xs:element name="kommentar" type="xs:string"/>
+                    <xs:element name="maxLehrdauerProTag" type="xs:int" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MDozentenSemesterWunschTermin">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="dozentenSemesterWunschId" type="MId"/>
+                    <xs:element name="wochentag" type="MWochentag"/>
+                    <xs:element name="startzeit" type="xs:time"/>
+                    <xs:element name="endzeit" type="xs:time"/>
+                    <xs:element name="status" type="MWunschTerminStatus"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+
+    <!-- ******************** Spezielle Entities fuer die Planung von Medizinstudiengaengen ******************** -->
+
+    <xs:complexType name="MMplStudium">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="personId" type="MId"/>
+                    <xs:element name="studiengangId" type="MId"/>
+                    <xs:element name="fachstatus" type="MFachstatus" nillable="true"/>
+                    <xs:element name="fachsemester" type="xs:integer" nillable="true"/>
+                    <xs:element name="einschreibedatum" type="xs:date" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplEinschreibestatus">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="mplStudiumId" type="xs:string"/>
+                    <xs:element name="semesterId" type="xs:string"/>
+                    <xs:element name="status" type="MMplStatus" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplPoModul">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="studiengangId" type="xs:string"/>
+                    <xs:element name="modulnummer" type="xs:string"/>
+                    <xs:element name="fachsemesternummer" type="xs:integer"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplPoModulBerechtigung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="mplStudiumId" type="xs:string"/>
+                    <xs:element name="mplPoModulId" type="xs:string"/>
+                    <xs:element name="semesterId" type="xs:string"/>
+                    <xs:element name="bestanden" type="xs:boolean" default="false" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplStudienordnung">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <!-- DEPRECATED --><xs:element name="version" type="xs:string" minOccurs="0" /> <!--Deprecated, only here for backwards compatibility -->
+                    <xs:element name="studiengangId" type="xs:string" />
+                    <xs:element name="kurzname" type="xs:string" minOccurs="0" />
+                    <xs:element name="erstesEinschreibesemesterId" type="MId" minOccurs="0" />
+                    <xs:element name="letztesEinschreibesemesterId" type="MId" minOccurs="0" />
+                    <xs:element name="turnus" type="MMakroturnus" default="WiSe/SoSe" minOccurs="0" />
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplFachsemester">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="mplStudienordnungId" type="xs:string"/>
+                    <xs:element name="nummer" nillable="true">
+                        <xs:simpleType>
+                            <xs:restriction base="xs:integer">
+                                <xs:minInclusive value="1"/>
+                                <xs:maxInclusive value="20"/>
+                            </xs:restriction>
+                        </xs:simpleType>
+                    </xs:element>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplFachsemesterSemesterEintrag">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="mplFachsemesterId" type="xs:string"/>
+                    <xs:element name="semesterId" type="xs:string"/>
+                    <xs:element name="basisgruppenzahl" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="studierendenzahl" type="xs:integer" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplFachsemesterModulEintrag">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="mplFachsemesterId" type="xs:string"/>
+                    <xs:element name="mplModulId" type="xs:string"/>
+                    <xs:element name="pflichttyp" type="MPflichttyp" default="Pflicht" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplModul">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="kurzname" type="xs:string"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplSubmodul">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="mplModulId" type="xs:string"/>
+                    <xs:element name="mplSubmodultyp" type="MMplSubmodultyp" default="Regulaer"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplModulLvVorlageEintrag">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="mplModulId" type="xs:string"/>
+                    <xs:element name="mplSubmodulId" type="xs:string" minOccurs="0"/>
+                    <xs:element name="mplLvVorlageId" type="xs:string"/>
+                    <xs:element name="semesterId" type="xs:string"/>
+                    <xs:element name="reihenfolge" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="vonSubmodulUnabhaengig" type="xs:boolean" default="false" minOccurs="0"/>
+                    <xs:element name="inVorlesungswoche" type="xs:boolean" default="false" minOccurs="0"/>
+                    <xs:element name="rotiertNicht" type="xs:boolean" default="false" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplLvVorlage">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="mplLehrformatId" type="xs:string"/>
+                    <xs:element name="mplFachId" type="xs:string" minOccurs="0" maxOccurs="2"/>
+                    <xs:element name="dauer" type="xs:integer" nillable="true"/>
+                    <xs:element name="interdisziplinaer" type="xs:boolean" default="false"/>
+                    <xs:element name="abweichendeGruppengroesse" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="abweichenderZeitkorridor" type="MTimeInterval" minOccurs="0"/>
+                    <xs:element name="ausserhalbGruppenordnung" type="xs:boolean" default="false" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplLvPlanung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="mplLvVorlageId" type="xs:string"/>
+                    <xs:element name="semesterId" type="xs:string"/>
+                    <xs:element name="simulationspatient" type="xs:boolean" default="false"/>
+                    <xs:element name="raumkriterium" type="MRaumkriterium" minOccurs="0"/>
+                    <xs:element name="bearbeitbarerKommentar" type="xs:string" minOccurs="0"/>
+                    <xs:element name="nichtBearbeitbarerKommentar" type="xs:string" minOccurs="0"/>
+                    <xs:element name="zeitwunsch" type="MTimeOfDay" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="raumpraeferenzId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplLvGruppe">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="mplLvPlanungId" type="MId"/>
+                    <xs:element name="standardGruppe" type="xs:boolean" default="false"/>
+                    <xs:element name="identityId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplLvEinheit">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="mplLvVorlageId" type="xs:string" minOccurs="1"/>
+                    <xs:element name="nummer" type="xs:string" minOccurs="1"/>
+                    <xs:element name="beschreibung" type="xs:string" minOccurs="0" default=""/>
+                    <xs:element name="index" type="xs:integer" minOccurs="1"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplLv">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="semesterId" type="xs:string"/>
+                    <xs:element name="mplLehrformatId" type="xs:string"/>
+                    <xs:element name="mplFachId" type="xs:string" minOccurs="0" maxOccurs="2"/>
+                    <xs:element name="dauer" type="xs:integer" nillable="true"/>
+                    <xs:element name="interdisziplinaer" type="xs:boolean" default="false"/>
+                    <xs:element name="abweichendeGruppengroesse" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="abweichenderZeitkorridor" type="MTimeInterval" minOccurs="0"/>
+                    <xs:element name="ausserhalbGruppenordnung" type="xs:boolean" default="false" minOccurs="0"/>
+                    <xs:element name="lvNummer" type="xs:string" minOccurs="1"/>
+                    <xs:element name="lvBeschreibung" type="xs:string" minOccurs="0" default=""/>
+                    <xs:element name="simulationspatient" type="xs:boolean" default="false"/>
+                    <xs:element name="raumkriterium" type="MRaumkriterium" minOccurs="0"/>
+                    <xs:element name="bearbeitbarerKommentar" type="xs:string" minOccurs="0"/>
+                    <xs:element name="nichtBearbeitbarerKommentar" type="xs:string" minOccurs="0"/>
+                    <xs:element name="zeitwunsch" type="MTimeOfDay" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="raumpraeferenzId" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="vorgaengerId" type="MId" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplLvRaumpraeferenz">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="lvPlanungId" type="xs:string"/>
+                    <xs:element name="einrichtungsplanungId" type="xs:string" minOccurs="0"/>
+                    <xs:element name="raumId" type="xs:string"/>
+                    <xs:element name="status" type="MRaumstatus" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplLehrformat">
+        <xs:complexContent>
+            <xs:extension base="MLehrformat">
+                <xs:sequence>
+                    <xs:element name="gruppengroesse" type="xs:integer" nillable="true"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplFach">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="kurzname" type="xs:string"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplLvEinrichtungsplanung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="mplEinrichtungId" type="xs:string" maxOccurs="unbounded"/>
+                    <xs:element name="mplLvPlanungId" type="xs:string"/>
+                    <xs:element name="anzahlTermine" type="xs:double" nillable="true"/>
+                    <xs:element name="kommentar" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MMplEinrichtung">
+        <xs:complexContent>
+            <xs:extension base="MOrganisationseinheit"/>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- ******************** VPL Abfolgebedingungen ******************** -->
+
+    <xs:complexType name="MVplPaarTerminplanungConstraint">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="quellTerminId" type="xs:string" maxOccurs="unbounded"/>
+                    <xs:element name="zielTerminId" type="xs:string" maxOccurs="unbounded"/>
+                    <xs:element name="constraintTypName" type="xs:string"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MVplMengeTerminplanungConstraint">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="terminId" type="xs:string" maxOccurs="unbounded"/>
+                    <xs:element name="constraintTypName" type="xs:string"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- ******************** CalPlanung/CalTerminplanung ******************** -->
+
+    <xs:complexType name="MCalPlanung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="semesterId" type="MId"/>
+                    <xs:element name="lvVorlageId" type="MId" minOccurs="0"/>
+                    <xs:element name="mplLvVorlageId" type="MId" minOccurs="0"/>
+                    <xs:element name="qualifikationId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="name" minOccurs="0" type="xs:string" /> <!-- minOccurs="0" and no MNamedEntity for backward compatibility -->
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MCalTerminplanung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0" />
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="calPlanungId" type="MId"/>
+                    <xs:element name="dauerEinzeltermin" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="vorbereitungsdauerEinzeltermin" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="nachbereitungsdauerEinzeltermin" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="anzahlTeilnehmer" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="anzahlPruefende" type="xs:integer" minOccurs="0"/>
+                    <xs:element name="prueferId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="kommentar" type="xs:string"/>
+                    <xs:element name="gruppeId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="sollUe" type="xs:double" minOccurs="0"/>
+                    <xs:element name="numberText" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MCalBetreuungsplanung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="calTerminplanungId" type="MId" />
+                    <xs:element name="betreuungsart" type="MBetreuungsart" />
+                    <xs:element name="anzahl" type="xs:int" minOccurs="0" default="0"/>
+                    <xs:element name="geplanteUe" type="xs:double" minOccurs="0" />
+                    <xs:element name="qualifikationId" type="MId" minOccurs="0" maxOccurs="unbounded" />
+                    <xs:element name="personId" type="MId" minOccurs="0" maxOccurs="unbounded" />
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MCalVeranstaltung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="name" type="xs:string" minOccurs="0" />
+                    <xs:element name="multilingualName" type="MMultistring" minOccurs="0" />
+                    <xs:element name="langname" type="xs:string" minOccurs="0"/>
+                    <xs:element name="gruppe" type="xs:string" minOccurs="0"/>
+                    <xs:element name="vzVisible" type="xs:boolean" />
+                    <xs:element name="notiz" type="xs:string" minOccurs="0"/>
+                    <xs:element name="lvVorlageId" type="MId" minOccurs="0"/>
+                    <xs:element name="modulnummer" type="xs:string" minOccurs="0"/>
+                    <xs:element name="mplLvVorlageId" type="MId" minOccurs="0" />
+                    <xs:element name="semesterId" type="MId" minOccurs="0" />
+                    <xs:element name="sprache" type="xs:string"/>
+                    <xs:element name="mplTerminanmeldungId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="veranstaltungsformatId" type="MId"/>
+                    <xs:element name="ansprechpartnerId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="verantwortlicherId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="organisationseinheitId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="url" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="bolognamodulVersionId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="anzahlTeilnehmer" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MBuchungsgruppe">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="calVeranstaltungId" type="MId"/>
+                    <xs:element name="organisationseinheitId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="notiz" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MBuchung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="ort" type="xs:string" minOccurs="0"/>
+                    <xs:element name="buchungsgruppeId" type="MId"/>
+                    <xs:element name="lveNummer" type="xs:string" minOccurs="0"/>
+                    <xs:element name="lveBeschreibung" type="xs:string" minOccurs="0"/>
+                    <xs:element name="dateTimeInterval" type="MDateTimeInterval" />
+                    <xs:element name="vorbereitungsdauer" type="xs:integer" />
+                    <xs:element name="nachbereitungsdauer" type="xs:integer" />
+                    <xs:element name="pausendauer" type="xs:integer" />
+                    <xs:element name="treffpunkt" type="xs:string" minOccurs="0"/>
+                    <xs:element name="campusId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="raumgruppeId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="notiz" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MBuchungProto">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="buchungsgruppeId" type="MId" />
+                    <xs:element name="dateList" type="xs:date" maxOccurs="unbounded"/>
+                    <xs:element name="timeInterval" type="MTimeInterval" minOccurs="0" />
+                    <xs:element name="includeWeekend" type="xs:boolean" />
+                    <xs:element name="includeHoliday" type="xs:boolean" />
+                    <xs:element name="includeVacation" type="xs:boolean" />
+                    <xs:element name="vorbereitungsdauer" type="xs:integer" />
+                    <xs:element name="nachbereitungsdauer" type="xs:integer" />
+                    <xs:element name="pausendauer" type="xs:integer" />
+                    <xs:element name="treffpunkt" type="xs:string" minOccurs="0"/>
+                    <xs:element name="campusId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="raumgruppeId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="ort" type="xs:string" minOccurs="0"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MBuchungBetreuung">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="buchungId" type="MId" />
+                    <xs:element name="betreuungsart" type="MBetreuungsart" />
+                    <xs:element name="organisationseinheitId" type="MId" minOccurs="0" />
+                    <xs:element name="personId" type="MId" minOccurs="0" />
+                    <xs:element name="raumgruppeId" type="MId" minOccurs="0" />
+                    <xs:element name="qualifikationId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- ******************** Kundenspezfika, die nicht ueber Proxies geloest werden koennen ******************** -->
+    <xs:complexType name="LlpTermin">
+        <xs:complexContent>
+            <xs:extension base="MBaseEntity">
+                <xs:sequence>
+                    <xs:element name="personId" type="MId" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- ******************** BIRD-Spezifika ******************** -->
+    <xs:complexType name="MBirdAcademy">
+        <xs:complexContent>
+            <xs:extension base="MMultiNamedEntity">
+                <xs:sequence>
+                    <xs:element name="kurzname" type="xs:string"/>
+                    <xs:element name="homepage" type="MMultistring"/>
+                    <xs:element name="pictureUrl" type="MMultistring"/>
+                    <xs:element name="country" type="MMultistring"/>
+                    <xs:element name="city" type="MMultistring"/>
+                    <xs:element name="address" minOccurs="0" type="MMultistring"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+
+    <xs:complexType name="MBirdProgram">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="academyId" type="MId"/>
+                    <xs:element name="degreeName" type="xs:string"/>
+                    <xs:element name="startOfProgram" minOccurs="0" type="xs:string"/>
+                    <xs:element name="typeOfStudies" minOccurs="0" type="xs:string"/>
+                    <xs:element name="periodOfStudy" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="focusOfStudy" minOccurs="0" type="xs:string"/>
+                    <xs:element name="languageOfStudy" minOccurs="0" type="xs:string"/>
+                    <xs:element name="locationOfStudy" minOccurs="0" type="xs:string"/>
+                    <xs:element name="restrictedApplication" minOccurs="0" type="xs:boolean"/>
+                    <xs:element name="applicationRequirements" minOccurs="0" type="xs:string"/>
+                    <xs:element name="birdModuleId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                    <xs:element name="birdCourseId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+
+    <xs:complexType name="MBirdModule">
+        <xs:complexContent>
+            <xs:extension base="MNamedEntity">
+                <xs:sequence>
+                    <xs:element name="academyId" type="MId"/>
+                    <xs:element name="examtitle" minOccurs="0" type="xs:string"/>
+                    <xs:element name="subjectExamtitle" minOccurs="0" type="xs:string"/>
+                    <xs:element name="duration" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="credits" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="workload" minOccurs="0" type="xs:string"/>
+                    <xs:element name="requirements" minOccurs="0" type="xs:string"/>
+                    <xs:element name="learningOutcomes" minOccurs="0" type="xs:string"/>
+                    <xs:element name="recommendedKnowledge" minOccurs="0" type="xs:string"/>
+                    <xs:element name="moduleContent" minOccurs="0" type="xs:string"/>
+                    <xs:element name="formOfWork" minOccurs="0" type="xs:string"/>
+                    <xs:element name="birdCourseId" type="MId" minOccurs="0" maxOccurs="unbounded"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="MBirdCourse">
+        <xs:complexContent>
+            <xs:extension base="MMultiNamedEntity">
+                <xs:sequence>
+                    <xs:element name="academyId" type="MId"/>
+                    <xs:element name="lectureTypes" type="MMultistring"/>
+                    <xs:element name="sws" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="department" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="descriptionShort" type="MMultistring"/>
+                    <xs:element name="descriptionLong" type="MMultistring"/>
+                    <xs:element name="birdAcademyCourseId" type="xs:string"/>
+                    <xs:element name="content" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="pictureUrl" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="videoTrailerUrl" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="landingPageUrl" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="availableFrom" type="xs:dateTime"/>
+                    <xs:element name="availableUntil" type="xs:dateTime"/>
+                    <xs:element name="publicationFrom" minOccurs="0" type="xs:date"/>
+                    <xs:element name="publicationUntil" minOccurs="0" type="xs:date"/>
+                    <xs:element name="courseTypes" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="selfpaced" type="MMultistring"/>
+                    <xs:element name="subjectGroups" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="languageCourseContentTypes" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="languageCourseSubjects" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="instructionLanguages" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="level" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="gerLevelGoals" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="dqrLevelGoals" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="levelRemark" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="preparesFor" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="preparesForLanguageCertificate" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="learningOutcome" type="MMultistring"/>
+                    <xs:element name="accessibility" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="capacity" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="duration" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="durationTimeUnit" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="durationRemark" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="schedule" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="workload" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="workloadPerWeek" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="ects" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="numberOnlineTeachingUnitsTotal" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="numberOnlineTeachingUnitsPerWeek" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="numberPresentialTeachingUnitsPerWeek" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="teachingUnitDuration" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="participationCondition" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="registrationPeriod" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="necessaryPriorKnowledge" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="optionalPriorKnowledge" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="necessaryPriorKnowledgeRequiresProof" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="resultCertificates" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="lecturer" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="targetGroups" type="MMultistring"/>
+                    <xs:element name="textbook" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="license" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="requiresPayment" type="MMultistring"/>
+                    <xs:element name="price" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="currency" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="paymentOptions" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="availableParticipantSpots" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="recommendedMinimumAge" minOccurs="0" type="xs:integer"/>
+                    <xs:element name="city" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="address" minOccurs="0" type="MMultistring"/>
+                    <xs:element name="geoLocation" minOccurs="0" type="MMultistring"/>
+                </xs:sequence>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <!-- ======================================================================= -->
+    <!--                             Grundstruktur für PUSH-Modifications        -->
+    <!-- ======================================================================= -->
+
+    <xs:simpleType name="MAction" final="restriction">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="CREATE" />
+            <xs:enumeration value="ADAPT" />
+            <xs:enumeration value="DELETE" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="MModification">
+        <xs:sequence>
+            <xs:element name="action" type="MAction" />
+            <xs:element name="list" type="MList" />
+            <xs:element name="id" type="MId" minOccurs="0" maxOccurs="unbounded" />
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>

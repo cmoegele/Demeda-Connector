@@ -1,0 +1,292 @@
+<?php
+
+use MosesConnector\RoomDisplay\IcsExporter;
+use MosesConnector\RoomDisplay\PublicPlanSetup;
+use MosesConnector\RoomDisplay\RoomScheduleService;
+use MosesConnector\RoomDisplay\TemporaryBookingService;
+
+/**
+ * @property MosesConnector $plugin
+ */
+class RoomDisplayController extends PluginController
+{
+    protected $allow_nobody = true;
+    protected $with_session = true;
+
+    public function before_filter(&$action, &$args)
+    {
+        parent::before_filter($action, $args);
+
+        if (!Config::get()->RESOURCES_ENABLE) {
+            throw new AccessDeniedException(
+                _('Die Raumverwaltung ist nicht aktiviert.')
+            );
+        }
+
+        $kiosk_actions = ['index', 'data', 'ics'];
+        if (in_array($action, $kiosk_actions, true)) {
+            $this->set_layout(null);
+        }
+    }
+
+    private function kioskAssetUrl(string $file): string
+    {
+        return $this->plugin->getPluginURL() . '/' . $file
+            . '?v=' . urlencode((string) $this->plugin->getPluginVersion());
+    }
+
+    private function kioskLogoUrl(): string
+    {
+        $candidates = [
+            'assets/uni-augsburg-logo-med-white.png',
+            'assets/uni-augsburg-logo-med-white.jpg',
+            'assets/uni-augsburg-logo-med.png',
+            'assets/uni-augsburg-logo-med.jpg',
+        ];
+        $base = rtrim($this->plugin->getPluginPath(), '/');
+        foreach ($candidates as $file) {
+            if (is_readable($base . '/' . $file)) {
+                return $this->kioskAssetUrl($file);
+            }
+        }
+
+        return $this->kioskAssetUrl('assets/uni-augsburg-logo-med.jpg');
+    }
+
+    public function index_action(string $room_id = ''): void
+    {
+        $room = RoomScheduleService::findPublicRoom($room_id);
+        if (!$room) {
+            throw new AccessDeniedException(
+                _('Dieser Raum ist nicht für die öffentliche Anzeige freigegeben.')
+            );
+        }
+
+        $week = \Request::get('week');
+        $week_date = $week
+            ? DateTime::createFromFormat('Y-m-d', $week) ?: new DateTime()
+            : new DateTime();
+
+        $service = new RoomScheduleService($room);
+        $payload = $service->buildWeekPayload($week_date);
+
+        $user = User::findCurrent();
+        $this->room_id = $room->id;
+        $this->room_name = $room->name;
+        $this->building_name = $room->building ? $room->building->name : '';
+        $this->room_title = $this->building_name !== ''
+            ? $this->building_name . ' ' . $room->name
+            : sprintf(_('Raum %s'), $room->name);
+        $this->seats = (int) ($room->seats ?? 0);
+        $this->schedule = $payload;
+        $this->data_url = PluginEngine::getURL(
+            $this->plugin,
+            [],
+            'room_display/data/' . $room->id
+        );
+        $this->book_url = PluginEngine::getURL(
+            $this->plugin,
+            [],
+            'room_display/book/' . $room->id
+        );
+        $this->login_url = URLHelper::getURL('dispatch.php/login', [
+            'again' => 'yes',
+            'redirect_url' => PluginEngine::getURL(
+                $this->plugin,
+                [],
+                'room_display/index/' . $room->id
+            ),
+        ]);
+        $this->refresh_seconds = max(
+            15,
+            (int) (Config::get()->MOSES_ROOM_DISPLAY_REFRESH_SECONDS ?: 60)
+        );
+        $this->reset_seconds = max(
+            30,
+            (int) (Config::get()->MOSES_ROOM_DISPLAY_RESET_SECONDS ?: 120)
+        );
+        $this->max_booking_days = max(
+            1,
+            (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_DAYS ?: 7)
+        );
+        $this->min_booking_days = max(
+            1,
+            (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_DAYS ?: 1)
+        );
+        $this->can_book = $user instanceof User
+            && ($room->userHasBookingRights($user) || $room->userHasRequestRights($user));
+        $this->is_logged_in = $user instanceof User;
+        $this->current_week = RoomScheduleService::mondayOfWeek(new DateTime())->format('Y-m-d');
+        $this->status_message = $this->resolveStatusMessage((string) \Request::get('status'));
+        $this->asset_css = $this->kioskAssetUrl('assets/room_display.css');
+        $this->asset_js  = $this->kioskAssetUrl('assets/room_display.js');
+        $this->calendar_week = (int) $payload['calendar_week'];
+        $this->calendar_year = (int) $payload['calendar_year'];
+        $this->display_hint = (string) ($payload['hint'] ?? '');
+        $this->grid = $payload['grid'];
+        $this->kiosk_today = (new DateTime())->format('Y-m-d');
+        $now = new DateTime();
+        $hour_start = (int) ($payload['grid']['hour_start'] ?? 8);
+        $hour_end = (int) ($payload['grid']['hour_end'] ?? 21);
+        $now_minutes = (int) $now->format('G') * 60 + (int) $now->format('i');
+        $start_minutes = $hour_start * 60;
+        $end_minutes = $hour_end * 60;
+        $this->kiosk_now_percent = null;
+        if ($now_minutes >= $start_minutes && $now_minutes <= $end_minutes) {
+            $this->kiosk_now_percent = (($now_minutes - $start_minutes) / ($end_minutes - $start_minutes)) * 100;
+        }
+        $this->kiosk_today_in_week = false;
+        foreach ($payload['grid']['columns'] ?? [] as $column) {
+            if (($column['date'] ?? '') === $this->kiosk_today) {
+                $this->kiosk_today_in_week = true;
+                break;
+            }
+        }
+        $this->logo_url = $this->kioskLogoUrl();
+        $this->home_url = URLHelper::getURL('dispatch.php/home');
+        $this->studip_jquery = URLHelper::getURL('assets/javascripts/jquery.min.js');
+        $this->studip_qrcode  = URLHelper::getURL('assets/javascripts/jquery.qrcode.min.js');
+    }
+
+    private function resolveStatusMessage(string $status): string
+    {
+        return match ($status) {
+            'booking' => _('Die temporäre Buchung wurde angelegt.'),
+            'request' => _('Die Raumanfrage wurde eingereicht.'),
+            default   => '',
+        };
+    }
+
+    public function data_action(string $room_id = ''): void
+    {
+        $room = RoomScheduleService::findPublicRoom($room_id);
+        if (!$room) {
+            $this->set_status(404);
+            $this->render_json(['error' => 'not_found']);
+
+            return;
+        }
+
+        $week = \Request::get('week');
+        $week_date = $week
+            ? DateTime::createFromFormat('Y-m-d', $week) ?: new DateTime()
+            : new DateTime();
+
+        $service = new RoomScheduleService($room);
+        $this->render_json($service->buildWeekPayload($week_date));
+    }
+
+    public function ics_action(string $room_id = '', string $event_key = ''): void
+    {
+        $room = RoomScheduleService::findPublicRoom($room_id);
+        if (!$room || $event_key === '') {
+            throw new AccessDeniedException();
+        }
+
+        $resolved = RoomScheduleService::resolveEvent($room, $event_key);
+        if (!$resolved) {
+            throw new AccessDeniedException();
+        }
+
+        $ics = IcsExporter::build(
+            $room,
+            $resolved['booking'],
+            $resolved['begin'],
+            $resolved['end'],
+            $resolved['title']
+        );
+
+        $filename = 'raum-' . preg_replace('/[^a-z0-9._-]+/i', '-', $room->name) . '.ics';
+
+        header('Content-Type: text/calendar; charset=utf-8');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Cache-Control: no-store');
+
+        echo $ics;
+        exit;
+    }
+
+    public function book_action(string $room_id = ''): void
+    {
+        $user = User::findCurrent();
+        if (!$user instanceof User) {
+            throw new AccessDeniedException(_('Bitte melden Sie sich an.'));
+        }
+
+        $room = RoomScheduleService::findPublicRoom($room_id);
+        if (!$room) {
+            throw new AccessDeniedException();
+        }
+
+        if (!$room->userHasBookingRights($user) && !$room->userHasRequestRights($user)) {
+            throw new AccessDeniedException(
+                _('Sie dürfen diesen Raum nicht buchen oder anfragen.')
+            );
+        }
+
+        $this->set_layout(null);
+        $this->asset_css = $this->kioskAssetUrl('assets/room_display.css');
+
+        $this->room = $room;
+        $this->room_id = $room->id;
+        $this->max_booking_days = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_DAYS ?: 7));
+        $this->min_booking_days = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_DAYS ?: 1));
+        $this->execute_book_url = PluginEngine::getURL(
+            $this->plugin,
+            [],
+            'room_display/execute_book/' . $room->id
+        );
+        $this->display_url = PluginEngine::getURL(
+            $this->plugin,
+            [],
+            'room_display/index/' . $room->id
+        );
+        $this->has_booking_rights = $room->userHasBookingRights($user);
+    }
+
+    public function execute_book_action(string $room_id = ''): void
+    {
+        if (!\Request::isPost()) {
+            throw new MethodNotAllowedException();
+        }
+
+        $user = User::findCurrent();
+        if (!$user instanceof User) {
+            throw new AccessDeniedException();
+        }
+
+        $room = RoomScheduleService::findPublicRoom($room_id);
+        if (!$room) {
+            throw new AccessDeniedException();
+        }
+
+        $begin = \Request::getDateTime('begin', 'Y-m-d\TH:i');
+        $end   = \Request::getDateTime('end', 'Y-m-d\TH:i');
+        $comment = trim((string) \Request::get('comment'));
+
+        if (!$begin || !$end) {
+            PageLayout::postError(_('Bitte Beginn und Ende angeben.'));
+            $this->redirect(
+                PluginEngine::getURL($this->plugin, [], 'room_display/book/' . $room_id)
+            );
+
+            return;
+        }
+
+        try {
+            $result = (new TemporaryBookingService($room))->create($user, $begin, $end, $comment);
+            $this->redirect(
+                PluginEngine::getURL($this->plugin, [], 'room_display/index/' . $room_id)
+                . '?status=' . urlencode($result['mode'])
+            );
+
+            return;
+        } catch (Throwable $e) {
+            PageLayout::postError($e->getMessage());
+        }
+
+        $this->redirect(
+            PluginEngine::getURL($this->plugin, [], 'room_display/book/' . $room_id)
+        );
+    }
+}

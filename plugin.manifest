@@ -1,0 +1,6 @@
+pluginname=Moses-Connector
+pluginclassname=MosesConnector
+origin=UOL
+version=1.7.0
+description=Schnittstelle zu Moses (Planungstool für die EMS)
+studipMinVersion=5.0

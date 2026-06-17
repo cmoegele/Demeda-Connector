@@ -1,0 +1,13 @@
+[Unit]
+Description=Stud.IP Test Proxy Port 8010 -> VM 192.168.122.35:80
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/socat TCP-LISTEN:8010,fork,reuseaddr,bind=0.0.0.0 TCP:192.168.122.35:80
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
