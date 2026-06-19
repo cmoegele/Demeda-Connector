@@ -26,5 +26,8 @@ else
     echo "→ CSV-Import übersprungen (keine Moses-export-*.csv im Projektroot)"
 fi
 
+echo "→ Kiosk-Demo (Studienbereiche, Veranstaltungen, Belegungen) …"
+php cli/seed_kiosk_demo.php 4 || true
+
 echo
 echo "Fertig. Kiosk-Links: Tools → Raumdisplays in Stud.IP"

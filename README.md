@@ -59,6 +59,9 @@ Details: [docs/INSTALLATION.md](docs/INSTALLATION.md)
 # Semester SoSe 2026 in Stud.IP anlegen
 php cli/seed_sose_2026_semester.php
 
+# Kiosk-Demo: Studienbereiche Humanmedizin + dichte Belegung (SR1.2, SR1.3, 01.003)
+php cli/seed_kiosk_demo.php 4
+
 # Gebäude/Räume aus Moses-Textdatei
 php cli/import_moses_gebaeude_raum.php /pfad/zu/Moses_Gebaude_Raum.txt
 

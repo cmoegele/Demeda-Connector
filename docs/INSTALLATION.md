@@ -99,7 +99,19 @@ php cli/import_all_moses_csv_schedules.php
 
 Oder über **Tools → Moses-CSV importieren** (Web-Upload).
 
-> **Wichtig:** Der Kiosk liest `resource_bookings` und `resource_booking_intervals`.  
+### Kiosk-Demo (dichte Belegung, Studienbereiche Humanmedizin)
+
+```bash
+php cli/seed_kiosk_demo.php 4
+```
+
+Legt an:
+
+- **Studienbereiche** unter „Humanmedizin“ — *Administration → Veranstaltungshierarchie*
+- **12 Demo-Veranstaltungen** `MED-DEMO-001` … `012` (Einrichtung Humanmedizin, SoSe 2026)
+- **Kiosk-Termine** in **SR1.2**, **SR1.3**, **01.003** (4 Wochen, Mo–Fr, mehrere Blöcke/Tag)
+
+> **Wichtig:** Der Kiosk liest `resource_bookings` und `resource_booking_intervals`.
 > Der Veranstaltungs-Stundenplan in Stud.IP nutzt `CourseDate` — dafür ist der Moses-API-Import nötig.
 
 ## 8. Fehlersuche

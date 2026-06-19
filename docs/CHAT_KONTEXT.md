@@ -4,6 +4,14 @@ Kurzprotokoll für Folge-Chats: Was wurde geändert, warum, offene Punkte.
 
 ## Protokoll
 
+### 2026-06-17 — Kiosk-Demo: Studienbereiche + dichte Raumbelegung
+
+- **Neu:** `cli/seed_kiosk_demo.php`, `lib/Seed/KioskDemoSeeder.php`
+- **Studienbereiche:** 11 Knoten unter Humanmedizin (`sem_tree`)
+- **Veranstaltungen:** 12× `MED-DEMO-*` für Einrichtung Humanmedizin, SoSe 2026
+- **Kiosk:** 152 Buchungen in SR1.2, SR1.3, 01.003 (4 Wochen)
+- **GUI:** Administration → Veranstaltungshierarchie; neue VA brauchen Studienbereich-Zuordnung
+
 ### 2026-06-17 — GitHub: cmoegele/Demeda-Connector veröffentlicht
 
 - **Remote:** https://github.com/cmoegele/Demeda-Connector
