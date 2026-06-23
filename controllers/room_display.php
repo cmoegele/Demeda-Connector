@@ -105,13 +105,13 @@ class RoomDisplayController extends PluginController
             30,
             (int) (Config::get()->MOSES_ROOM_DISPLAY_RESET_SECONDS ?: 120)
         );
-        $this->max_booking_days = max(
+        $this->max_booking_hours = max(
             1,
-            (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_DAYS ?: 7)
+            (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_HOURS ?: 8)
         );
-        $this->min_booking_days = max(
+        $this->min_booking_hours = max(
             1,
-            (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_DAYS ?: 1)
+            (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_HOURS ?: 1)
         );
         $this->can_book = $user instanceof User
             && ($room->userHasBookingRights($user) || $room->userHasRequestRights($user));
@@ -229,8 +229,8 @@ class RoomDisplayController extends PluginController
 
         $this->room = $room;
         $this->room_id = $room->id;
-        $this->max_booking_days = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_DAYS ?: 7));
-        $this->min_booking_days = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_DAYS ?: 1));
+        $this->max_booking_hours = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_HOURS ?: 8));
+        $this->min_booking_hours = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_HOURS ?: 1));
         $this->execute_book_url = PluginEngine::getURL(
             $this->plugin,
             [],
@@ -272,6 +272,9 @@ class RoomDisplayController extends PluginController
 
             return;
         }
+
+        $begin = TemporaryBookingService::roundToFiveMinutes($begin);
+        $end   = TemporaryBookingService::roundToFiveMinutes($end);
 
         try {
             $result = (new TemporaryBookingService($room))->create($user, $begin, $end, $comment);

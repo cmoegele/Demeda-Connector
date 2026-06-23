@@ -96,8 +96,10 @@ $config_entries = [
     ['MOSES_LOCATION_ID', '', 'string', 'Standort für neu importierte Gebäude'],
     ['MOSES_ROOM_DISPLAY_REFRESH_SECONDS', '60', 'integer', 'Auto-Refresh Raumdisplay'],
     ['MOSES_ROOM_DISPLAY_RESET_SECONDS', '120', 'integer', 'Inaktivität bis Wochen-Reset'],
-    ['MOSES_TEMP_BOOKING_MIN_DAYS', '1', 'integer', 'Mindestdauer temporärer Buchungen in Tagen'],
-    ['MOSES_TEMP_BOOKING_MAX_DAYS', '7', 'integer', 'Höchstdauer temporärer Buchungen in Tagen'],
+    ['MOSES_TEMP_BOOKING_MIN_DAYS', '1', 'integer', 'Veraltet: Mindestdauer in Tagen (siehe MOSES_TEMP_BOOKING_MIN_HOURS)'],
+    ['MOSES_TEMP_BOOKING_MAX_DAYS', '7', 'integer', 'Veraltet: Höchstdauer in Tagen (siehe MOSES_TEMP_BOOKING_MAX_HOURS)'],
+    ['MOSES_TEMP_BOOKING_MIN_HOURS', '1', 'integer', 'Mindestdauer temporärer Buchungen in Stunden'],
+    ['MOSES_TEMP_BOOKING_MAX_HOURS', '8', 'integer', 'Höchstdauer temporärer Buchungen in Stunden'],
     ['MOSES_ROOM_DISPLAY_HINT', '', 'string', 'Hinweistext unter dem Raumnamen (z. B. Türöffnung)'],
 ];
 

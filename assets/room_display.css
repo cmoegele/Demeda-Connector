@@ -386,35 +386,57 @@ body {
     top: calc(var(--mrd-top) * var(--mrd-slot-height));
     height: calc(var(--mrd-span) * var(--mrd-slot-height) - 4px);
     overflow: hidden;
-    border: 1px solid #222;
+    border: 1px solid rgba(34, 34, 34, 0.55);
     background: #fff;
-    padding: 0.25rem 0.35rem;
+    padding: 0.35rem 0.45rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    font-size: 0.78rem;
-    line-height: 1.2;
+    justify-content: flex-start;
+    gap: 0.15rem;
+    font-size: 0.9rem;
+    line-height: 1.25;
     cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
 .mrd-event-current {
-    background: var(--mrd-accent);
+    box-shadow: inset 0 0 0 2px var(--ua-secondary);
 }
 
 .mrd-event-title {
-    font-weight: 600;
+    font-family: var(--ua-font-head);
+    font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+    font-weight: 700;
+    color: #1a1a1a;
     overflow: hidden;
-    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
 }
 
 .mrd-event-subtitle {
-    align-self: flex-end;
-    text-align: right;
+    margin-top: auto;
     color: var(--mrd-muted);
-    font-size: 0.72rem;
+    font-size: 0.78rem;
+    font-weight: 500;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
 }
+
+.mrd-mod-default { background: #f7f7f7; border-color: #bdbdbd; }
+.mrd-mod-1  { background: #e8f5e9; border-color: #81c784; }
+.mrd-mod-2  { background: #e3f2fd; border-color: #64b5f6; }
+.mrd-mod-3  { background: #fff3e0; border-color: #ffb74d; }
+.mrd-mod-4  { background: #f3e5f5; border-color: #ba68c8; }
+.mrd-mod-5  { background: #e0f7fa; border-color: #4dd0e1; }
+.mrd-mod-6  { background: #fff9c4; border-color: #fff176; }
+.mrd-mod-7  { background: #fce4ec; border-color: #f48fb1; }
+.mrd-mod-8  { background: #ede7f6; border-color: #b39ddb; }
+.mrd-mod-9  { background: #dcedc8; border-color: #aed581; }
+.mrd-mod-10 { background: #ffe0b2; border-color: #ffcc80; }
+.mrd-mod-11 { background: #c8e6c9; border-color: #66bb6a; }
+.mrd-mod-12 { background: #b3e5fc; border-color: #4fc3f7; }
 
 .mrd-event-reservation {
     border-style: dashed;

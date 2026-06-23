@@ -117,6 +117,7 @@ final class RoomScheduleService
             'begin'    => $begin->format(DateTime::ATOM),
             'end'      => $end->format(DateTime::ATOM),
             'type'     => $this->bookingTypeLabel((int) $booking->booking_type),
+            'module'   => self::moduleCssClass($title),
             'detail'   => EventDetailBuilder::build($this->room, $booking, $begin, $end, $title),
         ];
     }
@@ -236,6 +237,7 @@ final class RoomScheduleService
                 'subtitle' => $slot['subtitle'],
                 'time'     => $begin->format('H:i') . '–' . $end->format('H:i'),
                 'type'     => $slot['type'],
+                'module'   => $slot['module'] ?? self::moduleCssClass((string) $slot['title']),
                 'current'  => $slot_begin_ts <= $now_ts && $now_ts < $slot_end_ts,
                 'detail'   => $slot['detail'],
                 'ics_url'  => $ics_base !== '' && isset($slot['detail']['key'])
@@ -331,6 +333,26 @@ final class RoomScheduleService
         }
 
         return $monday;
+    }
+
+    /**
+     * CSS-Klasse für modulbezogene Pastell-Färbung (z. B. MED-DEMO-009 → mrd-mod-9).
+     */
+    public static function moduleCssClass(string $title): string
+    {
+        if (preg_match('/MED-DEMO-(\d+)/i', $title, $matches)) {
+            $num = (int) $matches[1];
+
+            return 'mrd-mod-' . ((($num - 1) % 12) + 1);
+        }
+
+        if (preg_match('/\[([A-Z]{2,4})\]/', $title, $matches)) {
+            $bucket = crc32(strtoupper($matches[1])) % 12 + 1;
+
+            return 'mrd-mod-' . $bucket;
+        }
+
+        return 'mrd-mod-default';
     }
 
     /**

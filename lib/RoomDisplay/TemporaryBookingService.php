@@ -10,11 +10,12 @@ use Room;
 use User;
 
 /**
- * Temporäre Raumbuchungen (1–7 Tage) bzw. Raumanfragen.
- * Überschneidungen mit bestehenden Belegungen (z. B. Moses-Import) werden abgelehnt.
+ * Temporäre Raumbuchungen am selben Tag (1–8 h), 5-Minuten-Raster.
  */
 final class TemporaryBookingService
 {
+    private const MINUTE_STEP = 5;
+
     private Room $room;
 
     public function __construct(Room $room)
@@ -22,11 +23,25 @@ final class TemporaryBookingService
         $this->room = $room;
     }
 
+    public static function roundToFiveMinutes(DateTime $dateTime): DateTime
+    {
+        $rounded = clone $dateTime;
+        $total   = (int) $rounded->format('G') * 60 + (int) $rounded->format('i');
+        $snapped = (int) (round($total / self::MINUTE_STEP) * self::MINUTE_STEP);
+        $snapped = max(0, min(23 * 60 + 55, $snapped));
+        $rounded->setTime(intdiv($snapped, 60), $snapped % 60, 0);
+
+        return $rounded;
+    }
+
     /**
      * @return array{mode: string, id: string, message: string}
      */
     public function create(User $user, DateTime $begin, DateTime $end, string $comment = ''): array
     {
+        $begin = self::roundToFiveMinutes($begin);
+        $end   = self::roundToFiveMinutes($end);
+
         $this->validateSpan($begin, $end);
         $this->assertNoOverlap($begin, $end);
 
@@ -135,37 +150,44 @@ final class TemporaryBookingService
             );
         }
 
+        if ($begin->format('Y-m-d') !== $end->format('Y-m-d')) {
+            throw new InvalidArgumentException(
+                _('Buchungen sind nur innerhalb eines Kalendertages möglich (keine tagübergreifenden Reservierungen).')
+            );
+        }
+
         $span_seconds = $end->getTimestamp() - $begin->getTimestamp();
-        $max_days     = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_DAYS ?: 7));
-        $min_days     = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_DAYS ?: 1));
-        $max_seconds  = $max_days * 86400;
+        $min_hours    = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_HOURS ?: 1));
+        $max_hours    = max($min_hours, (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_HOURS ?: 8));
 
-        if ($span_seconds > $max_seconds) {
+        if ($span_seconds < $min_hours * 3600) {
             throw new InvalidArgumentException(
                 sprintf(
-                    _('Buchungen dürfen höchstens %u Tage dauern.'),
-                    $max_days
+                    _('Die Mindestdauer beträgt %u Stunde(n).'),
+                    $min_hours
                 )
             );
         }
 
-        $min_minutes = (int) (Config::get()->RESOURCES_MIN_BOOKING_TIME ?: 15);
-        if ($span_seconds < $min_minutes * 60) {
+        if ($span_seconds > $max_hours * 3600) {
             throw new InvalidArgumentException(
                 sprintf(
-                    _('Die Mindestdauer beträgt %u Minuten.'),
-                    $min_minutes
+                    _('Buchungen dürfen höchstens %u Stunden dauern.'),
+                    $max_hours
                 )
             );
         }
 
-        if ($min_days > 0 && $span_seconds < $min_days * 86400) {
-            throw new InvalidArgumentException(
-                sprintf(
-                    _('Temporäre Buchungen müssen mindestens %u Tag(e) dauern.'),
-                    $min_days
-                )
-            );
+        foreach ([$begin, $end] as $point) {
+            $minute = (int) $point->format('i');
+            if ($minute % self::MINUTE_STEP !== 0) {
+                throw new InvalidArgumentException(
+                    sprintf(
+                        _('Zeiten müssen in %u-Minuten-Schritten gewählt werden.'),
+                        self::MINUTE_STEP
+                    )
+                );
+            }
         }
     }
 }

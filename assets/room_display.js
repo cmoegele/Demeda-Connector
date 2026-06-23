@@ -168,6 +168,25 @@
         document.body.style.overflow = '';
     }
 
+    function moduleClassFromTitle(title) {
+        const med = title.match(/MED-DEMO-(\d+)/i);
+        if (med) {
+            const num = parseInt(med[1], 10) || 1;
+            return 'mrd-mod-' + (((num - 1) % 12) + 1);
+        }
+        const code = title.match(/\[([A-Z]{2,4})\]/);
+        if (code) {
+            let hash = 0;
+            const key = code[1].toUpperCase();
+            for (let i = 0; i < key.length; i++) {
+                hash = ((hash << 5) - hash) + key.charCodeAt(i);
+                hash |= 0;
+            }
+            return 'mrd-mod-' + (Math.abs(hash) % 12 + 1);
+        }
+        return 'mrd-mod-default';
+    }
+
     function bindEventElement(article, event) {
         if (event.detail) {
             article.dataset.detail = JSON.stringify(event.detail);
@@ -261,8 +280,10 @@
             }
             const eventsLayer = column.querySelector('.mrd-day-events');
             const article = document.createElement('article');
+            const moduleClass = event.module || moduleClassFromTitle(event.title || '');
             article.className = 'mrd-event mrd-event-' + (event.type || 'booking')
-                + (event.current ? ' mrd-event-current' : '');
+                + (event.current ? ' mrd-event-current' : '')
+                + (moduleClass ? ' ' + moduleClass : '');
             article.setAttribute('role', 'button');
             article.setAttribute('tabindex', '0');
             article.style.setProperty('--mrd-top', event.top);
@@ -273,7 +294,7 @@
             title.textContent = event.title;
             article.appendChild(title);
 
-            if (event.subtitle) {
+            if (event.subtitle && event.subtitle !== event.title) {
                 const subtitle = document.createElement('span');
                 subtitle.className = 'mrd-event-subtitle';
                 subtitle.textContent = event.subtitle;

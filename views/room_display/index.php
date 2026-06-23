@@ -99,14 +99,14 @@
                         <div class="mrd-day-events">
                             <? foreach ($grid['events'] as $event): ?>
                                 <? if ((int) $event['column'] !== (int) $column['index']) continue; ?>
-                                <article class="mrd-event mrd-event-<?= htmlReady($event['type']) ?><?= !empty($event['current']) ? ' mrd-event-current' : '' ?>"
+                                <article class="mrd-event mrd-event-<?= htmlReady($event['type']) ?><?= !empty($event['current']) ? ' mrd-event-current' : '' ?> <?= htmlReady($event['module'] ?? \MosesConnector\RoomDisplay\RoomScheduleService::moduleCssClass((string) ($event['title'] ?? ''))) ?>"
                                          role="button"
                                          tabindex="0"
                                          style="--mrd-top: <?= (int) $event['top'] ?>; --mrd-span: <?= (int) $event['span'] ?>;"
                                          data-detail="<?= htmlReady(json_encode($event['detail'] ?? [], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)) ?>"
                                          data-ics-url="<?= htmlReady($event['ics_url'] ?? '') ?>">
                                     <span class="mrd-event-title"><?= htmlReady($event['title']) ?></span>
-                                    <? if (!empty($event['subtitle'])): ?>
+                                    <? if (!empty($event['subtitle']) && $event['subtitle'] !== ($event['title'] ?? '')): ?>
                                         <span class="mrd-event-subtitle"><?= htmlReady($event['subtitle']) ?></span>
                                     <? endif ?>
                                 </article>

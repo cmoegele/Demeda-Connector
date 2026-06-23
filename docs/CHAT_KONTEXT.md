@@ -4,6 +4,12 @@ Kurzprotokoll für Folge-Chats: Was wurde geändert, warum, offene Punkte.
 
 ## Protokoll
 
+### 2026-06-17 — Kiosk: Temporärbuchung 1–8h + modulfarbene Termine
+
+- **Buchung:** nur gleicher Tag, 1–8 Stunden, 5-Minuten-Raster (Server + Formular-JS)
+- **UI:** größere Event-Titel, Pastell-Hintergründe nach MED-DEMO-Modul (`mrd-mod-1` … `12`)
+- **Dateien:** `TemporaryBookingService.php`, `book.php`, `room_display.css/js`, `RoomScheduleService.php`, Migration `15_temp_booking_hours.php`
+
 ### 2026-06-17 — Kiosk-Demo: Studienbereiche + dichte Raumbelegung
 
 - **Neu:** `cli/seed_kiosk_demo.php`, `lib/Seed/KioskDemoSeeder.php`
