@@ -4,6 +4,12 @@ Kurzprotokoll für Folge-Chats: Was wurde geändert, warum, offene Punkte.
 
 ## Protokoll
 
+### 2026-07-14 — studip-test Git/Ownership bereinigt
+
+- **Skript:** `deploy/setup_studip_test_dev_access.sh` — chown `USER:www-data`, Gruppenrechte, `git safe.directory`
+- **Doku:** `docs/INSTALLATION.md` §9
+- **Ziel:** kein `dubious ownership` mehr nach `gh auth login` auf `/var/www/studip-test`
+
 ### 2026-07-13 — Moses mplmodul EIDs (MathPlan-Stand Test)
 
 - **API:** `GET /mplmodul` (204 Module, 1 Seite), `GET /mplmodul/eid/{eid}` (exakter String)

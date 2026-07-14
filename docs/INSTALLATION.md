@@ -123,8 +123,30 @@ Legt an:
 | Kiosk leer | CSV-Import prüfen; KW/Datum passen? `resource_booking_intervals` vorhanden? |
 | `MOSES_ROOMS null` | Einstellungen speichern oder `cli/pdo_install.php` erneut |
 | Symlink-Rechte | `sudo bash scripts/install-studip-plugin.sh` |
+| Git `dubious ownership` unter `/var/www/studip-test` | Einmal: `sudo bash deploy/setup_studip_test_dev_access.sh` |
 
-## 9. Deinstallation
+## 9. Entwickler-Zugriff auf `/var/www/studip-test` (Git)
+
+Stud.IP liegt typischerweise unter `www-data`. Ohne Anpassung meldet Git nach `gh auth login`:
+
+```text
+fatal: detected dubious ownership in repository at '/var/www/studip-test'
+```
+
+**Einmal pro Test-VM** (idempotent):
+
+```bash
+cd /pfad/zu/Demeda-Connector
+sudo bash deploy/setup_studip_test_dev_access.sh
+```
+
+Das Skript:
+
+- setzt Besitzer auf `IhrBenutzer:www-data` mit Gruppen-Schreibrechten
+- trägt `safe.directory` in der globalen Git-Konfiguration ein
+- fügt den Benutzer der Gruppe `www-data` hinzu (ggf. neu anmelden)
+
+## 10. Deinstallation
 
 ```bash
 cd "$STUDIP_PATH"
