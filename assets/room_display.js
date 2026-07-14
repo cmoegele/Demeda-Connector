@@ -13,11 +13,14 @@
     const refreshMs = Math.max(15000, parseInt(root.dataset.refresh, 10) || 60000);
     const resetMs = Math.max(30000, parseInt(root.dataset.reset, 10) || 120000);
     const modalCloseMs = Math.max(5000, parseInt(root.dataset.modalCloseSeconds, 10) || 15000);
+    const modalCloseContactExtraMs = 5000;
 
     let activeWeek = getMonday(new Date());
     let lastInteraction = Date.now();
     let refreshTimer = null;
     let modalCloseTimer = null;
+    let modalCountdownTimer = null;
+    let modalCloseRemaining = 0;
     let lastMarkerMinute = -1;
 
     const els = {
@@ -33,17 +36,19 @@
         prev: document.getElementById('mrd-prev-week'),
         next: document.getElementById('mrd-next-week'),
         modal: document.getElementById('mrd-modal'),
+        modalPanel: document.querySelector('.mrd-modal-panel'),
         modalClose: document.getElementById('mrd-modal-close'),
         modalTitle: document.getElementById('mrd-modal-title'),
         modalTime: document.getElementById('mrd-modal-time'),
         modalLocation: document.getElementById('mrd-modal-location'),
-        modalLecturersWrap: document.getElementById('mrd-modal-lecturers-wrap'),
-        modalLecturers: document.getElementById('mrd-modal-lecturers'),
+        modalCountdown: document.getElementById('mrd-modal-countdown'),
         modalUnitsWrap: document.getElementById('mrd-modal-units-wrap'),
         modalUnits: document.getElementById('mrd-modal-units'),
         modalModulesWrap: document.getElementById('mrd-modal-modules-wrap'),
         modalModules: document.getElementById('mrd-modal-modules'),
+        modalContactWrap: document.getElementById('mrd-modal-contact-wrap'),
         qrCalendar: document.getElementById('mrd-qr-calendar'),
+        qrContact: document.getElementById('mrd-qr-contact'),
         icsLink: document.getElementById('mrd-ics-link'),
         exit: document.getElementById('mrd-exit'),
     };
@@ -95,18 +100,60 @@
         });
     }
 
-    function renderQr(url) {
-        if (!els.qrCalendar || !url || typeof window.jQuery === 'undefined') {
+    function renderQr(targetEl, text) {
+        if (!targetEl || !text || typeof window.jQuery === 'undefined') {
             return;
         }
-        const $qr = window.jQuery(els.qrCalendar);
+        const $qr = window.jQuery(targetEl);
         $qr.empty();
         $qr.qrcode({
-            text: url,
+            text: text,
             width: 170,
             height: 170,
             render: 'canvas',
         });
+    }
+
+    function clearQr(targetEl) {
+        if (targetEl) {
+            targetEl.innerHTML = '';
+        }
+    }
+
+    function updateModalCountdown() {
+        if (!els.modalCountdown) {
+            return;
+        }
+        if (modalCloseRemaining <= 0) {
+            els.modalCountdown.textContent = '';
+            return;
+        }
+        els.modalCountdown.textContent = 'Schließt in ' + modalCloseRemaining + ' Sek.';
+    }
+
+    function scheduleModalClose(durationMs) {
+        modalCloseRemaining = Math.max(1, Math.ceil(durationMs / 1000));
+
+        if (modalCloseTimer) {
+            clearTimeout(modalCloseTimer);
+        }
+        if (modalCountdownTimer) {
+            clearInterval(modalCountdownTimer);
+        }
+
+        updateModalCountdown();
+        modalCountdownTimer = setInterval(function () {
+            modalCloseRemaining -= 1;
+            if (modalCloseRemaining <= 0) {
+                clearInterval(modalCountdownTimer);
+                modalCountdownTimer = null;
+                els.modalCountdown.textContent = '';
+                return;
+            }
+            updateModalCountdown();
+        }, 1000);
+
+        modalCloseTimer = setTimeout(closeModal, durationMs);
     }
 
     function openModal(detail, icsUrl) {
@@ -119,28 +166,36 @@
         els.modalTime.textContent = detail.time_range || '';
         els.modalLocation.textContent = detail.location || '';
 
-        toggleSection(els.modalLecturersWrap, els.modalLecturers, detail.lecturers || []);
         toggleSection(els.modalUnitsWrap, els.modalUnits, detail.units || []);
         toggleSection(els.modalModulesWrap, els.modalModules, detail.modules || []);
 
         if (els.icsLink && icsUrl) {
             els.icsLink.href = icsUrl;
             els.icsLink.hidden = false;
-            renderQr(icsUrl);
+            renderQr(els.qrCalendar, icsUrl);
         } else if (els.icsLink) {
             els.icsLink.hidden = true;
-            if (els.qrCalendar) {
-                els.qrCalendar.innerHTML = '';
+            clearQr(els.qrCalendar);
+        }
+
+        const hasContactQr = Boolean(detail.contact_qr);
+        if (els.modalContactWrap) {
+            if (hasContactQr) {
+                els.modalContactWrap.hidden = false;
+                renderQr(els.qrContact, detail.contact_qr);
+            } else {
+                els.modalContactWrap.hidden = true;
+                clearQr(els.qrContact);
             }
         }
 
         els.modal.hidden = false;
         document.body.style.overflow = 'hidden';
 
-        if (modalCloseTimer) {
-            clearTimeout(modalCloseTimer);
-        }
-        modalCloseTimer = setTimeout(closeModal, modalCloseMs);
+        const closeDuration = hasContactQr
+            ? modalCloseMs + modalCloseContactExtraMs
+            : modalCloseMs;
+        scheduleModalClose(closeDuration);
     }
 
     function toggleSection(wrap, list, items) {
@@ -164,8 +219,17 @@
             clearTimeout(modalCloseTimer);
             modalCloseTimer = null;
         }
+        if (modalCountdownTimer) {
+            clearInterval(modalCountdownTimer);
+            modalCountdownTimer = null;
+        }
+        modalCloseRemaining = 0;
+        if (els.modalCountdown) {
+            els.modalCountdown.textContent = '';
+        }
         els.modal.hidden = true;
         document.body.style.overflow = '';
+        clearQr(els.qrContact);
     }
 
     function moduleClassFromTitle(title) {
@@ -293,6 +357,13 @@
             title.className = 'mrd-event-title';
             title.textContent = event.title;
             article.appendChild(title);
+
+            if (event.time) {
+                const time = document.createElement('span');
+                time.className = 'mrd-event-time';
+                time.textContent = event.time;
+                article.appendChild(time);
+            }
 
             if (event.subtitle && event.subtitle !== event.title) {
                 const subtitle = document.createElement('span');
@@ -469,6 +540,16 @@
     if (els.modal) {
         els.modal.querySelectorAll('[data-close]').forEach(function (el) {
             el.addEventListener('click', closeModal);
+        });
+    }
+
+    if (els.modalPanel) {
+        els.modalPanel.addEventListener('click', function () {
+            if (els.modal.hidden) {
+                return;
+            }
+            const hasContact = els.modalContactWrap && !els.modalContactWrap.hidden;
+            scheduleModalClose(hasContact ? modalCloseMs + modalCloseContactExtraMs : modalCloseMs);
         });
     }
 

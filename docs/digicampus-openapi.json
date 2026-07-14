@@ -1,0 +1,1906 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Digicampus course API",
+        "version": "0.3"
+    },
+    "servers": [
+        {
+            "url": "https://dc-dev-02.rz.uni-augsburg.de/api.php"
+        }
+    ],
+    "paths": {
+        "/uaux/course/{course_id}/singledates": {
+            "get": {
+                "tags": [
+                    "Singledates"
+                ],
+                "summary": "Get all single dates",
+                "description": "Get all single events of the given course.\n     **Requires permission: 'autor'**",
+                "operationId": "600f428526bef1ba9cba0effaf5bca08",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Body contains info about all singledates in the course."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Singledates"
+                ],
+                "summary": "Create a new singledate",
+                "description": "Creates a new single date in the given course.\n     **Requires permission: 'tutor'**",
+                "operationId": "22f8eede21a2bb1c7f62e262b39159f7",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "start_time",
+                                    "end_time"
+                                ],
+                                "properties": {
+                                    "start_time": {
+                                        "description": "Unix Timestamp",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "end_time": {
+                                        "description": "Unix Timestamp",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "room": {
+                                        "type": "string"
+                                    },
+                                    "type": {
+                                        "description": "Type of event. 1->Meeting, 2->Preliminary discussion,\n     *                     3->Written examination, 4->Study trip, 5->other date, 6->special meeting,\n     *                     7->Lecture, 8->Mündliche Prüfung",
+                                        "type": "integer",
+                                        "default": 1,
+                                        "maximum": 8,
+                                        "minimum": 1
+                                    },
+                                    "related_persons": {
+                                        "description": "Array of User-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "anyOf": [
+                                                {
+                                                    "description": "UserID",
+                                                    "type": "string"
+                                                },
+                                                {
+                                                    "description": "UserName",
+                                                    "type": "string"
+                                                }
+                                            ]
+                                        },
+                                        "default": "[]"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Body contains the id of the newly created singledate."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/cycledates": {
+            "get": {
+                "tags": [
+                    "Cycledates"
+                ],
+                "summary": "Get all recuring dates",
+                "description": "Get all recuring events of the given course.\n     **Requires permission: 'autor'**",
+                "operationId": "355897a389e219402434d256db42c45a",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Body contains info about all cycledates in the course."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Cycledates"
+                ],
+                "summary": "Create a new cycledate",
+                "description": "Creates a new recuring event in the given course.\n     **Requires permission: 'tutor'**",
+                "operationId": "2d793bd0333c8872f12a03d5a241ab39",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "start_time",
+                                    "end_time",
+                                    "cycle"
+                                ],
+                                "properties": {
+                                    "start_time": {
+                                        "description": "Unix Timestamp. Note that the time-of-day-part of the timestamp is used as the start time of every session",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "end_time": {
+                                        "description": "Unix Timestamp. Note that the time-of-day-part of the timestamp is used as the end time of every session",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "cycle": {
+                                        "description": "0->weekly, 1->fortnightly, 2->triweekly",
+                                        "type": "integer",
+                                        "default": 0,
+                                        "maximum": 2,
+                                        "minimum": 0
+                                    },
+                                    "sws": {
+                                        "description": "Number of hours per week",
+                                        "type": "integer",
+                                        "minimum": 1
+                                    },
+                                    "description": {
+                                        "description": "String describing the cycle date",
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Body contains the id of the newly created cycledate."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/cycledates/{metadate_id}/date/{date_id}": {
+            "get": {
+                "tags": [
+                    "Cycledates"
+                ],
+                "summary": "Get a single date of a recuring event",
+                "description": "Get the given single date of the specified recuring event.\n     **Requires permission: 'autor'**",
+                "operationId": "fdfe74c1545fd16576ed39be28208624",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "metadate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "date_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Body contains info about the single date."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Cycledates"
+                ],
+                "summary": "Modify single date of recuring event",
+                "description": "Modifys one or more fields of the specified single date in the given recuring event. If the times are changed the date gets converted to a singledate.\n     **Requires permission: 'tutor'**",
+                "operationId": "5e823e9165f9c92bc326c43482dbd43e",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "metadate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "date_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "start_time": {
+                                        "description": "Unix Timestamp",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "end_time": {
+                                        "description": "Unix Timestamp",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "type": {
+                                        "description": "Type of event. 1->Meeting, 2->Preliminary discussion,\n     *                     3->Written examination, 4->Study trip, 5->other date, 6->special meeting,\n     *                     7->Lecture, 8->Mündliche Prüfung",
+                                        "type": "integer",
+                                        "default": 1,
+                                        "maximum": 8,
+                                        "minimum": 1
+                                    },
+                                    "room": {
+                                        "type": "string"
+                                    },
+                                    "related_persons": {
+                                        "description": "Array of User-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "anyOf": [
+                                                {
+                                                    "description": "UserID",
+                                                    "type": "string"
+                                                },
+                                                {
+                                                    "description": "UserName",
+                                                    "type": "string"
+                                                }
+                                            ]
+                                        },
+                                        "default": "[]"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Body contains no data."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Cycledates"
+                ],
+                "summary": "Restore a single date of a recuring event",
+                "description": "Restore a single date of a recuring event.\n     **Requires permission: 'tutor'**",
+                "operationId": "99f3d321aac43d76e2fe554f94579507",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "metadate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "date_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Body contains the id of the newly created singledate."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/singledates/{singledate_id}": {
+            "get": {
+                "tags": [
+                    "Singledates"
+                ],
+                "summary": "Get a single date",
+                "description": "Get the given single events of the specified course.\n     **Requires permission: 'autor'**",
+                "operationId": "2fd9f08015a54c44be1bd8679ac852f5",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "singledate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Body contains info about the singledate."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Singledates"
+                ],
+                "summary": "Modify singledate",
+                "description": "Modifies one or more fields of the specified singledate.\n     **Requires permission: 'tutor'**",
+                "operationId": "dd54143d975d832ee290ba34369a9327",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "singledate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "start_time": {
+                                        "description": "Unix Timestamp",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "end_time": {
+                                        "description": "Unix Timestamp",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "type": {
+                                        "description": "Type of event. 1->Meeting, 2->Preliminary discussion,\n     *                     3->Written examination, 4->Study trip, 5->other date, 6->special meeting,\n     *                     7->Lecture, 8->Mündliche Prüfung",
+                                        "type": "integer",
+                                        "default": 1,
+                                        "maximum": 8,
+                                        "minimum": 1
+                                    },
+                                    "room": {
+                                        "type": "string"
+                                    },
+                                    "related_persons": {
+                                        "description": "Array of User-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "anyOf": [
+                                                {
+                                                    "description": "UserID",
+                                                    "type": "string"
+                                                },
+                                                {
+                                                    "description": "UserName",
+                                                    "type": "string"
+                                                }
+                                            ]
+                                        },
+                                        "default": "[]"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Modified"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Singledates"
+                ],
+                "summary": "Delete a single date",
+                "description": "Delete the given single events from the specified course.\n     **Requires permission: 'dozent'**",
+                "operationId": "dc64d2cc619f03ee83637672621e64e1",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "singledate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Body contains no data."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/cycledates/{metadate_id}": {
+            "get": {
+                "tags": [
+                    "Cycledates"
+                ],
+                "summary": "Get a recuring event",
+                "description": "Get the given recuring event of the specified course.\n     **Requires permission: 'autor'**",
+                "operationId": "5a4ac0578dceb4cccf6916a74c6ae4ff",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "metadate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Body contains info about all cycledates in the course."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Cycledates"
+                ],
+                "summary": "Modify recuring event",
+                "description": "Modifys one or more fields of the specified recuring event.\n     **Requires permission: 'tutor'**",
+                "operationId": "f7c836ae1a9ecbdaadadb2780037e6e2",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "metadate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "start_time": {
+                                        "description": "Unix Timestamp. Note that the time-of-day-part of the timestamp is used as the start time of every session",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "end_time": {
+                                        "description": "Unix Timestamp. Note that the time-of-day-part of the timestamp is used as the end time of every session",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "cycle": {
+                                        "description": "0->weekly, 1->fortnightly, 2->triweekly",
+                                        "type": "integer",
+                                        "default": 0,
+                                        "maximum": 2,
+                                        "minimum": 0
+                                    },
+                                    "sws": {
+                                        "description": "Number of hours per week",
+                                        "type": "integer",
+                                        "minimum": 1
+                                    },
+                                    "description": {
+                                        "description": "String describing the cycle date",
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "Body contains no data."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Cycledates"
+                ],
+                "summary": "Delete a recuring event",
+                "description": "Delete the given recuring events from the specified course.\n     **Requires permission: 'dozent'**",
+                "operationId": "08b264605c1b27afb70377dc2ddd167b",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "metadate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Body contains no data."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/cycledates/{cycledate_id}/date/{date_id}": {
+            "delete": {
+                "tags": [
+                    "Cycledates"
+                ],
+                "summary": "Delete a single date from recuring event",
+                "description": "Delete the given single date from the specified recuring event.\n     **Requires permission: 'dozent'**",
+                "operationId": "a5e8b61d426d62c33b1457cf7123ad8f",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "cycledate_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "date_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Body contains no data."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Get course info",
+                "description": "Gets info of given course, optionally filtering out attributes\n     **Requires permission: 'autor'**",
+                "operationId": "96243e6641dfcc1af01bc745c8b42872",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Body contains info about the course."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Modify course",
+                "description": "Modifys one or more fields of the specified course.\n     **Requires permission: 'dozent'**",
+                "operationId": "5e178f83c8e6023b5ea4c1a7784953b0",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "typ": {
+                                        "type": "integer"
+                                    },
+                                    "semester": {
+                                        "type": "string",
+                                        "example": "WS2023"
+                                    },
+                                    "heimateinrichtung": {
+                                        "type": "string"
+                                    },
+                                    "dozenten": {
+                                        "description": "Array of User-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "dauer": {
+                                        "description": "Duration of the course in whole semesters",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "max_teilnehmer": {
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "ects": {
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "beschreibung": {
+                                        "type": "string"
+                                    },
+                                    "untertitel": {
+                                        "type": "string"
+                                    },
+                                    "einrichtungen": {
+                                        "description": "Array of IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "tutoren": {
+                                        "description": "Array of User-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "autoren": {
+                                        "description": "Array of User-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "studienbereiche": {
+                                        "description": "Array of IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "gesperrt": {
+                                        "type": "boolean"
+                                    },
+                                    "unterrichtssprache": {
+                                        "description": "One of: 'deutsch', 'arabisch', 'chinesisch', 'englisch', 'französisch', 'italienisch', 'japanisch', 'portugiesisch', 'rumänisch', 'russisch', 'schwedisch', 'spanisch', 'türkisch'",
+                                        "type": "string"
+                                    },
+                                    "weitere_unterrichtssprache": {
+                                        "description": "String describing other languages used in the course",
+                                        "type": "string"
+                                    },
+                                    "online": {
+                                        "description": "Does the course take place online?",
+                                        "type": "boolean"
+                                    },
+                                    "praesenz": {
+                                        "description": "Does the course take place in presence?",
+                                        "type": "boolean"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "No data is returned"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Delete/Archive course",
+                "description": "Deletes or archives the given course.\n     **Requires permission: 'dozent**'",
+                "operationId": "2bd402d81e2b7dbbc1c0c42f72919e13",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "delete",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No data is returned"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course": {
+            "post": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Create new course",
+                "description": "Creates a new course.\n     **Requires permission: 'dozent'**",
+                "operationId": "69909246e9fcfd3e9db2bd0d03bc8ce0",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "typ",
+                                    "semester",
+                                    "heimateinrichtung",
+                                    "dozenten"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "typ": {
+                                        "type": "integer"
+                                    },
+                                    "semester": {
+                                        "type": "string",
+                                        "example": "WS2023"
+                                    },
+                                    "heimateinrichtung": {
+                                        "type": "string"
+                                    },
+                                    "dozenten": {
+                                        "description": "Array of User-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "dauer": {
+                                        "description": "Duration of the course in whole semesters",
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "max_teilnehmer": {
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "ects": {
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "beschreibung": {
+                                        "type": "string"
+                                    },
+                                    "untertitel": {
+                                        "type": "string"
+                                    },
+                                    "einrichtungen": {
+                                        "description": "Array of IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "tutoren": {
+                                        "description": "Array of User-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "autoren": {
+                                        "description": "Array of User-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "studienbereiche": {
+                                        "description": "Array of IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    },
+                                    "gesperrt": {
+                                        "type": "boolean"
+                                    },
+                                    "unterrichtssprache": {
+                                        "description": "One of: 'deutsch', 'arabisch', 'chinesisch', 'englisch', 'französisch', 'italienisch', 'japanisch', 'portugiesisch', 'rumänisch', 'russisch', 'schwedisch', 'spanisch', 'türkisch'",
+                                        "type": "string"
+                                    },
+                                    "weitere_unterrichtssprache": {
+                                        "description": "String describing other languages used in the course",
+                                        "type": "string"
+                                    },
+                                    "online": {
+                                        "description": "Does the course take place online?",
+                                        "type": "boolean"
+                                    },
+                                    "praesenz": {
+                                        "description": "Does the course take place in presence?",
+                                        "type": "boolean"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Body contains the id of the newly created course."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/members": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Get course members",
+                "description": "Gets all members of given course.\n     **Requires permission: 'autor'**",
+                "operationId": "8eef82581b35b36c3575cf1f4528b221",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of all members, that are part of the course."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/members/{role}": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Get course members with role",
+                "description": "Gets all members of given course that have the specified role\n     **Requires permission: 'autor'**",
+                "operationId": "d787b4d6af0410597c517a73d402e584",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "role",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of all members, that are part of the course and have the given role."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/lvgruppen": {
+            "get": {
+                "tags": [
+                    "Courses"
+                ],
+                "summary": "Get all linked course groups",
+                "description": "Gets course groups(LV-Gruppen) that are linked to the given course.",
+                "operationId": "f2ff099fc898fe036b2b9022f920470c",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of all course groups that are linked to the course."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/pgroups": {
+            "get": {
+                "tags": [
+                    "Participant groups"
+                ],
+                "summary": "Gets all participant groups",
+                "description": "Gets all participant groups of the given course.\n     **Requires permission: 'autor'**",
+                "operationId": "c41ed6e58ddb55ed8a2887bcdaf471ee",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Body contains a list of all participant groups"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Participant groups"
+                ],
+                "summary": "Create new participant group",
+                "description": "Creates a new participant group.\n     **Requires permission: 'dozent'**",
+                "operationId": "b1f3144021074cf6024cab3ace7bed4f",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "size"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "size": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "position": {
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "selfassign": {
+                                        "description": "0->No selfassign, 1->Selfassign to multiple groups, 2->Selfassign exclusive",
+                                        "type": "integer",
+                                        "default": 0,
+                                        "maximum": 2,
+                                        "minimum": 0
+                                    },
+                                    "selfassign_start": {
+                                        "description": "Unix timestamp",
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "selfassign_end": {
+                                        "description": "Unix timestamp",
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "makefolder": {
+                                        "type": "boolean",
+                                        "default": false
+                                    },
+                                    "dates": {
+                                        "description": "Array of Singledate-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "examples": {
+                                "pgroup-post-1": {
+                                    "summary": "Using default Values",
+                                    "value": "{\"name\": \"SomeFancyName\", \"size\": 10, \"position\": 0, \"selfassign\": 0, \"selfassign_start\": 0, \"selfassign_end\": 0, \"makefolder\": false, \"dates\":[]}"
+                                },
+                                "pgroup-post-2": {
+                                    "summary": "Using only required fields",
+                                    "value": "{\"name\": \"SomeFancyName\", \"size\": 10 }"
+                                },
+                                "pgroup-post-3": {
+                                    "summary": "Adding dates",
+                                    "value": "{\"name\": \"SomeFancyName\", \"size\": 10, \"dates\":[\"1234567890abcdef\", \"fedcba0987654321\"]}"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Body contains the newly created participant group."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/pgroups/{pgroup_id}": {
+            "get": {
+                "tags": [
+                    "Participant groups"
+                ],
+                "summary": "Get all info for a participant group",
+                "description": "Get all info for the given participant group.\n     **Requires permission: 'autor'**",
+                "operationId": "3a95b16304ab23ceaf3b9c32a844f2fe",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pgroup_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Body contains all info available for the given participant group"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Participant groups"
+                ],
+                "summary": "Replace attributes",
+                "description": "Replaces one or more attributes of the given participant group.\n     **Requires permission: 'dozent'**",
+                "operationId": "f5feb9659a558d30976c9471cff2cf83",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pgroup_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "name": {
+                                        "type": "string"
+                                    },
+                                    "size": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "position": {
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "selfassign": {
+                                        "description": "0->No selfassign, 1->Selfassign to multiple groups, 2->Selfassign exclusive",
+                                        "type": "integer",
+                                        "default": 0,
+                                        "maximum": 2,
+                                        "minimum": 0
+                                    },
+                                    "selfassign_start": {
+                                        "description": "Unix timestamp",
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "selfassign_end": {
+                                        "description": "Unix timestamp",
+                                        "type": "integer",
+                                        "default": 0,
+                                        "minimum": 0
+                                    },
+                                    "dates": {
+                                        "description": "Array of Singledate-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string"
+                                        },
+                                        "default": "[]"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "examples": {
+                                "pgroup-put-1": {
+                                    "summary": "Change some attributes",
+                                    "value": "{\"name\": \"SomeOtherFancyName\", \"dates\":[{\"id\":\"1234567890abcdef\"}, {\"id\":\"fedcba0987654321\"}]}"
+                                },
+                                "pgroup-put-2": {
+                                    "summary": "Clear dates",
+                                    "value": "{\"dates\":[]}"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "204": {
+                        "description": "No data is returned on success."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Participant groups"
+                ],
+                "summary": "Delete participant group",
+                "description": "Deletes the given participant group. Does not remove folders belonging to the group.\n     **Requires permission: 'dozent'**",
+                "operationId": "8f8b85832fedde8dd4c216bd087a4ca1",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pgroup_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No data is returned on success."
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/pgroups/{pgroup_id}/dates": {
+            "get": {
+                "tags": [
+                    "Participant group dates"
+                ],
+                "summary": "List dates of  participant group",
+                "description": "Gets a list of all dates that are currently assigned to the given participant group.\n     **Requires permission: 'autor'**",
+                "operationId": "f2d1f4d273544f72ecc919b2933ce610",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pgroup_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of all dates of a participant group"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Participant group dates"
+                ],
+                "summary": "Append dates",
+                "description": "Append supplied list of dates to currently assigned dates.\n     **Requires permission: 'dozent'**",
+                "operationId": "134761a35bfb93327caaf32c9f7420c6",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pgroup_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "dates": {
+                                        "description": "Array of Singledate-IDs",
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "default": "[]"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "examples": {
+                                "pgroup-date-put-1": {
+                                    "summary": "Using single singledate-id",
+                                    "value": "{\"dates\": [ {\"id\": \"1234567890abcdef\"} ] }"
+                                },
+                                "pgroup-date-put-2": {
+                                    "summary": "Multiple singledate-ids at once",
+                                    "value": "{\"dates\": [ {\"id\": \"1234567890abcdef\"}, {\"id\": \"0987654321fedcba\"} ] }"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "List of all dates that are now assigned to this participant group"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Participant group dates"
+                ],
+                "summary": "Replace current dates",
+                "description": "Replaces all dates that are currently linked to the given participant group with the supplied dates.\n     **Requires permission: 'dozent'**",
+                "operationId": "ccecd4462364d1779aace1697a243990",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pgroup_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "dates"
+                                ],
+                                "properties": {
+                                    "dates": {
+                                        "description": "Array of Singledate-IDs. May be empty",
+                                        "type": "array",
+                                        "items": {
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "type": "object"
+                                        },
+                                        "default": "[]"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "examples": {
+                                "pgroup-date-post-1": {
+                                    "summary": "Using single singledate-id",
+                                    "value": "{\"dates\": [ {\"id\": \"1234567890abcdef\"} ] }"
+                                },
+                                "pgroup-date-post-2": {
+                                    "summary": "Multiple singledate-ids at once",
+                                    "value": "{\"dates\": [ {\"id\": \"1234567890abcdef\" } ,{\"id\": \"0987654321fedcba\"} ] }"
+                                },
+                                "pgroup-date-post-3": {
+                                    "summary": "Clear all dates from pgroup",
+                                    "value": "{\"dates\": [] }"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "List of all dates that are now assigned to the participant group"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        },
+        "/uaux/course/{course_id}/pgroups/{pgroup_id}/members": {
+            "get": {
+                "tags": [
+                    "Participant group members"
+                ],
+                "summary": "List members of participant group",
+                "description": "Gets a list of all users that are currently assigned as members of the given participant group.\n     **Requires permission: 'autor'**",
+                "operationId": "ab867734931976c2576de08569d96165",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pgroup_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of all member-ids of a participant group"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Participant group members"
+                ],
+                "summary": "Append members",
+                "description": "Append supplied list of user_ids/usernames to currently assigned members.\n     **Requires permission: 'dozent'**",
+                "operationId": "0d342af266cc8e70bfa1a4502407340a",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pgroup_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "members": {
+                                        "description": "Array of userids and/or usernames. Userids take precedence over usernames",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object"
+                                        },
+                                        "default": "[]"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "examples": {
+                                "pgroup-member-post-1": {
+                                    "summary": "Using user_id",
+                                    "value": "{\"members\": [ { \"user_id\": \"1234567890abcdefd\"} ] }"
+                                },
+                                "pgroup-member-post-2": {
+                                    "summary": "Using username",
+                                    "value": "{\"members\": [ { \"username\": \"testkennung\"} ] }"
+                                },
+                                "pgroup-member-post-3": {
+                                    "summary": "Using multiple username",
+                                    "value": "{\"members\": [ { \"username\": \"testkennung1\"}, {\"username\": \"testkennung2\"} ] }"
+                                },
+                                "pgroup-member-post-4": {
+                                    "summary": "Mixing user_ids and usernames",
+                                    "value": "{\"members\": [ { \"username\": \"testkennung3\"}, {\"user_id\": \"1234567890abcdef\"} ] }"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Array containing all group members"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Participant group members"
+                ],
+                "summary": "Replace members",
+                "description": "Replace currently assigned members with supplied list. Empty list clears members.\n     **Requires permission: 'dozent'**",
+                "operationId": "7f5bcaf6de24f71120cf2236886e26ce",
+                "parameters": [
+                    {
+                        "name": "course_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pgroup_id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "members": {
+                                        "description": "Array of userids and/or usernames. Userids take precedence over usernames",
+                                        "type": "array",
+                                        "items": {
+                                            "type": "object"
+                                        },
+                                        "default": "[]"
+                                    }
+                                },
+                                "type": "object"
+                            },
+                            "examples": {
+                                "pgroup-member-post-1": {
+                                    "summary": "Using user_id",
+                                    "value": "{\"members\": [ { \"user_id\": \"1234567890abcdefd\"} ] }"
+                                },
+                                "pgroup-member-post-2": {
+                                    "summary": "Using username",
+                                    "value": "{\"members\": [ { \"username\": \"testkennung\"} ] }"
+                                },
+                                "pgroup-member-post-3": {
+                                    "summary": "Using multiple username",
+                                    "value": "{\"members\": [ { \"username\": \"testkennung1\"}, {\"username\": \"testkennung2\"} ] }"
+                                },
+                                "pgroup-member-post-4": {
+                                    "summary": "Mixing user_ids and usernames",
+                                    "value": "{\"members\": [ { \"username\": \"testkennung3\"}, {\"user_id\": \"1234567890abcdef\"} ] }"
+                                },
+                                "pgroup-member-post-5": {
+                                    "summary": "Clear all members from group",
+                                    "value": "{\"members\": [] }"
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Array of all group members"
+                    }
+                },
+                "security": [
+                    {
+                        "privateToken": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "privateToken": {
+                "type": "apiKey",
+                "description": "To retrieve your private token, log in to Digicampus and navigate to Profile -> Personal details -> Token",
+                "name": "PRIVATE-TOKEN",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Singledates",
+            "description": "Singledates"
+        },
+        {
+            "name": "Cycledates",
+            "description": "Cycledates"
+        },
+        {
+            "name": "Courses",
+            "description": "Courses"
+        },
+        {
+            "name": "Participant groups",
+            "description": "Participant groups"
+        },
+        {
+            "name": "Participant group dates",
+            "description": "Participant group dates"
+        },
+        {
+            "name": "Participant group members",
+            "description": "Participant group members"
+        }
+    ]
+}

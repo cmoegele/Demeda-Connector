@@ -345,7 +345,7 @@ final class MosesAPI
                 'http' => [
                     'ignore_errors' => true,
                     'header' => [
-                        'Authorization: ' . $this->token
+                        'Authorization: ' . ApiAuth::mosesAuthorizationHeader($this->token),
                     ]
                 ]
             ])

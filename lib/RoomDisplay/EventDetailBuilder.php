@@ -5,10 +5,10 @@ use Course;
 use DateTime;
 use ResourceBooking;
 use Room;
-use User;
 
 /**
  * Detaildaten für die Raumaushang-Detailansicht (Modal).
+ * Kiosk: keine personenbezogenen Anzeigen — Kontakt nur als QR-Payload.
  */
 final class EventDetailBuilder
 {
@@ -43,36 +43,13 @@ final class EventDetailBuilder
             'room'       => $room->name,
             'building'   => $building,
             'location'   => $location,
-            'lecturers'  => self::lecturers($booking),
+            'lecturers'  => [],
             'units'      => self::teachingUnits($booking),
             'modules'    => self::studyModules($booking),
             'type'       => (int) $booking->booking_type,
+            'contact_qr' => TemporaryBookingService::contactQrPayload($booking),
+            'is_kiosk'   => TemporaryBookingService::isKioskBooking($booking),
         ];
-    }
-
-    /**
-     * @return string[]
-     */
-    private static function lecturers(ResourceBooking $booking): array
-    {
-        $names = [];
-
-        if ($booking->getAssignedUserType() === 'course') {
-            $course = $booking->assigned_course_date->course ?? null;
-            if ($course instanceof Course) {
-                foreach ($course->getMembersWithStatus('dozent', true) as $member) {
-                    $names[] = $member->getFullName();
-                }
-            }
-        } elseif ($booking->getAssignedUserType() === 'user' && $booking->assigned_user instanceof User) {
-            $names[] = $booking->assigned_user->getFullName();
-        }
-
-        if (!$names && $booking->booking_user instanceof User) {
-            $names[] = $booking->booking_user->getFullName();
-        }
-
-        return array_values(array_unique(array_filter($names)));
     }
 
     /**

@@ -5,7 +5,6 @@ use Config;
 use DateTime;
 use ResourceBooking;
 use Room;
-use User;
 
 /**
  * Liefert Belegungsdaten für das Raumdisplay (Kiosk, Raumaushang-Stil).
@@ -138,13 +137,8 @@ final class RoomScheduleService
 
     private function eventSubtitle(ResourceBooking $booking): string
     {
-        $name = trim((string) $booking->getAssignedUserName());
-        if ($name !== '') {
-            return preg_replace('/\s+/', ' ', $name) ?? $name;
-        }
-
-        if ($booking->booking_user instanceof User) {
-            return $booking->booking_user->getFullName();
+        if (TemporaryBookingService::isKioskBooking($booking)) {
+            return '';
         }
 
         return '';

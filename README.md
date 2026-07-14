@@ -11,6 +11,7 @@ Basis: [Moses-Connector](https://github.com/uniol-development/MosesConnector) v1
 | Bereich | Beschreibung |
 |---------|--------------|
 | Moses-API | Import von Studiengängen, Veranstaltungen, Räumen, Basisgruppen |
+| Digicampus-Bridge (CLI) | Moses-Stundenplan → Digicampus OpenAPI `singledates` ohne Stud.IP-Plugin |
 | Raumdisplay (Kiosk) | Wochenraster, Terminblöcke, Detail-Modal, Uni-Augsburg-CI |
 | Moses-CSV-Import | Belegungsdaten für Kiosk (`resource_bookings` + Intervalle) |
 | Gebäude/Raum-Import | Parser/Importer für Moses-Gebäude-Raum-Exporte |

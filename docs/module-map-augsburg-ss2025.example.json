@@ -1,0 +1,8 @@
+{
+  "_comment": "Digicampus veranstaltungsnummer → course_id. Moses-Seite oft suffixed (MED-0072_WLK1.4) oder kombiniert (MED-0001_GdM1 ; MED-1001_GdM1).",
+  "MED-0014": "33b5a167739be35b8f06f6f6f64ff52d",
+  "MED-0072": "33b5a167739be35b8f06f6f6f64ff52d",
+  "MED-0072_WLK1.4": "33b5a167739be35b8f06f6f6f64ff52d",
+  "MED-0001_GdM1": "BEISPIEL_COURSE_ID_GdM1",
+  "MED-1001_GdM1": "BEISPIEL_COURSE_ID_GdM1"
+}

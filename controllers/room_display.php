@@ -1,6 +1,7 @@
 <?php
 
 use MosesConnector\RoomDisplay\IcsExporter;
+use MosesConnector\RoomDisplay\KioskBookingPolicy;
 use MosesConnector\RoomDisplay\PublicPlanSetup;
 use MosesConnector\RoomDisplay\RoomScheduleService;
 use MosesConnector\RoomDisplay\TemporaryBookingService;
@@ -23,7 +24,7 @@ class RoomDisplayController extends PluginController
             );
         }
 
-        $kiosk_actions = ['index', 'data', 'ics'];
+        $kiosk_actions = ['index', 'data', 'ics', 'book', 'execute_book'];
         if (in_array($action, $kiosk_actions, true)) {
             $this->set_layout(null);
         }
@@ -71,6 +72,7 @@ class RoomDisplayController extends PluginController
         $payload = $service->buildWeekPayload($week_date);
 
         $user = User::findCurrent();
+        $kiosk_booking = KioskBookingPolicy::isEnabled();
         $this->room_id = $room->id;
         $this->room_name = $room->name;
         $this->building_name = $room->building ? $room->building->name : '';
@@ -109,12 +111,11 @@ class RoomDisplayController extends PluginController
             1,
             (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_HOURS ?: 8)
         );
-        $this->min_booking_hours = max(
-            1,
-            (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_HOURS ?: 1)
-        );
-        $this->can_book = $user instanceof User
-            && ($room->userHasBookingRights($user) || $room->userHasRequestRights($user));
+        $this->min_booking_minutes = TemporaryBookingService::minDurationMinutes();
+        $this->max_booking_minutes = TemporaryBookingService::maxDurationMinutes();
+        $this->booking_duration_label = TemporaryBookingService::durationRangeLabel();
+        $this->can_book = $kiosk_booking;
+        $this->kiosk_booking_enabled = $kiosk_booking;
         $this->is_logged_in = $user instanceof User;
         $this->current_week = RoomScheduleService::mondayOfWeek(new DateTime())->format('Y-m-d');
         $this->status_message = $this->resolveStatusMessage((string) \Request::get('status'));
@@ -208,9 +209,10 @@ class RoomDisplayController extends PluginController
 
     public function book_action(string $room_id = ''): void
     {
-        $user = User::findCurrent();
-        if (!$user instanceof User) {
-            throw new AccessDeniedException(_('Bitte melden Sie sich an.'));
+        if (!KioskBookingPolicy::isEnabled()) {
+            throw new AccessDeniedException(
+                _('Temporäre Buchungen am Kiosk sind derzeit deaktiviert.')
+            );
         }
 
         $room = RoomScheduleService::findPublicRoom($room_id);
@@ -218,19 +220,16 @@ class RoomDisplayController extends PluginController
             throw new AccessDeniedException();
         }
 
-        if (!$room->userHasBookingRights($user) && !$room->userHasRequestRights($user)) {
-            throw new AccessDeniedException(
-                _('Sie dürfen diesen Raum nicht buchen oder anfragen.')
-            );
-        }
-
         $this->set_layout(null);
         $this->asset_css = $this->kioskAssetUrl('assets/room_display.css');
+        $this->asset_keyboard_js = $this->kioskAssetUrl('assets/room_display_keyboard.js');
 
         $this->room = $room;
         $this->room_id = $room->id;
         $this->max_booking_hours = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MAX_HOURS ?: 8));
-        $this->min_booking_hours = max(1, (int) (Config::get()->MOSES_TEMP_BOOKING_MIN_HOURS ?: 1));
+        $this->min_booking_minutes = TemporaryBookingService::minDurationMinutes();
+        $this->max_booking_minutes = TemporaryBookingService::maxDurationMinutes();
+        $this->booking_duration_label = TemporaryBookingService::durationRangeLabel();
         $this->execute_book_url = PluginEngine::getURL(
             $this->plugin,
             [],
@@ -241,7 +240,33 @@ class RoomDisplayController extends PluginController
             [],
             'room_display/index/' . $room->id
         );
-        $this->has_booking_rights = $room->userHasBookingRights($user);
+        $this->error_message = trim((string) \Request::get('error'));
+    }
+
+    private function parseBookingDateTime(string $prefix): ?DateTime
+    {
+        $date = trim((string) \Request::get($prefix . '_date'));
+        $hour = trim((string) \Request::get($prefix . '_hour'));
+        $minute = trim((string) \Request::get($prefix . '_minute'));
+
+        if ($date !== '' && $hour !== '' && $minute !== '') {
+            $parsed = DateTime::createFromFormat(
+                'Y-m-d H:i',
+                $date . ' ' . $hour . ':' . $minute
+            );
+
+            return $parsed ?: null;
+        }
+
+        $combined = trim((string) \Request::get($prefix));
+        if ($combined !== '') {
+            $parsed = DateTime::createFromFormat('Y-m-d\TH:i', $combined);
+            if ($parsed instanceof DateTime) {
+                return $parsed;
+            }
+        }
+
+        return null;
     }
 
     public function execute_book_action(string $room_id = ''): void
@@ -250,9 +275,10 @@ class RoomDisplayController extends PluginController
             throw new MethodNotAllowedException();
         }
 
-        $user = User::findCurrent();
-        if (!$user instanceof User) {
-            throw new AccessDeniedException();
+        if (!KioskBookingPolicy::isEnabled()) {
+            throw new AccessDeniedException(
+                _('Temporäre Buchungen am Kiosk sind derzeit deaktiviert.')
+            );
         }
 
         $room = RoomScheduleService::findPublicRoom($room_id);
@@ -260,14 +286,16 @@ class RoomDisplayController extends PluginController
             throw new AccessDeniedException();
         }
 
-        $begin = \Request::getDateTime('begin', 'Y-m-d\TH:i');
-        $end   = \Request::getDateTime('end', 'Y-m-d\TH:i');
+        $begin = $this->parseBookingDateTime('begin');
+        $end   = $this->parseBookingDateTime('end');
         $comment = trim((string) \Request::get('comment'));
+        $contactEmail = trim((string) \Request::get('contact_email'));
+        $contactPhone = trim((string) \Request::get('contact_phone'));
 
         if (!$begin || !$end) {
-            PageLayout::postError(_('Bitte Beginn und Ende angeben.'));
             $this->redirect(
                 PluginEngine::getURL($this->plugin, [], 'room_display/book/' . $room_id)
+                . '?error=' . urlencode(_('Bitte Beginn und Ende angeben.'))
             );
 
             return;
@@ -277,19 +305,28 @@ class RoomDisplayController extends PluginController
         $end   = TemporaryBookingService::roundToFiveMinutes($end);
 
         try {
-            $result = (new TemporaryBookingService($room))->create($user, $begin, $end, $comment);
+            $result = (new TemporaryBookingService($room))->create(
+                $begin,
+                $end,
+                $comment,
+                $contactEmail,
+                $contactPhone
+            );
+            $week = RoomScheduleService::mondayOfWeek($begin)->format('Y-m-d');
             $this->redirect(
                 PluginEngine::getURL($this->plugin, [], 'room_display/index/' . $room_id)
                 . '?status=' . urlencode($result['mode'])
+                . '&week=' . urlencode($week)
             );
 
             return;
         } catch (Throwable $e) {
-            PageLayout::postError($e->getMessage());
-        }
+            $this->redirect(
+                PluginEngine::getURL($this->plugin, [], 'room_display/book/' . $room_id)
+                . '?error=' . urlencode($e->getMessage())
+            );
 
-        $this->redirect(
-            PluginEngine::getURL($this->plugin, [], 'room_display/book/' . $room_id)
-        );
+            return;
+        }
     }
 }

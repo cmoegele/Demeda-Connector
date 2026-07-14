@@ -4,6 +4,115 @@ Kurzprotokoll für Folge-Chats: Was wurde geändert, warum, offene Punkte.
 
 ## Protokoll
 
+### 2026-07-13 — Moses mplmodul EIDs (MathPlan-Stand Test)
+
+- **API:** `GET /mplmodul` (204 Module, 1 Seite), `GET /mplmodul/eid/{eid}` (exakter String)
+- **GdM-Beispiel:** `MED-0001_GdM1 ; MED-1001_GdM1` (Semikolon + Leerzeichen — wie mit Erika abgestimmt)
+- **WLK Sem.4-relevant:** `MED-0072`, `MED-0072_WLK1.3`, `MED-0072_WLK1.4` — **MED-0014 fehlt** auf Test noch
+- **Submodul:** `mplsubmodul` mit Parent `mplModul.eidFromImport`
+- **CLI:** `cli/moses_module_probe.php --filter=MED-0072`
+- **Parser:** `ModuleNumber::lookupKeys()` splittet `;` und leitet `MED-0072` aus `MED-0072_WLK1.4` ab
+
+### 2026-07-13 — Modulnummer als Cross-System-ID (MED-0014 / MED-0072)
+
+- **Digicampus:** `nummer` = `MED-0014; MED-0072` am Kurs `33b5a167…` (WLK Sem. 4)
+- **Moses:** External-ID auf `mplmodul.eidFromImport` (z. B. `MED-0072` vorhanden, `MED-0014` auf Test noch nicht)
+- **Bridge:** `--module-map` (JSON Modul→course_id), `MosesModuleResolver` (Termin + LV-Vorlage → Modulnummern)
+- **Beispiel:** `docs/module-map-augsburg-ss2025.example.json`
+- **Offen:** LV-Vorlagen haben oft leeres `mplPoModulList` — Modul-Verknüpfung in Moses nachpflegen oder ExternalID direkt am Termin
+
+### 2026-07-13 — Fokus SS2025 + WLK Sem. 4 (Digicampus)
+
+- **Moses SS2025:** ~5644 Termine als **JSON-Array** (keine Pagination) — Client angepasst
+- **veranstaltungEid Augsburg:** z. B. `WLK_4_OL_…-SS2025`, nicht Stud.IP-32hex
+- **Digicampus Testkurs:** `33b5a167739be35b8f06f6f6f64ff52d` (WLK Sem. 4), 73 Singledates, Semester `1455a7329c20e1189fe309822eff6c1a`
+- **Mapping:** `--veranstaltung-prefix=WLK_4` + `--default-course-id=…` (76 Moses-Termine ≈ 73 DC-Termine)
+- **Beispiel:** `docs/course-map-augsburg.example.json`, `data/local.env.example` auf SS2025
+
+### 2026-07-13 — Moses Bearer-Auth + Live-Test Uni-Augsburg
+
+- **Moses Test:** `Authorization: Bearer <Token>` (nicht nur Raw-Token); `lib/ApiAuth.php`
+- **URL:** `https://moses-unia-test.mathplan.de/moses/api/v1/` — Semester-Export OK (11 Semester)
+- **Stundenplan:** `semesterEid` z. B. `SS2024`, `SS2025` (`eidFromImport`); SS2024 aktuell **0** Einträge auf Test-Instanz
+- **Digicampus:** Token + `PRIVATE-TOKEN`; Kurs-ID für singledates-Test nötig (`cli/digicampus_api_probe.php`)
+- **Secrets:** nur lokal in `data/local.env` (Vorlage `data/local.env.example`), nicht committen
+
+### 2026-07-13 — Moses→Digicampus Bridge (CLI, ohne Plugin)
+
+- **Neu:** `DigicampusAPI.php`, `lib/Bridge/*` (HTTP-Client, SQLite-Mapping, Sync-Logik), `cli/moses_digicampus_sync.php`
+- **Spec:** `docs/digicampus-openapi.json`; Mapping-DB standard `data/moses_digicampus_map.sqlite`
+- **Flow:** Moses `mplstundenplan` → POST/PUT `singledates`; Hash-Vergleich verhindert unnötige Updates; optional `--prune`
+- **Env:** `MOSES_API_*`, `DIGICAMPUS_API_URL`, `DIGICAMPUS_PRIVATE_TOKEN`, `MOSES_SEMESTER_EID`
+- **Offen:** Live-Test mit echtem Token; pgroups-Sync später
+- **Uni-Augsburg Test:** `MOSES_API_URL=https://moses-unia-test.mathplan.de/moses/api/v1/`; Probe: `cli/moses_api_probe.php`
+- **Hinweis:** Token aus Chat lieferte 401 — Rechte unter `api_rechte.html` prüfen (`semester`, `mplstundenplan`)
+
+### 2026-07-13 — Digicampus OpenAPI v0.3 ausgewertet
+
+- **Spec:** `https://dc-dev-02.rz.uni-augsburg.de/course_api_info/openapi.json` (81 KB, 15 Endpunkte, Auth: Header `PRIVATE-TOKEN`)
+- **Abgedeckt:** Kurse CRUD, `singledates`/`cycledates` CRUD, **Teilnehmergruppen** (`pgroups` + Termin-/Mitglieder-Zuordnung)
+- **Nicht in API:** Kurs-Einschreibung (`/members` nur GET) → passt zu **IDM**; keine Raum-Ressourcen-API (`room` nur Textfeld)
+- **Architektur:** Moses-Bridge per OpenAPI auf **Digicampus-Hauptserver**; **Kiosk/Tablet** weiter auf **2. Stud.IP-Server Med** (Plugin/CSV/`resource_bookings`)
+
+### 2026-07-13 — Digicampus OpenAPI statt Plugin (Machbarkeit)
+
+- **Kontext:** Augsburg nutzt Stud.IP als **Digicampus**; RZ stellt **Course API** (OAS 3.0, `api.php`, u. a. `/uaux/course/{course_id}/singledates`, `cycledates`) — Kollegen wollen **kein Plugin**.
+- **Nachbildbar (Kern):** Moses `mplstundenplan` → **POST/PUT singledates** mit externer Mapping-Tabelle `moses_buchung_id → singledate_id`; Duplikat-Vermeidung wie im Plugin (`md5`-Logik) durch gespeicherte Digicampus-IDs + **PUT** bei Änderung (Dozent, Zeit, Raum).
+- **Plugin heute:** legt **keine** neuen Kurse an (`veranstaltungEid` muss existieren); Termine, Statusgruppen, Raumbuchungen, zweiter Schritt **Anmeldungen** (`import_dates_sse`).
+- **Offen in OpenAPI-Sicht:** Endpunkte für **Teilnehmer/Statusgruppen**, **Raumbuchungen**, **Kurs-Anlage** — Spec lokal/VPN beschaffen (`openapi.json` von `dc-dev-02…`).
+- **Architektur-Vorschlag:** Standalone **Moses-Bridge** (CLI/Cron, PHP wie `lib/MosesAPI.php` + neuer `DigicampusAPI`-Client), kein Stud.IP-Plugin; Kiosk weiter über `resource_bookings` oder eigene Raum-API.
+
+### 2026-06-17 — Kiosk: Tastatur E-Mail/Telefon + Großbuchstaben
+
+- **Fix:** Eingabe per eigener Cursor-Position (kein Fokusverlust auf Touch)
+- **Touch:** `pointerdown` statt nur `click`; `inputmode="none"`
+- **Text:** Standard **GROSSBUCHSTABEN** (⇧/ABC umschalten); nach Leerzeichen wieder Groß
+- **E-Mail:** Kleinbuchstaben; **Telefon:** Ziffern
+- **Dateien:** `room_display_keyboard.js`, `room_display.css`
+
+### 2026-06-17 — Kiosk: Mindestdauer 15 Minuten
+
+- **Neu:** `MOSES_TEMP_BOOKING_MIN_MINUTES` (Standard 15), Migration `17`
+- Buchungen ab **15 Min.** bis 8 Std. (Start/Ende weiter im 5-Min-Raster)
+- **Dateien:** `TemporaryBookingService.php`, `book.php`, `room_display.php`, Migration `17`
+
+### 2026-06-17 — Kiosk: Tastatur verdeckt Buttons nicht mehr
+
+- **Fix:** Buchen/Zurück als fixe Leiste **über** der virtuellen Tastatur (`z-index`, `--mrd-vk-height`)
+- **Tastatur:** Button „Fertig“, automatisches Scrollen zum aktiven Feld
+- **Dateien:** `room_display_keyboard.js`, `room_display.css`
+
+### 2026-06-17 — Kiosk: anonyme Buchung ohne Stud.IP-Login
+
+- **Kein Login** mehr für Temporärbuchung (`MOSES_KIOSK_BOOKING_ENABLED`, Migration `16`)
+- **Kein Stud.IP-Benutzer** in `booking_user_id` / `range_id` — Direkteinsatz wie Demo-Seed
+- **Kontakt** ausschließlich aus Formular (E-Mail/Tel. → `internal_comment` + QR)
+- **Titel** = eingegebener Zweck (z. B. „Übungsgruppe3“), nicht Personenname
+- **Dateien:** `KioskBookingWriter.php`, `KioskBookingPolicy.php`, `TemporaryBookingService.php`, `room_display.php`, `book.php`, `index.php`
+
+### 2026-06-17 — Kiosk: datenschutzfreundlich, Kontakt-QR, Modal 15s
+
+- **Keine Personennamen** im Kiosk (weder Lehrende noch Buchungsnutzer im Raster/Modal)
+- **Kontakt** temporärer Buchungen nur als **vCard-QR** (E-Mail/Telefon nicht im Klartext)
+- **Modal:** 15 s Anzeige, bei Kontakt-QR 20 s; Countdown „Schließt in X Sek.“
+- **Dateien:** `EventDetailBuilder.php`, `RoomScheduleService.php`, `TemporaryBookingService.php`, `index.php`, `room_display.js`, `room_display.css`
+
+### 2026-06-17 — Kiosk: Buchung repariert, Kontakt, virtuelle Tastatur
+
+- **Fix:** `range_id` = User-ID (Stud.IP NOT NULL) — Buchung schlug mit `range_id must not be null` fehl
+- **Konflikt:** Meldung nennt belegenden Termin inkl. Uhrzeit (z. B. Lerngruppe/Veranstaltungstitel)
+- **Formular:** Zweck + E-Mail oder Handynr. Pflicht; virtuelle Tastatur (`room_display_keyboard.js`)
+- **Idle:** 20 s ohne Eingabe → Rückkehr zur Wochenübersicht
+- **Raster:** Uhrzeit größer, fett, zentriert unter Titel
+- **Dateien:** `TemporaryBookingService.php`, `book.php`, `room_display.php`, `room_display.css`, `room_display_keyboard.js`
+
+### 2026-06-17 — Kiosk: Uhrzeit im Raster, Buchungsformular, Fehleranzeige
+
+- **Raster:** Start–Ende unter dem Titel (`mrd-event-time`, z. B. `10:15–12:00`)
+- **Buchung:** Datum + Stunden/Minuten-Dropdowns (5-Min-Schritte, touch-tauglich)
+- **Fix:** Fehler als `?error=` auf Buchungsseite (Overlap etc. sichtbar); Redirect zur gebuchten KW
+- **Hinweis:** Überlappung mit Demo-Terminen (z. B. 12:15–14:00) wird jetzt angezeigt
+
 ### 2026-06-17 — Kiosk: Temporärbuchung 1–8h + modulfarbene Termine
 
 - **Buchung:** nur gleicher Tag, 1–8 Stunden, 5-Minuten-Raster (Server + Formular-JS)

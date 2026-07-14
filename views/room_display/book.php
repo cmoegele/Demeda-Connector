@@ -7,168 +7,319 @@
     <link rel="stylesheet" href="<?= htmlReady($asset_css) ?>">
 </head>
 <body class="moses-room-display moses-room-booking"
-      data-min-hours="<?= (int) $min_booking_hours ?>"
-      data-max-hours="<?= (int) $max_booking_hours ?>">
+      data-min-minutes="<?= (int) $min_booking_minutes ?>"
+      data-max-minutes="<?= (int) $max_booking_minutes ?>"
+      data-display-url="<?= htmlReady($display_url) ?>"
+      data-idle-seconds="20">
 <main class="mrd-booking-form">
-    <h1><?= htmlReady($room->name) ?></h1>
-    <p>
-        <? if ($has_booking_rights): ?>
+    <header class="mrd-booking-header">
+        <h1><?= htmlReady($room->name) ?></h1>
+        <p>
             <?= sprintf(
-                _('Direktbuchung als temporäre Reservierung (%u–%u Stunden, gleicher Tag, 5-Minuten-Raster).'),
-                (int) $min_booking_hours,
-                (int) $max_booking_hours
+                _('Direktbuchung als temporäre Reservierung (%s, gleicher Tag, 5-Minuten-Raster).'),
+                $booking_duration_label
             ) ?>
-        <? else: ?>
-            <?= sprintf(
-                _('Raumanfrage (%u–%u Stunden, gleicher Tag, Freigabe erforderlich).'),
-                (int) $min_booking_hours,
-                (int) $max_booking_hours
-            ) ?>
-        <? endif ?>
-    </p>
+        </p>
+        <p class="mrd-booking-notice">
+            <?= _('Ohne Stud.IP-Anmeldung — Kontakt nur über die hier eingegebene E-Mail oder Handynummer. '
+                . 'Nach Änderungen an Räumen oder Einstellungen in Stud.IP kann die Buchungsfunktion '
+                . 'erneut eingerichtet werden müssen.') ?>
+        </p>
+    </header>
+
+    <p class="mrd-idle-hint" id="mrd-idle-hint" aria-live="polite"></p>
+
+    <? if (!empty($error_message)): ?>
+        <div class="mrd-flash mrd-flash-error" role="alert"><?= htmlReady($error_message) ?></div>
+    <? endif ?>
 
     <form method="post" action="<?= htmlReady($execute_book_url) ?>" id="mrd-booking-form">
         <?= CSRFProtection::tokenTag() ?>
 
+        <fieldset class="mrd-booking-fieldset">
+            <legend><?= _('Beginn') ?></legend>
+            <label class="mrd-booking-date">
+                <?= _('Datum') ?>
+                <input type="date" name="begin_date" id="mrd-begin-date" required>
+            </label>
+            <div class="mrd-time-row">
+                <label>
+                    <?= _('Uhrzeit') ?>
+                    <select name="begin_hour" id="mrd-begin-hour" required></select>
+                </label>
+                <span class="mrd-time-sep">:</span>
+                <label>
+                    <span class="mrd-sr-only"><?= _('Minuten') ?></span>
+                    <select name="begin_minute" id="mrd-begin-minute" required></select>
+                </label>
+            </div>
+        </fieldset>
+
+        <fieldset class="mrd-booking-fieldset">
+            <legend><?= _('Ende') ?></legend>
+            <label class="mrd-booking-date">
+                <?= _('Datum') ?>
+                <input type="date" name="end_date" id="mrd-end-date" required>
+            </label>
+            <div class="mrd-time-row">
+                <label>
+                    <?= _('Uhrzeit') ?>
+                    <select name="end_hour" id="mrd-end-hour" required></select>
+                </label>
+                <span class="mrd-time-sep">:</span>
+                <label>
+                    <span class="mrd-sr-only"><?= _('Minuten') ?></span>
+                    <select name="end_minute" id="mrd-end-minute" required></select>
+                </label>
+            </div>
+        </fieldset>
+
         <label>
-            <?= _('Beginn') ?>
-            <input type="datetime-local" name="begin" id="mrd-booking-begin" required step="300">
+            <?= _('Zweck / Kommentar') ?> <span class="mrd-required">*</span>
+            <textarea name="comment" id="mrd-comment" rows="3" required minlength="3"
+                      data-vk="text"
+                      placeholder="<?= _('z. B. Repetitorium Anatomie, Übungsgruppe 3, Prüfungsvorbereitung …') ?>"></textarea>
+            <span class="mrd-field-hint"><?= _('Pflichtfeld — kurz beschreiben, wofür der Raum genutzt wird.') ?></span>
         </label>
 
         <label>
-            <?= _('Ende') ?>
-            <input type="datetime-local" name="end" id="mrd-booking-end" required step="300">
+            <?= _('Kontakt-E-Mail') ?>
+            <input type="text" name="contact_email" id="mrd-contact-email"
+                   data-vk="email"
+                   inputmode="email"
+                   placeholder="<?= _('name@uni-augsburg.de') ?>">
         </label>
 
         <label>
-            <?= _('Zweck / Kommentar') ?>
-            <textarea name="comment" rows="3" placeholder="<?= _('Optional') ?>"></textarea>
+            <?= _('Handynummer') ?>
+            <input type="text" name="contact_phone" id="mrd-contact-phone"
+                   data-vk="phone"
+                   inputmode="tel"
+                   placeholder="<?= _('z. B. 0171 1234567') ?>">
         </label>
+        <p class="mrd-field-hint mrd-contact-hint">
+            <span class="mrd-required">*</span>
+            <?= _('Mindestens E-Mail oder Handynummer angeben (für Rückfragen).') ?>
+        </p>
 
         <p class="mrd-hint" id="mrd-booking-hint"></p>
 
         <div class="mrd-booking-actions">
             <button type="submit" class="mrd-btn mrd-btn-primary">
-                <?= $has_booking_rights ? _('Buchen') : _('Anfrage senden') ?>
+                <?= _('Buchen') ?>
             </button>
             <a class="mrd-btn" href="<?= htmlReady($display_url) ?>"><?= _('Zurück') ?></a>
         </div>
     </form>
 </main>
+<script src="<?= htmlReady($asset_keyboard_js) ?>"></script>
 <script>
 (function () {
     'use strict';
 
     const root = document.body;
-    const minHours = Math.max(1, parseInt(root.dataset.minHours, 10) || 1);
-    const maxHours = Math.max(minHours, parseInt(root.dataset.maxHours, 10) || 8);
-    const beginEl = document.getElementById('mrd-booking-begin');
-    const endEl = document.getElementById('mrd-booking-end');
+    const minMinutes = Math.max(15, parseInt(root.dataset.minMinutes, 10) || 15);
+    const maxMinutes = Math.max(minMinutes, parseInt(root.dataset.maxMinutes, 10) || 480);
+    const displayUrl = root.dataset.displayUrl || '';
+    const idleSeconds = Math.max(5, parseInt(root.dataset.idleSeconds, 10) || 20);
+    const beginDate = document.getElementById('mrd-begin-date');
+    const endDate = document.getElementById('mrd-end-date');
+    const beginHour = document.getElementById('mrd-begin-hour');
+    const beginMinute = document.getElementById('mrd-begin-minute');
+    const endHour = document.getElementById('mrd-end-hour');
+    const endMinute = document.getElementById('mrd-end-minute');
     const hintEl = document.getElementById('mrd-booking-hint');
+    const idleHint = document.getElementById('mrd-idle-hint');
     const form = document.getElementById('mrd-booking-form');
+    const contactEmail = document.getElementById('mrd-contact-email');
+    const contactPhone = document.getElementById('mrd-contact-phone');
+    const commentField = document.getElementById('mrd-comment');
+
+    let idleRemaining = idleSeconds;
+    let idleTimer = null;
 
     function pad(n) {
         return String(n).padStart(2, '0');
     }
 
-    function snap(date) {
-        const d = new Date(date.getTime());
-        const total = d.getHours() * 60 + d.getMinutes();
-        const snapped = Math.round(total / 5) * 5;
-        d.setHours(Math.floor(snapped / 60), snapped % 60, 0, 0);
-        return d;
+    function fillHours(select) {
+        for (let h = 7; h <= 21; h++) {
+            const opt = document.createElement('option');
+            opt.value = pad(h);
+            opt.textContent = pad(h);
+            select.appendChild(opt);
+        }
     }
 
-    function toLocalInputValue(date) {
-        return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate())
-            + 'T' + pad(date.getHours()) + ':' + pad(date.getMinutes());
+    function fillMinutes(select) {
+        for (let m = 0; m < 60; m += 5) {
+            const opt = document.createElement('option');
+            opt.value = pad(m);
+            opt.textContent = pad(m);
+            select.appendChild(opt);
+        }
     }
 
-    function parseInput(el) {
-        if (!el || !el.value) {
+    function snapMinute(m) {
+        return Math.min(55, Math.round(m / 5) * 5);
+    }
+
+    function setDateValue(input, date) {
+        input.value = date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+    }
+
+    function setTimeValues(hourSelect, minuteSelect, date) {
+        hourSelect.value = pad(date.getHours());
+        minuteSelect.value = pad(snapMinute(date.getMinutes()));
+    }
+
+    function readDateTime(dateInput, hourSelect, minuteSelect) {
+        if (!dateInput.value) {
             return null;
         }
-        return snap(new Date(el.value));
+        return new Date(
+            dateInput.value + 'T' + hourSelect.value + ':' + minuteSelect.value + ':00'
+        );
     }
 
-    function defaultRange() {
-        const start = snap(new Date());
-        start.setMinutes(start.getMinutes() + (5 - (start.getMinutes() % 5 || 5)));
-        const end = new Date(start.getTime() + minHours * 3600000);
-        return { start: snap(start), end: snap(end) };
+    function formatDuration(minutes) {
+        if (minutes < 60) {
+            return minutes + ' <?= _('Minuten') ?>';
+        }
+        if (minutes % 60 === 0) {
+            return (minutes / 60) + ' <?= _('Stunden') ?>';
+        }
+        const hours = Math.floor(minutes / 60);
+        const rest = minutes % 60;
+        return hours + ' <?= _('Std.') ?> ' + rest + ' <?= _('Min.') ?>';
+    }
+
+    function durationMinutes(begin, end) {
+        return Math.round((end - begin) / 60000);
     }
 
     function updateHint() {
-        const begin = parseInput(beginEl);
-        const end = parseInput(endEl);
+        const begin = readDateTime(beginDate, beginHour, beginMinute);
+        const end = readDateTime(endDate, endHour, endMinute);
         if (!begin || !end || !hintEl) {
             return;
         }
-        const hours = (end - begin) / 3600000;
-        if (begin.toDateString() !== end.toDateString()) {
+        const minutes = durationMinutes(begin, end);
+        if (beginDate.value !== endDate.value) {
             hintEl.textContent = '<?= _('Ende muss am selben Tag wie der Beginn liegen.') ?>';
             return;
         }
-        if (hours < minHours || hours > maxHours) {
-            hintEl.textContent = '<?= _('Dauer') ?> ' + minHours + '–' + maxHours + ' <?= _('Stunden.') ?>';
+        if (minutes < minMinutes || minutes > maxMinutes) {
+            hintEl.textContent = '<?= _('Dauer') ?>: ' + formatDuration(minMinutes)
+                + ' – ' + formatDuration(maxMinutes);
             return;
         }
-        hintEl.textContent = Math.round(hours * 10) / 10 + ' <?= _('Stunden') ?>';
+        hintEl.textContent = formatDuration(minutes);
     }
 
     function onBeginChange() {
-        const begin = parseInput(beginEl);
+        endDate.value = beginDate.value;
+        const begin = readDateTime(beginDate, beginHour, beginMinute);
         if (!begin) {
             return;
         }
-        beginEl.value = toLocalInputValue(begin);
-        const end = parseInput(endEl);
-        if (!end || end <= begin || end.toDateString() !== begin.toDateString()) {
-            const next = new Date(begin.getTime() + minHours * 3600000);
-            endEl.value = toLocalInputValue(snap(next));
+        let end = readDateTime(endDate, endHour, endMinute);
+        if (!end || end <= begin) {
+            end = new Date(begin.getTime() + minMinutes * 60000);
+            setTimeValues(endHour, endMinute, end);
         }
         updateHint();
     }
 
-    function onEndChange() {
-        const begin = parseInput(beginEl);
-        let end = parseInput(endEl);
-        if (!begin || !end) {
+    function resetIdleTimer() {
+        idleRemaining = idleSeconds;
+        updateIdleHint();
+        if (idleTimer) {
+            clearInterval(idleTimer);
+        }
+        idleTimer = setInterval(function () {
+            idleRemaining -= 1;
+            updateIdleHint();
+            if (idleRemaining <= 0) {
+                clearInterval(idleTimer);
+                if (displayUrl) {
+                    window.location.href = displayUrl;
+                }
+            }
+        }, 1000);
+    }
+
+    function updateIdleHint() {
+        if (!idleHint) {
             return;
         }
-        if (end.toDateString() !== begin.toDateString()) {
-            end = new Date(begin);
-            end.setHours(23, 55, 0, 0);
-        }
-        endEl.value = toLocalInputValue(end);
-        updateHint();
+        idleHint.textContent = '<?= _('Zurück zur Übersicht in') ?> ' + idleRemaining + ' <?= _('Sekunden (bei Eingabe wird der Timer zurückgesetzt).') ?>';
     }
 
-    const defaults = defaultRange();
-    beginEl.value = toLocalInputValue(defaults.start);
-    endEl.value = toLocalInputValue(defaults.end);
+    [beginDate, beginHour, beginMinute, endDate, endHour, endMinute].forEach(function (el) {
+        el.addEventListener('change', function () {
+            if (el === beginDate) {
+                endDate.value = beginDate.value;
+            }
+            updateHint();
+            resetIdleTimer();
+        });
+    });
+    beginHour.addEventListener('change', onBeginChange);
+    beginMinute.addEventListener('change', onBeginChange);
+
+    fillHours(beginHour);
+    fillHours(endHour);
+    fillMinutes(beginMinute);
+    fillMinutes(endMinute);
+
+    const start = new Date();
+    start.setMinutes(start.getMinutes() + (5 - (start.getMinutes() % 5 || 5)));
+    const endDefault = new Date(start.getTime() + minMinutes * 60000);
+    setDateValue(beginDate, start);
+    setDateValue(endDate, start);
+    setTimeValues(beginHour, beginMinute, start);
+    setTimeValues(endHour, endMinute, endDefault);
     updateHint();
 
-    beginEl.addEventListener('change', onBeginChange);
-    endEl.addEventListener('change', onEndChange);
+    ['click', 'touchstart', 'keydown', 'input', 'change'].forEach(function (eventName) {
+        document.addEventListener(eventName, resetIdleTimer, { passive: true });
+    });
+    resetIdleTimer();
 
     form.addEventListener('submit', function (ev) {
         onBeginChange();
-        onEndChange();
-        const begin = parseInput(beginEl);
-        const end = parseInput(endEl);
+        const begin = readDateTime(beginDate, beginHour, beginMinute);
+        const end = readDateTime(endDate, endHour, endMinute);
+        const email = (contactEmail.value || '').trim();
+        const phone = (contactPhone.value || '').trim();
+        const comment = (commentField.value || '').trim();
+
         if (!begin || !end) {
+            ev.preventDefault();
             return;
         }
-        const hours = (end - begin) / 3600000;
-        if (begin.toDateString() !== end.toDateString()) {
+        if (comment.length < 3) {
+            ev.preventDefault();
+            alert('<?= _('Bitte einen Zweck/Kommentar mit mindestens 3 Zeichen angeben.') ?>');
+            return;
+        }
+        if (!email && !phone) {
+            ev.preventDefault();
+            alert('<?= _('Bitte E-Mail oder Handynummer angeben.') ?>');
+            return;
+        }
+        const minutes = durationMinutes(begin, end);
+        if (beginDate.value !== endDate.value) {
             ev.preventDefault();
             alert('<?= _('Buchungen nur am selben Tag möglich.') ?>');
             return;
         }
-        if (hours < minHours || hours > maxHours) {
+        if (minutes < minMinutes || minutes > maxMinutes) {
             ev.preventDefault();
-            alert('<?= _('Bitte eine Dauer zwischen') ?> ' + minHours + ' <?= _('und') ?> ' + maxHours + ' <?= _('Stunden wählen.') ?>');
+            alert('<?= _('Bitte eine Dauer zwischen') ?> '
+                + formatDuration(minMinutes) + ' <?= _('und') ?> ' + formatDuration(maxMinutes)
+                + ' <?= _('wählen.') ?>');
         }
     });
 })();

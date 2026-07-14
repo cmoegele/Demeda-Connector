@@ -23,6 +23,13 @@ Thumbs.db
 *.log
 cache/
 tmp/
+data/moses_digicampus_map.json
+data/moses_digicampus_map.sqlite
+data/local.env
+data/api_probe_tmp.json
+data/mplmodul_p1.json
+data/ss2025_page1.json
+data/moses_export_*.json
 
 # Große Exporte (lokal ablegen, nicht ins Repo)
 Moses-export-*.csv

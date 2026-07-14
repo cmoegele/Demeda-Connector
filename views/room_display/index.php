@@ -106,6 +106,9 @@
                                          data-detail="<?= htmlReady(json_encode($event['detail'] ?? [], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)) ?>"
                                          data-ics-url="<?= htmlReady($event['ics_url'] ?? '') ?>">
                                     <span class="mrd-event-title"><?= htmlReady($event['title']) ?></span>
+                                    <? if (!empty($event['time'])): ?>
+                                        <span class="mrd-event-time"><?= htmlReady($event['time']) ?></span>
+                                    <? endif ?>
                                     <? if (!empty($event['subtitle']) && $event['subtitle'] !== ($event['title'] ?? '')): ?>
                                         <span class="mrd-event-subtitle"><?= htmlReady($event['subtitle']) ?></span>
                                     <? endif ?>
@@ -121,13 +124,9 @@
     <button type="button" class="mrd-nav mrd-nav-next" id="mrd-next-week" aria-label="<?= _('Nächste Woche') ?>">›</button>
 </section>
 
-<? if ($can_book || !$is_logged_in): ?>
+<? if (!empty($kiosk_booking_enabled)): ?>
 <footer class="mrd-footer">
-    <? if ($can_book): ?>
-        <a class="mrd-footer-link" href="<?= htmlReady($book_url) ?>"><?= _('Temporär buchen') ?></a>
-    <? else: ?>
-        <a class="mrd-footer-link" href="<?= htmlReady($login_url) ?>"><?= _('Anmelden zum Buchen') ?></a>
-    <? endif ?>
+    <a class="mrd-footer-link" href="<?= htmlReady($book_url) ?>"><?= _('Temporär buchen') ?></a>
 </footer>
 <? endif ?>
 
@@ -141,11 +140,6 @@
                 <p class="mrd-modal-time" id="mrd-modal-time"></p>
                 <p class="mrd-modal-location" id="mrd-modal-location"></p>
 
-                <section class="mrd-modal-section" id="mrd-modal-lecturers-wrap" hidden>
-                    <h3><?= _('Lehrende') ?></h3>
-                    <ul id="mrd-modal-lecturers"></ul>
-                </section>
-
                 <section class="mrd-modal-section" id="mrd-modal-units-wrap" hidden>
                     <h3><?= _('Lehreinheit') ?></h3>
                     <ul id="mrd-modal-units"></ul>
@@ -155,6 +149,8 @@
                     <h3><?= _('Studienmodule') ?></h3>
                     <ul id="mrd-modal-modules"></ul>
                 </section>
+
+                <p class="mrd-modal-countdown" id="mrd-modal-countdown" aria-live="polite"></p>
             </div>
 
             <aside class="mrd-modal-side">
@@ -163,9 +159,10 @@
                     <div id="mrd-qr-calendar" class="mrd-qr"></div>
                     <a class="mrd-qr-link" id="mrd-ics-link" href="#" download><?= _('Termin herunterladen (.ics)') ?></a>
                 </div>
-                <div class="mrd-qr-block mrd-qr-future">
-                    <h3><?= _('Anwesenheit') ?></h3>
-                    <p class="mrd-qr-placeholder"><?= _('QR-Code für Anwesenheitserfassung — in Vorbereitung') ?></p>
+                <div class="mrd-qr-block mrd-qr-contact" id="mrd-modal-contact-wrap" hidden>
+                    <h3><?= _('Kontakt') ?></h3>
+                    <p class="mrd-qr-hint"><?= _('Zum Kontakt aufnehmen QR-Code scannen.') ?></p>
+                    <div id="mrd-qr-contact" class="mrd-qr"></div>
                 </div>
             </aside>
         </div>
