@@ -29,6 +29,7 @@
 
 <header class="mrd-topbar">
     <div class="mrd-clock-wrap">
+        <div class="mrd-date" id="mrd-date" aria-live="polite"></div>
         <div class="mrd-analog-clock" id="mrd-analog-clock" aria-hidden="true">
             <div class="mrd-analog-face">
                 <span class="mrd-hand mrd-hand-hour"></span>
@@ -47,10 +48,13 @@
                 <? endif ?>
             </div>
             <img class="mrd-logo" src="<?= htmlReady($logo_url) ?>" alt="<?= _('Universität Augsburg — Medizinische Fakultät') ?>">
+            <? if (!empty($kiosk_booking_enabled)): ?>
+                <a class="mrd-temp-book" href="<?= htmlReady($book_url) ?>">
+                    <span class="mrd-temp-book-label"><?= _('Temporär buchen') ?></span>
+                    <span class="mrd-temp-book-hint"><?= _('Hinweis für ungestörtes Lernen hier Temporär buchen!') ?></span>
+                </a>
+            <? endif ?>
         </div>
-        <? if (!empty($display_hint)): ?>
-            <p class="mrd-hint" id="mrd-hint"><?= htmlReady($display_hint) ?></p>
-        <? endif ?>
     </div>
 
     <button type="button" class="mrd-topbar-close" id="mrd-exit" aria-label="<?= _('Schließen') ?>" title="<?= _('Zurück / Schließen') ?>">×</button>
@@ -123,12 +127,6 @@
 
     <button type="button" class="mrd-nav mrd-nav-next" id="mrd-next-week" aria-label="<?= _('Nächste Woche') ?>">›</button>
 </section>
-
-<? if (!empty($kiosk_booking_enabled)): ?>
-<footer class="mrd-footer">
-    <a class="mrd-footer-link" href="<?= htmlReady($book_url) ?>"><?= _('Temporär buchen') ?></a>
-</footer>
-<? endif ?>
 
 <div class="mrd-modal" id="mrd-modal" hidden>
     <div class="mrd-modal-backdrop" data-close="1"></div>

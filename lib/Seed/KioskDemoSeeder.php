@@ -30,20 +30,30 @@ final class KioskDemoSeeder
     }
 
     /**
-     * @return array<string, int|string>
+     * @return array{study_areas: int, courses: int, rooms_public: int, bookings: int, weeks: int, from: string, until: string}
      */
-    public function seedAll(int $weeks = 4): array
+    public function seedAll(int $weeks = 4, ?\DateTimeInterface $until = null): array
     {
         $areas = $this->seedStudyAreas();
         $courses = $this->seedCourses($areas);
         $rooms = $this->ensurePublicRooms();
-        $bookings = $this->seedKioskBookings($weeks);
+        $bookings = $this->seedKioskBookings($weeks, $until);
+
+        $week_start = new \DateTime('monday this week');
+        $week_start->setTime(0, 0, 0);
+        $resolved_weeks = $until ? $this->weeksUntil($week_start, $until) : $weeks;
+        $end = $until
+            ? \DateTimeImmutable::createFromInterface($until)
+            : (clone $week_start)->modify('+' . ($resolved_weeks * 7 - 1) . ' days');
 
         return [
-            'study_areas' => count($areas),
-            'courses'     => $courses,
-            'rooms_public'=> $rooms,
-            'bookings'    => $bookings,
+            'study_areas'  => count($areas),
+            'courses'      => $courses,
+            'rooms_public' => $rooms,
+            'bookings'     => $bookings,
+            'weeks'        => $resolved_weeks,
+            'from'         => $week_start->format('Y-m-d'),
+            'until'        => $end->format('Y-m-d'),
         ];
     }
 
@@ -193,7 +203,7 @@ final class KioskDemoSeeder
         return $updated;
     }
 
-    public function seedKioskBookings(int $weeks = 4): int
+    public function seedKioskBookings(int $weeks = 4, ?\DateTimeInterface $until = null): int
     {
         $this->pdo->exec(
             "DELETE i FROM resource_booking_intervals i
@@ -249,6 +259,10 @@ final class KioskDemoSeeder
 
         $week_start = new \DateTime('monday this week');
         $week_start->setTime(0, 0, 0);
+        if ($until !== null) {
+            $weeks = $this->weeksUntil($week_start, $until);
+        }
+        $weeks = max(1, min(52, $weeks));
         $inserted = 0;
         $title_idx = 0;
 
@@ -353,6 +367,19 @@ final class KioskDemoSeeder
         ]);
     }
 
+    private function weeksUntil(\DateTimeInterface $week_start, \DateTimeInterface $until): int
+    {
+        $start = \DateTimeImmutable::createFromInterface($week_start)->setTime(0, 0, 0);
+        $end = \DateTimeImmutable::createFromInterface($until)->setTime(23, 59, 59);
+        if ($end < $start) {
+            throw new RuntimeException('Enddatum liegt vor Wochenbeginn.');
+        }
+
+        $days = (int) $start->diff($end)->days;
+
+        return (int) floor($days / 7) + 1;
+    }
+
     private function stableId(string $key): string
     {
         return substr(md5('demeda-kiosk-demo-' . $key), 0, 32);
@@ -363,7 +390,7 @@ final class KioskDemoSeeder
         $host = getenv('DB_STUDIP_HOST') ?: 'localhost';
         $db   = getenv('DB_STUDIP_DATABASE') ?: 'studip';
         $user = getenv('DB_STUDIP_USER') ?: 'studip';
-        $pass = getenv('DB_STUDIP_PASSWORD') ?: '';
+        $pass = getenv('DB_STUDIP_PASSWORD') ?: 'StudIP_Test_2026!';
 
         if ($pass === '') {
             throw new RuntimeException('DB_STUDIP_PASSWORD setzen.');

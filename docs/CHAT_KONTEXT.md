@@ -4,6 +4,40 @@ Kurzprotokoll für Folge-Chats: Was wurde geändert, warum, offene Punkte.
 
 ## Protokoll
 
+### 2026-08-12 — Präsentation Betriebsmodelle Türschilder (MED-CI)
+
+- **HTML / PPTX:** `docs/praesentation-tuerdisplays-betriebsmodelle.{html,pptx}` (gekürzt: 7 Folien)
+- **Adressaten:** „Medizinische Fakultät · RZ · Abtlg. V“ (weniger spezifisch)
+- **Inhalt:** Ausgangslage, iPad/Android (Akku/PoE), Schichten, Modelle A/B/C, Beschluss Pilot 2–3 Geräte
+- **Feedback Thomas:** Umfang kürzen + Adressatenkreis anpassen — umgesetzt
+
+### 2026-07-31 — Kiosk UI: Temporär buchen / Datum / E-Mail-Tastatur
+
+- **Header:** „Temporär buchen“ groß neben Uni-Logo; Hinweis *„Hinweis für ungestörtes Lernen hier Temporär buchen!“*; Datum links der Uhr, Uhr zur Mitte
+- **Buchungsseite:** lange Erklärung entfernt; gleicher Header/Hinweis; Logo
+- **Tastatur:** E-Mail-Layout um Zeile `y x c v b n m` ergänzt
+- **Dateien:** `views/room_display/index.php`, `book.php`, `assets/room_display.css/.js`, `room_display_keyboard.js`, `controllers/room_display.php`
+
+### 2026-07-31 — Kiosk-Demo bis Ende September
+
+- **CLI:** `php cli/seed_kiosk_demo.php --until=2026-09-30` (auch `--weeks=N`, max. 52)
+- **Räume:** SR1.2, SR1.3, 01.003 — ab aktueller Woche bis 2026-09-30
+- **Dateien:** `cli/seed_kiosk_demo.php`, `lib/Seed/KioskDemoSeeder.php`
+
+### 2026-07-14 — EID-Import temporär umgangen (lokale CSV)
+
+- **Workaround:** `MosesLocalEidMap` + `--eid-csv=UNIA_PV_Modules_….csv` im Sync — keine Moses-Schreib-API nötig
+- **Parallel:** `--veranstaltung-prefix` + `--default-course-id` wenn `mplPoModulList` am Termin leer
+- **`moses_eid_import.php`:** erst nach MathPlan-Freigabe von `POST /import` nutzen
+
+### 2026-07-14 — Moses EID-Import aus UNIA-CSV
+
+- **Dateien:** `UNIA_PV_Modules_newSubmodule-zahra.csv`, `Moses-api-spec.json` (OpenAPI, nur GET)
+- **CLI:** `cli/moses_eid_import.php` — CSV vs. `mplmodul`/`mplsubmodul`, Push-Import-XML
+- **Test-Stand:** 215 EIDs bereits ok, **37 Updates** geplant, 4 ohne eindeutige Zuordnung
+- **Schreiben:** `POST /import` liefert HTTP 500 — Import-Recht vermutlich nicht freigeschaltet (MathPlan)
+- **Hinweis:** `MED-0014` steht nicht in der CSV; Prod-`moduleid` ≠ Test-DB-IDs (Matching über Name/Kurzname)
+
 ### 2026-07-14 — studip-test Git/Ownership bereinigt
 
 - **Skript:** `deploy/setup_studip_test_dev_access.sh` — chown `USER:www-data`, Gruppenrechte, `git safe.directory`

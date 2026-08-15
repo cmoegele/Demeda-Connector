@@ -8,12 +8,15 @@ final class MosesModuleResolver
 {
     private MosesHttpClient $moses;
 
+    private ?MosesLocalEidMap $local_eid_map;
+
     /** @var array<int, array<string, mixed>> */
     private array $vorlage_cache = [];
 
-    public function __construct(MosesHttpClient $moses)
+    public function __construct(MosesHttpClient $moses, ?MosesLocalEidMap $local_eid_map = null)
     {
         $this->moses = $moses;
+        $this->local_eid_map = $local_eid_map;
     }
 
     /**
@@ -48,11 +51,20 @@ final class MosesModuleResolver
                 if (!is_array($modul)) {
                     continue;
                 }
-                $eid = trim((string) ($modul['eidFromImport'] ?? ''));
-                if ($eid === '') {
-                    continue;
+
+                $keys = $this->local_eid_map
+                    ? $this->local_eid_map->lookupKeysForModul($modul)
+                    : [];
+
+                if ($keys === []) {
+                    $eid = trim((string) ($modul['eidFromImport'] ?? ''));
+                    if ($eid === '') {
+                        continue;
+                    }
+                    $keys = ModuleNumber::lookupKeys($eid);
                 }
-                foreach (ModuleNumber::lookupKeys($eid) as $key) {
+
+                foreach ($keys as $key) {
                     if (ModuleNumber::isModuleNumber($key)) {
                         $numbers[] = $key;
                     }

@@ -25,6 +25,7 @@
 
     const els = {
         clock: document.getElementById('mrd-clock'),
+        date: document.getElementById('mrd-date'),
         analogHour: document.querySelector('.mrd-hand-hour'),
         analogMinute: document.querySelector('.mrd-hand-minute'),
         weekLine: document.getElementById('mrd-kw-label'),
@@ -78,6 +79,9 @@
         const now = new Date();
         if (els.clock) {
             els.clock.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
+        }
+        if (els.date) {
+            els.date.textContent = pad(now.getDate()) + '.' + pad(now.getMonth() + 1) + '.' + now.getFullYear();
         }
         if (els.analogHour) {
             els.analogHour.style.transform = 'rotate(' + ((now.getHours() % 12) * 30 + now.getMinutes() * 0.5) + 'deg)';

@@ -1,0 +1,295 @@
+name,kurzname,eid,moduleid,submoduleid,Type,SubmoduleIndex
+Bewegung,BEW,MED-0065,14979,null,Module,null
+Herz,Herz,MED-0065_BEW_Herz,null,16615,Submodule,1
+Kreislauf,Kreislauf,MED-0065_BEW_Kreislauf,null,16616,Submodule,2
+Bewegungsapparat,Bewegungsapparat,MED-0065_BEW_Bewegungsapparat,null,16617,Submodule,3
+Grundlagen,Grundlagen,MED-0065_BEW_Grundlagen,null,16618,Submodule,4
+Atmung,Atmung,MED-0065_BEW_Atmung,null,16619,Submodule,5
+Biopsychosoziales Modell,BPS,MED-0064,14980,null,Module,null
+Klinischer Longitudinalkurs 1.1,KLK1.1,MED-0071,15052,null,Module,null
+MAT Mentoring 1,MAT Ment1,MED-0080-MAT,15056,null,Module,null
+Wissenschaftlicher Longitudinalkurs 1.1,WLK1.1,MED-0072,15053,null,Module,null
+Gleichgewicht,GGW,MED-0066_GGW,14981,null,Module,null
+Verdauung,Verdauung,MED-0066_GGW_Verdauung,null,16660,Submodule,1
+Niere,Niere,MED-0066_GGW_Niere,null,16663,Submodule,2
+Genitalsystem,Genitalsystem,MED-0066_GGW_Genitalsystem,null,16669,Submodule,3
+Blut,Blut,MED-0066_GGW_Blut,null,16661,Submodule,4
+Prüfung,Prüfung,MED-0066_GGW_Prüfung,null,16662,Submodule,5
+Homöostase,Homöostase,MED-0066_GGW_Homöostase,null,16659,Submodule,6
+Wahlfach Medical Education Junior Class,MEJ,MED-0017,14982,null,Module,null
+Wahlfach Ärztliche Qualität,WAQ,MED-0021,14983,null,Module,null
+Kontakt,KON,MED-0067_KON,14984,null,Module,null
+ZNS,ZNS,MED-0067_KON_ZNS,null,16620,Submodule,1
+Abwehr,Abwehr,MED-0067_KON_Abwehr,null,16621,Submodule,2
+Haut,Haut,MED-0067_KON_Haut,null,16622,Submodule,3
+Sinne,Sinne,MED-0067_KON_Sinne,null,16623,Submodule,4
+Wahlfach Gesundheitsförderung und Prävention,WFP,MED-0147,14985,null,Module,null
+Wahlfach Grundlagen der Nuklearmedizin,WGN,MED-0130,14986,null,Module,null
+Wahlfach Klima und Gesundheit,WKU,MED-0015,14987,null,Module,null
+Wahlfach Planetary Health,WPH,MED-0128,15060,null,Module,null
+Wahlfach Wissenschaftstheorie,WWT,WWT,14988,null,Module,null
+Leben und Sterben,LUS,MED-0069_LUS,14989,null,Module,null
+Entwicklung,Entwicklung,MED-0069_LUS_Entwicklung,null,16624,Submodule,1
+Alter,Alter,MED-0069_LUS_Alter,null,16626,Submodule,2
+Palliativ,Palliativ,MED-0069_LUS_Palliativ,null,16627,Submodule,3
+Prävention,Prävention,MED-0069_LUS_Prävention,null,16628,Submodule,4
+Leistung,Leistung,MED-0069_LUS_Leistung,null,16629,Submodule,5
+Prüfung,Prüfung,MED-0069_LUS_Prüfung,null,16630,Submodule,6
+Perspektiven,PER,MED-0068_PER,14990,null,Module,null
+BFE,BFE,Med-0068_PER_BEE,null,null,Submodule,1
+Gesundheitsökonomie,Gesundheitsökonomie,Med-0068_PER_Gesundheitsökonomie,null,null,Submodule,2
+Gesundheitssystem,Gesundheitssystem,Med-0068_PER_Gesundheitssysytem,null,null,Submodule,3
+KOMM,KOMM,Med-0068_PER_KOMM,null,null,Submodule,4
+Maturitas,Maturitas,Med-0068_PER_Maturitas,null,null,Submodule,5
+Medizinethik,Medizinethik,Med-0068_PER_Medizinethik,null,null,Submodule,6
+Medizingeschichte,Medizingeschichte,Med-0068_PER_Medizingeschichte,null,null,Submodule,7
+Medizintheorie,Medizintheorie,Med-0068_PER_Medizzintheorie,null,null,Submodule,8
+Public Health,Public Health,Med-0068_PER_Public Health,null,null,Submodule,9
+Präparierkurs,PRK,MED-0070_Prk,14991,null,Module,null
+Prüfung,Prüfung,MED-0070_Prk_Prüfung,null,16631,Submodule,1
+Wahlfach Hämatologie/Onkologie: dem Krebs auf der Spur,WHO,MED-0023,15055,null,Module,null
+Wahlfach Kinder- und Jugendschutz,WKJ,MED-0022,14992,null,Module,null
+Wahlfach Methoden der Biophysik,WMB,MED-0020,14993,null,Module,null
+Wahlfach Hands-on Neuroradiologie,WNR,MED-0019,14994,null,Module,null
+Wahlfach Organspende und Organtransplantation,WOO,MED-0018,14995,null,Module,null
+Wahlfach Physiologie im Alltag,WPA,MED-0096,14996,null,Module,null
+Prinzipien der Pathogenese und Pathomechanismen 1,PMA 1,MED-0074_PMA1,15067,null,Module,null
+Biopsychosozial,BPP,MED-0074_PMA1_BPP,null,16666,Submodule,1
+Kongenital/entwicklungsbezogen,KEW,MED-0074_PMA1_KEW,null,16633,Submodule,2
+Metabolisch/endokrin,MET,MED-0074_PMA1_MET,null,16668,Submodule,3
+Neoplastisch,NPL,MED-0074_PMA1_NPL,null,16667,Submodule,4
+Exogene Faktoren: Traumatisch/toxisch,TRT,MED-0074_PMA1_TRT,null,16664,Submodule,5
+Vaskulär,VAS,MED-0074_PMA1_VAS,null,16665,Submodule,6
+Diagnostik und Therapie,DUT1,MED-0073_DUT1,14997,null,Module,null
+DuT1-5,DuT1-5,MED-0073_DUT1_5,null,null,Submodule,1
+DuT1-6,DuT1-6,MED-0073_DUT1_6,null,null,Submodule,2
+Klinischer Longitudinalkurs 2.1,KLK2.1,MED-0080_KLK2,15057,null,Module,null
+Wahlfach Anthropologie,WAP,WAP,14998,null,Module,null
+Wahlfach Berg- und Höhenmedizin,WBH,MED-0127,14999,null,Module,null
+CUT - Wahlfach Chirurgie und Therapie,WCU,MED-0054,15000,null,Module,null
+Wahlfach Experimentelle Methoden der Neurowissenschaften,WEM,MED-0170,15001,null,Module,null
+Wahlfach Endoskopie,WEN,MED-0081_WEN,15002,null,Module,null
+Wahlfach Medizin für Menschen mit geistiger und komplexer Behinderung,WGK,MED-0067_WGK,15003,null,Module,null
+"Wahlfach Luftschadstoffe, Hitze und Gesundheit",WHI,MED-0058,15004,null,Module,null
+Wissenschaftlicher Longitudinalkurs 2.1,WLK 2.1,MED-0081_WLK2,15058,null,Module,null
+Wahlfach Neurochirurgie,WNC,MED-0175,15005,null,Module,null
+Wahlfach Neuropsychiatrie,WNP,WNP,15006,null,Module,null
+Wahlfach Öffentlicher Gesundheitsdienst,WOG,WOG,15007,null,Module,null
+Wahlfach Radioonkologie mit praxisnahen Einblicken,WRP,MED-0179,15008,null,Module,null
+Wahlfach Ethics and history of reproductive health,WRH,MED-0131_WRH,15009,null,Module,null
+Wahlfach Rechtsmedizin,WRM,MED-0142,15010,null,Module,null
+Wahlfach Sherlock Holmes im Krankenhaus,WSH,WSH,15011,null,Module,null
+Wahlfach Umwelt und Gesundheit,WUG,WUG,15012,null,Module,null
+Wahlfach Ultraschall am Phantom,WUP,MED-0187,15013,null,Module,null
+Allgemeine Medizin 1,ALM1,MED-0076,15014,null,Module,null
+Allgemeine Medizin 1,ALM1,MED-0076,null,null,Submodule,1
+Allgemeine Medizin 2,ALM2,MED-0048_ALM2,15015,null,Module,null
+Allgemeine Medizin 2,ALM 2,MED-0048_ALM2S,null,null,Submodule,1
+Klinisches Blockpraktikum 1,KBP1,MED-0049_KBP1,15016,null,Module,null
+Klinisches Blockpraktikum 1,KBP1,MED-0049_KBP1,null,null,Submodule,1
+Chirurgie,Chirurgie,MED-0049_KBP1_Chirurgie,null,null,Submodule,2
+Innere Medizin,Innere,MED-0049_KBP1_innere Medizin,null,null,Submodule,3
+Allgemeine Medizin,ALM,MED-0049_KBP1_ALM,null,null,Submodule,4
+Klinisches Blockpraktikum 2,KBP2,MED-0049_KBP2,15017,null,Module,null
+Klinisches Blockpraktikum 2,KBP2,MED-0049_KBP2_Submodul,null,null,Submodule,1
+Chirurgie,Chirurgie,MED-0049_KBP2_Chirurgie,null,null,Submodule,2
+Innere Medizin KBP2,Innere,MED-0049_KBP2_innere,null,null,Submodule,3
+PÄD+GYN KBP2,PÄD+GYN,MED-0049_KBP2_PÄD+GYN,null,null,Submodule,4
+Wahlfach Anatomie im Bild,WAB,MED-0123_WAB,15018,null,Module,null
+Wissenschaftliches Blockpraktikum 1,WBP1,MED-0078,15019,null,Module,null
+Wissenschaftliches Blockpraktikum 1,WBP1,MED-0078_WBP1_Submodul,null,null,Submodule,1
+Wissenschaftliches Blockpraktikum 2,WBP2,MED-0050,15020,null,Module,null
+Wissenschaftliches Blockpraktikum 2,WBP2,MED-0050_WBP2_Submodul,null,null,Submodule,1
+Wahlfach Chirurgie ist mehr als Operieren,WCO,MED-0093,15021,null,Module,null
+Wahlfach Interprofessionelle Diagnostik,WID,MED-0137,15022,null,Module,null
+"Wahlfach Medizin, Gesundheit und Gesellschaft",WMG,MED-0131_WMG,15023,null,Module,null
+Wahlfach Klinische Mikrobiologie und Infektiologie,WMI,MED-0133,15024,null,Module,null
+Wahlfach Peer support,WPS,MED-0092,15025,null,Module,null
+Wahlfach Summer School Pathologie,WSS,MED-0132,15026,null,Module,null
+[ækt] Arztbrief,ÆAB,MED-0083_AEAB,15027,null,Module,null
+[ækt] Manual Rückenschmerz,ÆMR,MED-0083_AEMR,15028,null,Module,null
+[ækt] Patientenübergabe,ÆPU,MED-0083_AEPU,15029,null,Module,null
+[ækt] Ratgeber,ÆRA,MED-0083_AEZA,15030,null,Module,null
+[ækt] Survival Guide 1,ÆSG 1,MED-0087_AESG1,15059,null,Module,null
+[ækt] Zufallsbefunde,ÆZB,MED-0083_AEZB,15031,null,Module,null
+Diagnostk und Therapie,DUT2,MED-0073_DUT2,15032,null,Module,null
+Kind/Frau/Mann Medizin 1,KFM1,MED-0085_KFM1,15033,null,Module,null
+Kind-Frau-Mann 1,KFM1,MED-0085_KFM1S,null,null,Submodule,1
+Konservativ/operative Medizin 1,KOM1,MED-0083_KOM1,15034,null,Module,null
+Herz und Gefäße,Herz und Gefäße,MED-0083_KOM1_Herz und Gefäße,null,16645,Submodule,1
+Lunge,Lunge,MED-0083_KOM1_Lunge,null,16646,Submodule,2
+Infektiologie,Infektiologie,MED-0083_KOM1_Infektiologie,null,16648,Submodule,3
+Abdomen,Abdomen,MED-0083_KOM1_Abdomen,null,16647,Submodule,4
+Blut -Bewegungsapparat,Blut -Bewegungsapparat,MED-0083_KOM1_Blut -Bewegungsapparat,null,16643,Submodule,5
+Trauma-Blut,Trauma-Blut,MED-0083_KOM1_Trauma-Blut,null,16644,Submodule,6
+Endokrinologie-Diabetes,Endokrinologie-Diabetes,MED-0083_KOM1_Endokrinologie-Diabetes,null,16642,Submodule,7
+Intensiv,Intensiv,MED-0083_KOM1_Intensiv,null,16650,Submodule,8
+Tumor,Tumor,MED-0083_KOM1_Tumor,null,16649,Submodule,9
+Sinnesmedizin 1,SIN1,MED-0087_SIN1,15035,null,Module,null
+Sinnesmedizin 1,SIN1,MED-0087_SIN1_Submodul,null,null,Submodule,1
+Wahlfach Angewandte Radiologie,WAR,MED-0123_WAR,15036,null,Module,null
+Wahlfach Minimalinvasive Chirurgie,WMC,MED-0160,15037,null,Module,null
+Nervensystem & Psyche,NUP1,MED-0047_NUP1,15038,null,Module,null
+Nervensystem & Psyche 1,NUP1,MED-0047_NUP1_Submodul,null,null,Submodule,1
+Wahlfach Dermatoskopie,WDK,MED-0135,15039,null,Module,null
+Wahlfach Ohne Sorge in die Niederlassung,WOS,MED-0136,15040,null,Module,null
+Wahlfach Theorie der Medizin,WTM,MED-0134,15041,null,Module,null
+[ækt] Home Improvement,ÆHI,MED-0044_AEHI,15042,null,Module,null
+[ækt] Opfer schützen,ÆOS,MED-0044_AESL,15043,null,Module,null
+[ækt] Pharma-Workshop,ÆPW,MED-0044_AETK,15054,null,Module,null
+[ækt] Tumorboard,ÆTK,MED-0044_KOM2,15044,null,Module,null
+[ækt] Tabuthemen,ÆTT,MED-0045_AEOS,15045,null,Module,null
+[ækt] Wo knirscht es,ÆWK,MED-0045_AETT,15046,null,Module,null
+Kind/Frau/Mann Medizin 2,KFM2,MED-0045_AEWK,15047,null,Module,null
+Notfallsituationen,Notfall,MED-0045_KFM2_Notfall,null,16635,Submodule,1
+angeborene Fehlbildungen,Fehlbildungen,MED-0045_KFM2_Fehlbildungen,null,16634,Submodule,2
+Akuter Behandlungsanlass,Akut,MED-0045_KFM2_Akut,null,16636,Submodule,3
+Betreuung chronisch und onkologisch Kranker,Chronisch-onkologisch,MED-0045_KFM2_Chronisch-onkologisch,null,16637,Submodule,4
+Blickdiagnosen,Blickdiagnosen,MED-0045_KFM2_Blickdiagnosen,null,16632,Submodule,5
+Komplikationen bei Schwangerschaft und Geburt,Komplikationen,MED-0045_KFM2_Komplikationen,null,16651,Submodule,6
+Konservativ/operative Medizin 2,KOM2,MED-0044_KOM2,15048,null,Module,null
+Niere,Niere,MED-0044_KOM2_Niere,null,16655,Submodule,1
+Herz und gefäße / Neoplasie,Herz / NPL,MED-0044_KOM2_Herz und Gefäße,null,16652,Submodule,2
+Komplexe Erkrankungen,kompl. Erkr.,MED-0044_KOM2_Komplexe Erkrankungen,null,16656,Submodule,3
+Blut,Blut,MED-0044_KOM2_Blut,null,16654,Submodule,4
+Intensivmedizin /Infektiologie,Intensiv / INF,MED-0044_KOM2_Intensivmedizin,null,16653,Submodule,5
+Bewegungsapparat / Lunge,BEW / Lunge,MED-0044_KOM2_Bewegungsapparat,null,16657,Submodule,6
+Endokrinologie / Diagnostik,Endo / Diag.,MED-0044_KOM2_Endokrinologie,null,16658,Submodule,7
+Sinnesmedizin,SIN2,MED-0046_SIN2,15049,null,Module,null
+Autoimmun,Autoimmun,MED-0046_SIN2_Autoimmun,null,16638,Submodule,1
+Sonstige,Sonstige,MED-0046_SIN2_Sonstige,null,16639,Submodule,2
+STDs,STDs,MED-0046_SIN2_STDs,null,16640,Submodule,3
+Tumor,Tumor,MED-0046_SIN2_Tumor,null,16641,Submodule,4
+Nervensystem & Psyche,NUP2,MED-0047-NUP2,15050,null,Module,null
+Nervensystem & Psyche 1,NUP1,MED-0089_Nup1_Submodul,null,null,Submodule,1
+Medizininformatik,MIS,MIS,15051,null,Module,null
+Klinischer Longitudinalkurs 1.2,KLK1.2,MED-0071_KLK1.2,,null,Module,null
+Wissenschaftlicher Longitudinalkurs 1.3,WLK 1.3,MED-0072_WLK1.3,,null,Module,null
+Wissenschaftlicher Longitudinalkurs 1.2,WLK 1.2,MED-0139_WLK1.2,,null,Module,null
+Klinischer Longitudinalkurs 1.3,KLK 1.3,MED-0071_KLK1.3,,null,Module,null
+Klinischer Longitudinalkurs 1.4,KLK 1.4,MED-0071_KLK1.4,,null,Module,null
+Wissenschaftlicher Longitudinalkurs 1.4,WLK 1.4,MED-0072_WLK1.4,,null,Module,null
+Klinischer Longitudinalkurs 2.2,KLK 2.2,MED-0080_KLK2.2,,null,Module,null
+Wissenschaftlicher Longitudinalkurs 2.2,WLK 2.2,MED-0081_WLK2.2,,null,Module,null
+Klinischer Longitudinalkurs 2.3,KLK 2.3,MED-0080_KLK2.3,,null,Module,null
+Wissenschaftlicher Longitudinalkurs 2.3,WLK 2.3,MED-0081_WLK2.3,,null,Module,null
+Klinischer Longitudinalkurs 2.4,KLK 2.4,MED-0080_KLK2.4,,null,Module,null
+Wissenschaftlicher Longitudinalkurs 2.4,WLK 2.4,MED-0081_WLK2.4,,null,Module,null
+Klinischer Longitudinalkurs 2.5,KLK 2.6,MED-0080_KLK2.6,,null,Module,null
+Wissenschaftlicher Longitudinalkurs 2.5,WLK 2.5,MED-0081_WLK2.5,,null,Module,null
+Wissenschaftlicher Longitudinalkurs 2.6,WLK 2.6,MED-0081_WLK2.6,,null,Module,null
+Wissenschaftliches Projekt,WPR,MED-0051_WPR,,null,Module,null
+Wissenschaftliches Projekt,WP,MED-0051_WPR_WP,null,null,Submodule,1
+Nervensystem und Psyche 2,NUP 2,MED-0089_NUP2,,null,Module,null
+Nervensystem & Psyche 2,NUP2,MED-0089_NUP2_Submodul,null,null,Submodule,1
+Einführung in die Hebammenwissenschaft und naturwissenschaftliche Grundlagen,MED-0097,MED-0097,,null,Module,null
+Grundlagen der Physiologie und Anatomie,MED-0098,MED-0098,,null,Module,null
+"Soziale Gesprächs-, Kommunikations- und Beobachtungskompetenz",MED-0100,MED-0100,,null,Module,null
+Gesundheits-/Hebammenwissenschaftliches Denken und Methodenkompetenz I,MED-0099,MED-0099,,null,Module,null
+Basiskompetenzen der Hebammentätigkeit I,MED-0101,MED-0101,,null,Module,null
+"Geburtshilfliche Kompetenz, Gynäkologie und Frauengesundheit I",MED-0102,MED-0102,,null,Module,null
+"Mikrobiologie, Virologie und Hygiene",MED-0103,MED-0103,,null,Module,null
+Gesundheits- und Versorgungssystem im Kontext von Hebammenwesen und-wissenschaft,MED-0104,MED-0104,,null,Module,null
+Basiskompetenzen der Hebammentätigkeit II,MED-0105,MED-0105,,null,Module,null
+"Allgemeine medizinische Kompetenz, Notfallmedizin",MED-0106,MED-0106,,null,Module,null
+Prävention und Gesundheitsförderung,MED-0107,MED-0107,,null,Module,null
+Förderung der physiologischen Geburt,MED-0108,MED-0108,,null,Module,null
+"Psychosoziale Aspekte, Bonding und Frauengesundheit",MED-0109,MED-0109,,null,Module,null
+Gesundheits-/ Hebammenwissenschaftliches Denken und Methodenkompetenz II,MED-0110,MED-0110,,null,Module,null
+Die Wöchnerin und ihr Neugeborenes,MED-0111,MED-0111,,null,Module,null
+"Geburtshilfliche Kompetenz, Gynäkologie und Frauengesundheit II",MED-0112,MED-0112,,null,Module,null
+Frauenheilkunde und Geburtshilfe - Wahlpflichtmodul,Frauenheilkunde und Geburtshilfe - Wahlpflichtmodul,null,null,null,Submodule,1
+Fertigkeitstraining,Fertigkeitstraining,null,null,null,Submodule,2
+Gesundheits-/ Hebammenwissenschaftliches Denken und Methodenkompetenz III,MED-0113,MED-0113,,null,Module,null
+Die hebammengeleitete Geburt,MED-0114,MED-0114,,null,Module,null
+Die hebammengeleitete Geburt,Die hebammengeleitete Geburt,null,null,null,Submodule,1
+Fertigkeitstraining,Fertigkeitstraining,null,null,null,Submodule,2
+"Interprofessionell handeln, kommunizieren und ethisch bewerten im deutschen Gesundheitssystem ",MED-0115,MED-0115,,null,Module,null
+Angewandte Hebammenwissenschaft,MED-0116,MED-0116,,null,Module,null
+Pathologische/regelwidrige Schwangerschaftsverläufe und Geburten,MED-0117,MED-0117,,null,Module,null
+Interventionen in standardisierten komplexen Situationen,MED-0118,MED-0118,,null,Module,null
+Bachelorarbeit und begleitendes Kolloquium,MED-0119,MED-0119,,null,Module,null
+Praxismodul I.1,MED-0120,MED-0120_PXMI.1,,null,Module,null
+Praxismodul I.2,MED-0120,MED-0120_PXMI.2,,null,Module,null
+Praxismodul II.1,MED-0121,MED-0121_PXMII.1,,null,Module,null
+Praxismodul II.2,MED-0121,MED-0121_PXMII.2,,null,Module,null
+Praxismodul III.1,MED-0122,MED-0122_PXMIII.1,,null,Module,null
+Praxismodul III.2,MED-0122,MED-0122_PXMIII.2,,null,Module,null
+Praxismodul III.3,MED-0122,MED-0122_PXMIII.3,,null,Module,null
+Wahlpflichtblock 2. Abschnitt,WPF 2. Abschnitt,,,null,Module,null
+Prinzipien der Pathogenese und Pathomechanismen 2,PMA2,,,null,Module,null
+Exogene Faktoren: Infektiös,INF,null,null,null,Submodule,1
+Immunologisch/Inflammatorisch,IMM,null,null,null,Submodule,2
+Degenerativ/Regenerativ,DEG,null,null,null,Submodule,3
+[ækt] Survival Guide 2,ÆSG 2,,,null,Module,null
+Selbststudium,SeStu,,,null,Module,null
+Wahlpflichtblock 1. Abschnitt ,WPF 1. Abschnitt,,,null,Module,null
+Interdisziplinärer Kompetenzbereich Bauchschmerzen,IKB ,,,null,Module,null
+MAT Mentoring 3,MAT Mentoring 3,,,null,Module,null
+MAT Mentoring 5,MAT Mentoring 5,,,null,Module,null
+MAT Mentoring 7,MAT Mentoring 7,,,null,Module,null
+MAT Mentoring 9,MAT Mentoring 9,,,null,Module,null
+Grundlagen und fortgeschrittene Konzepte in der Radioonkologie,WKR,MED-0154,,null,Module,null
+Wahlfach Makroskopische Anatomie,WMA,MED-0059,,null,Module,null
+Wahlfach Mammarekonstruktion,WMR,MED-0158,,null,Module,null
+Wahlfach Ambulante Notfallversorgung von Handverletzungen,WNH,MED-0157,,null,Module,null
+Wahltrack AIN S-K  Grundstufe,WTAIN-G,MED-0166,,null,Module,null
+Wahltrack Viszeralmedizin Grundstufe,WTVM-G,MED-0161,,null,Module,null
+Wahltrack Primärmedizin Grundstufe,WTPM-G,MED-0165,,null,Module,null
+Wahlfach Ultraschall am Phantom,WUP,MED-0187,,null,Module,null
+WPL,WPL,MED-0148,15061,null,Module,null
+WNM,WNM,MED-0151,15062,null,Module,null
+WER,WER,MED-0152,15063,null,Module,null
+WSD,WSD,WSD,15064,null,Module,null
+MME,MME,MME,15065,null,Module,null
+Wahlfach Geschichte der Medizin,WMH,MED-0149,15066,null,Module,null
+[ækt] Umgang mit Fehlern,ÆUF,,,null,Module,null
+[ækt] Zwangsmaßnahmen,ÆZM,,,null,Module,null
+Grundlagen der Medizin II,GdM2,MED-0002_GdM2 ;  MED-1002_GdM2,,null,Module,null
+Einführung in die Klinische Medizin,EKM,MED-0004_EKM,,null,Module,null
+Wahlpflichtblock 1. Abschnitt,WPF 1.Abschnitt,,,null,Module,null
+Grundlagen der Medizin III,GdM3,MED-0003_GdM3 ; MED-1003_GdM3,,null,Module,null
+KLK 3. SJ WiSe,KLK 3 SJ WiSe,,,null,Module,null
+WLK 3. SJ WiSe,WLK 3. SJ WiSe,,,null,Module,null
+WLK 3. SJ SoSe,WLK 3. SJ SoSe,,,null,Module,null
+Begrüßung und Einführung,BuE,,,null,Module,null
+Grundlagen der Medizin I,GdM1,MED-0001_GdM1 ;  MED-1001_GdM1,,null,Module,null
+Wahlfach Angewandte Neuroanatomie in der Neurochirurgie am Präparat und am Patienten,WNA,MED-0171,,null,Module,null
+Wahlfach Angewandte Rettungsmedizin,WRT,MED-0176,,null,Module,null
+Wahlfach Patho? Logisch!,WPL,MED-0148,,null,Module,null
+Wahlfach Klimawandel und Gesundheit - Praktikum am Schneefernerhaus / Zugspitze ,WKS,MED-0153,,null,Module,null
+Wahlfach Basics in Cancer Biology ,WCB,MED-0172,,null,Module,null
+Wahlfach Unfallchirurgische Notfallversorgung - Grundlagen der Diagnostik und Versorgung in der ZNA,WUN,MED-0168,,null,Module,null
+Wahlfach Vom Bild zur Klinik: Neuroradiologie und Neurochirurgie live erleben ,WNN,MED-0175,,null,Module,null
+Selbststudium,SeStu,,,null,Module,null
+MAT Mentoring 10,MAT Mentoring 10,,,null,Module,null
+MAT Mentoring 8,MAT Mentoring 8,,,null,Module,null
+MAT Mentoring 6,MAT Mentoring 6,,,null,Module,null
+MAT Mentoring 4,MAT Mentoring 4,,,null,Module,null
+MAT Mentoring 2,MAT Mentoring 2,,,null,Module,null
+Kernkompetenzen -Test,KKT,,,null,Module,null
+KLK 3. SJ SoSe,KLK 3. SJ SoSe,,,null,Module,null
+Diagnostik und Therapie 3. SJ WiSe,DUT 3. SJ WiSe,,,null,Module,null
+DuT 3. SJ WiSe,DuT 3. SJ WiSe,null,null,null,Submodule,1
+"Alltagshelden werden - Entscheiden, Heilen und begleiten in der Allgemeinmedizin",WAH,MED-0186,,null,Module,null
+Emergency Ethics! Ethische Aspekte der gesundheitlichen Versorgung in Not- und Ausnahmesituationen,WEE,MED-0185,,null,Module,null
+Wahlfach Behinderung und Rehabilitation,WBR,MED-0167,,null,Module,null
+Wahlfach Laborbefunde verstehen und bewerten,WLB,MED-0183,,null,Module,null
+Next Level Sono: vom Leitsymptom zur Diagnose,WSO,MED-0192,,null,Module,null
+Wahlfach Operative Augenheilkunde,WOA,MED-0181,,null,Module,null
+Wahlfach Orthopädischer Kurs Wissenschaft und Praxis,WOK,MED-0178,,null,Module,null
+Wahltrack AIN S-K Aufbaustufe,WTAIN-A,MED-0197,,null,Module,null
+Wahltrack Primärmedizin Aufbaustufe,WTPM-A,MED-0195,,null,Module,null
+Wahltrack Viszeralmedizin Aufbaustufe,WTVM-A,MED-0196,,null,Module,null
+Ärztliche Rollenbilder am Beispiel der Neurochirurgischen Notfallversorgung,WÄR,MED-0203,,null,Module,null
+Bildgebung und innovative Therapiekonzeptein der interdisziplinären Onkologie,WIO,MED-0198,,null,Module,null
+Wahlfach Tierversuche in der Diskussion: Medizinische und ethische Perspektiven,WMP,MED-0169,,null,Module,null
+Wahlfach Philosophie der Medizin,WPM,MED-0174,,null,Module,null
+Wahlfach Grundlagen Neurochirurgie: Kopf,WGK,MED-0180,,null,Module,null
+Wahlfach Barrier Braker I ,WBB,MED-0193,,null,Module,null
+Wahlfach Tumore Interdisziplinär: Von der Resektion zur Rekonstruktion,WTI,MED-0194,,null,Module,null
+Wahlfach Leadership und Career Management Skills in der Medizin,WLS,MED-0202,,null,Module,null
+"Wahlfach Hirntumorchirurgie erleben: Diagnose, Operation und Nachsorge",WHE,MED-0204,,null,Module,null
+KLK 4. Studienjahr nur Wintersemester,KLK 4 SJ WiSe,,,null,Module,null
+WLK 4. Studienjahr nur WiSe,WLK 4 SJ WiSe,,,null,Module,null
+WLK 4. Studienjahr nur SoSe,WLK 4 SJ SoSe,,,null,Module,null

@@ -27,6 +27,8 @@ final class MosesDigicampusSync
 
     private ?MosesModuleResolver $module_resolver;
 
+    private ?MosesLocalEidMap $local_eid_map;
+
     /** @var string[] */
     private array $module_number_filter;
 
@@ -39,7 +41,8 @@ final class MosesDigicampusSync
         string $veranstaltung_prefix = '',
         ?string $default_course_id = null,
         ?ModuleCourseMap $module_course_map = null,
-        array $module_number_filter = []
+        array $module_number_filter = [],
+        ?MosesLocalEidMap $local_eid_map = null
     ) {
         $this->moses = $moses;
         $this->digicampus = $digicampus;
@@ -49,8 +52,9 @@ final class MosesDigicampusSync
         $this->veranstaltung_prefix = $veranstaltung_prefix;
         $this->default_course_id = $default_course_id;
         $this->module_course_map = $module_course_map;
-        $this->module_resolver = ($module_course_map || $module_number_filter)
-            ? new MosesModuleResolver($moses)
+        $this->local_eid_map = $local_eid_map;
+        $this->module_resolver = ($module_course_map || $module_number_filter || $local_eid_map)
+            ? new MosesModuleResolver($moses, $local_eid_map)
             : null;
         $this->module_number_filter = array_map(
             static fn (string $value): string => ModuleNumber::normalize($value),

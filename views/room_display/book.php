@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlReady($room->name) ?> — <?= _('Temporäre Buchung') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700&display=swap">
     <link rel="stylesheet" href="<?= htmlReady($asset_css) ?>">
 </head>
 <body class="moses-room-display moses-room-booking"
@@ -11,21 +14,28 @@
       data-max-minutes="<?= (int) $max_booking_minutes ?>"
       data-display-url="<?= htmlReady($display_url) ?>"
       data-idle-seconds="20">
+
+<header class="mrd-topbar mrd-booking-topbar">
+    <div class="mrd-clock-wrap">
+        <div class="mrd-date" id="mrd-date" aria-live="polite"></div>
+        <div class="mrd-digital-clock" id="mrd-clock"></div>
+    </div>
+
+    <div class="mrd-title-block">
+        <div class="mrd-title-inner">
+            <img class="mrd-logo" src="<?= htmlReady($logo_url) ?>" alt="<?= _('Universität Augsburg — Medizinische Fakultät') ?>">
+            <div class="mrd-temp-book mrd-temp-book-static">
+                <span class="mrd-temp-book-label"><?= _('Temporär buchen') ?></span>
+                <span class="mrd-temp-book-hint"><?= _('Hinweis für ungestörtes Lernen hier Temporär buchen!') ?></span>
+            </div>
+        </div>
+    </div>
+
+    <a class="mrd-topbar-close" href="<?= htmlReady($display_url) ?>" aria-label="<?= _('Zurück') ?>" title="<?= _('Zurück') ?>">×</a>
+</header>
+
 <main class="mrd-booking-form">
-    <header class="mrd-booking-header">
-        <h1><?= htmlReady($room->name) ?></h1>
-        <p>
-            <?= sprintf(
-                _('Direktbuchung als temporäre Reservierung (%s, gleicher Tag, 5-Minuten-Raster).'),
-                $booking_duration_label
-            ) ?>
-        </p>
-        <p class="mrd-booking-notice">
-            <?= _('Ohne Stud.IP-Anmeldung — Kontakt nur über die hier eingegebene E-Mail oder Handynummer. '
-                . 'Nach Änderungen an Räumen oder Einstellungen in Stud.IP kann die Buchungsfunktion '
-                . 'erneut eingerichtet werden müssen.') ?>
-        </p>
-    </header>
+    <h1 class="mrd-booking-room"><?= htmlReady($room->name) ?></h1>
 
     <p class="mrd-idle-hint" id="mrd-idle-hint" aria-live="polite"></p>
 
@@ -134,12 +144,24 @@
     const contactEmail = document.getElementById('mrd-contact-email');
     const contactPhone = document.getElementById('mrd-contact-phone');
     const commentField = document.getElementById('mrd-comment');
+    const clockEl = document.getElementById('mrd-clock');
+    const dateEl = document.getElementById('mrd-date');
 
     let idleRemaining = idleSeconds;
     let idleTimer = null;
 
     function pad(n) {
         return String(n).padStart(2, '0');
+    }
+
+    function updateClock() {
+        const now = new Date();
+        if (clockEl) {
+            clockEl.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
+        }
+        if (dateEl) {
+            dateEl.textContent = pad(now.getDate()) + '.' + pad(now.getMonth() + 1) + '.' + now.getFullYear();
+        }
     }
 
     function fillHours(select) {
@@ -281,6 +303,8 @@
     setTimeValues(beginHour, beginMinute, start);
     setTimeValues(endHour, endMinute, endDefault);
     updateHint();
+    updateClock();
+    setInterval(updateClock, 1000);
 
     ['click', 'touchstart', 'keydown', 'input', 'change'].forEach(function (eventName) {
         document.addEventListener(eventName, resetIdleTimer, { passive: true });

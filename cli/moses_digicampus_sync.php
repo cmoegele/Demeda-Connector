@@ -20,6 +20,7 @@ use MosesConnector\Bridge\ModuleCourseMap;
 use MosesConnector\Bridge\DigicampusSyncMap;
 use MosesConnector\Bridge\MosesDigicampusSync;
 use MosesConnector\Bridge\MosesHttpClient;
+use MosesConnector\Bridge\MosesLocalEidMap;
 use MosesConnector\DigicampusAPI;
 
 $options = getopt('', [
@@ -30,6 +31,7 @@ $options = getopt('', [
     'course-map:',
     'module-map:',
     'module-number:',
+    'eid-csv:',
     'veranstaltung-prefix:',
     'default-course-id:',
     'map-db:',
@@ -104,6 +106,10 @@ if (!empty($options['module-number'])) {
     $module_numbers = array_map('trim', explode(',', (string) $options['module-number']));
 }
 
+$eid_csv = $options['eid-csv']
+    ?? getenv('MOSES_EID_CSV')
+    ?: '';
+
 $veranstaltung_prefix = $options['veranstaltung-prefix']
     ?? getenv('MOSES_VERANSTALTUNG_PREFIX')
     ?: '';
@@ -118,6 +124,16 @@ if (!empty($options['map-db'])) {
 try {
     $map = DigicampusSyncMap::open();
     $moses = MosesHttpClient::create($moses_url, $moses_token);
+
+    $local_eid_map = null;
+    if ($eid_csv !== '') {
+        if (!is_readable($eid_csv)) {
+            fwrite(STDERR, "Fehler: eid-csv nicht lesbar: {$eid_csv}\n");
+            exit(1);
+        }
+        $local_eid_map = MosesLocalEidMap::fromCsvFile($eid_csv, $moses);
+    }
+
     $digicampus = DigicampusAPI::create($dc_url, $dc_token ?: 'dry-run-token');
 
     $sync = new MosesDigicampusSync(
@@ -129,7 +145,8 @@ try {
         $veranstaltung_prefix,
         $default_course_id,
         $module_map,
-        $module_numbers
+        $module_numbers,
+        $local_eid_map
     );
     $result = $sync->sync($semester_eid, $dry_run, $prune);
 } catch (Throwable $e) {
@@ -148,6 +165,10 @@ if ($module_map) {
 }
 if ($module_numbers) {
     echo 'Modul-Filter:    ' . implode(', ', $module_numbers) . PHP_EOL;
+}
+if ($local_eid_map) {
+    echo 'EID-CSV (lokal): ' . $eid_csv
+        . ' (' . $local_eid_map->moduleCount() . ' Module)' . PHP_EOL;
 }
 if ($veranstaltung_prefix !== '') {
     echo 'LV-Prefix:       ' . $veranstaltung_prefix . PHP_EOL;
@@ -189,6 +210,7 @@ Optionen:
   --moses-id=1,2,3     Nur diese Moses-Buchungs-IDs synchronisieren
   --module-map=FILE    JSON: MED-0014 → Digicampus course_id (empfohlen Augsburg)
   --module-number=MED-0072,MED-0014   Nur diese Modulnummern synchronisieren
+  --eid-csv=FILE       UNIA-Modul-CSV als lokale EID-Quelle (bis Moses-Import durch MathPlan)
   --course-map=FILE    JSON: veranstaltungEid → course_id Override
   --veranstaltung-prefix=WLK_4   Nur Moses-Einträge mit diesem Prefix
   --default-course-id=…          Digicampus-Kurs für Augsburg-LV-Keys (ohne Stud.IP-32hex-EID)

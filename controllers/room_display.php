@@ -223,6 +223,7 @@ class RoomDisplayController extends PluginController
         $this->set_layout(null);
         $this->asset_css = $this->kioskAssetUrl('assets/room_display.css');
         $this->asset_keyboard_js = $this->kioskAssetUrl('assets/room_display_keyboard.js');
+        $this->logo_url = $this->kioskLogoUrl();
 
         $this->room = $room;
         $this->room_id = $room->id;

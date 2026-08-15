@@ -102,7 +102,7 @@ Oder über **Tools → Moses-CSV importieren** (Web-Upload).
 ### Kiosk-Demo (dichte Belegung, Studienbereiche Humanmedizin)
 
 ```bash
-php cli/seed_kiosk_demo.php 4
+php cli/seed_kiosk_demo.php --until=2026-09-30
 ```
 
 Legt an:

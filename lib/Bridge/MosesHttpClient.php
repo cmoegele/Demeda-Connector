@@ -161,6 +161,74 @@ final class MosesHttpClient
     }
 
     /**
+     * @return array<string, mixed>
+     */
+    public function fetchSubmodulPage(int $page = 1, int $page_size = 500): array
+    {
+        return $this->request('GET', 'mplsubmodul', null, [
+            'pageNumber' => $page,
+            'pageSize'   => $page_size,
+        ]);
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function fetchAllModules(int $page_size = 500): array
+    {
+        return $this->fetchAllPages('mplmodul', $page_size);
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    public function fetchAllSubmodules(int $page_size = 500): array
+    {
+        return $this->fetchAllPages('mplsubmodul', $page_size);
+    }
+
+    /**
+     * Push-Import (XML) — setzt u. a. eidFromImport via modification/ADAPT.
+     *
+     * @return array<string, mixed>|string
+     */
+    public function pushImportXml(string $xml)
+    {
+        $raw = $this->transport('POST', 'import', null, null, true, 'application/xml; charset=UTF-8', $xml);
+        $decoded = json_decode($raw, true);
+
+        return is_array($decoded) ? $decoded : $raw;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function fetchAllPages(string $path, int $page_size): array
+    {
+        $rows = [];
+        $page = 1;
+        $total_pages = 1;
+
+        do {
+            $payload = $this->request('GET', $path, null, [
+                'pageNumber' => $page,
+                'pageSize'   => $page_size,
+            ]);
+
+            foreach ($payload['data'] ?? [] as $row) {
+                if (is_array($row)) {
+                    $rows[] = $row;
+                }
+            }
+
+            $total_pages = (int) ($payload['totalPages'] ?? $page);
+            $page += 1;
+        } while ($page <= $total_pages);
+
+        return $rows;
+    }
+
+    /**
      * @param array<string, scalar|null>|null $query
      * @return array<string, mixed>
      */
@@ -201,7 +269,9 @@ final class MosesHttpClient
         string $path,
         ?array $body = null,
         ?array $query = null,
-        bool $json_accept = true
+        bool $json_accept = true,
+        ?string $content_type = null,
+        ?string $raw_body = null
     ): string {
         $url = $this->url . ltrim($path, '/');
         if ($query) {
@@ -228,7 +298,11 @@ final class MosesHttpClient
             CURLOPT_CONNECTTIMEOUT => 30,
         ]);
 
-        if ($body !== null) {
+        if ($raw_body !== null) {
+            $headers[] = 'Content-Type: ' . ($content_type ?? 'application/xml; charset=UTF-8');
+            curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $raw_body);
+        } elseif ($body !== null) {
             $json = json_encode($body, JSON_THROW_ON_ERROR);
             $headers[] = 'Content-Type: application/json';
             curl_setopt($curl, CURLOPT_HTTPHEADER, $headers);
