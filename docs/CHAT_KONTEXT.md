@@ -4,6 +4,22 @@ Kurzprotokoll für Folge-Chats: Was wurde geändert, warum, offene Punkte.
 
 ## Protokoll
 
+### 2026-08-17 — Präsentation auf offiziellem Folienmaster (GL)
+
+- **Quellen:** `docs/PPT Vorlage Folienmaster - Deutsch.potx`, `docs/Powerpoint Guidelines and How Tos.pdf`, `docs/UNI-A-Logo-RGB_MED_Schutzraum.png`
+- **PPTX:** 8 Folien, 16:9, Layouts aus Master (Titelfolie festes Grafikelement, Agenda, Zwei Texte, plus minus, Ein Inhalt, Schlussfolie); Uni-Tabellenstil; Schrift Barlow
+- **Regeln:** Satzspiegel/Platzhalter, keine Rundungen/Schatten, Designfarben Uni allgemein `#3C2673` / Accent4 `#DBBFDD`
+- **Build:** `docs/build_betriebsmodelle_pptx.py` (POTX→PPTX, Inhalt befüllen)
+- **HTML:** parallel an CD angepasst (`docs/assets/UNI-A-Logo-RGB_MED_*.png`)
+- **Hinweis:** Fakultätsfarbe Medizin (`#3C5697`) ggf. in PowerPoint unter Entwurf → Varianten setzen
+
+### 2026-08-17 — Präsentation auf öffentliches uniA-CD umgestellt
+
+- **Brand-Portal** `brand-portal.uni-augsburg.de` ist login-geschützt (Corebook) — Folienmaster dort nicht abrufbar
+- **Umsetzung** anhand öffentlichem Website-CD: Primärfarbe `#3c2673`, Logo `docs/assets/unia_logo.svg`, Schrift Archivo
+- **Dateien:** `docs/praesentation-tuerdisplays-betriebsmodelle.{html,pptx}`, `docs/build_betriebsmodelle_pptx.py`, `docs/assets/unia_logo*.{svg,png}`
+- **Offen:** Offiziellen PPTX-Folienmaster aus dem Brand-Portal exportieren und ggf. nachziehen
+
 ### 2026-08-12 — Präsentation Betriebsmodelle Türschilder (MED-CI)
 
 - **HTML / PPTX:** `docs/praesentation-tuerdisplays-betriebsmodelle.{html,pptx}` (gekürzt: 7 Folien)

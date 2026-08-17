@@ -3,136 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Digitale Türschilder — Betriebsmodelle · MED-CI</title>
+  <title>Digitale Türschilder — Betriebsmodelle · Universität Augsburg</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    /* Angelehnt an PowerPoint Guidelines April 2026 + Folienmaster uniA */
     :root {
-      --med-purple: #4b2e83;
-      --med-lavender: #eae3f1;
-      --med-lavender-soft: #f4f0f8;
-      --ink: #2a2a2a;
-      --muted: #5a5a5a;
+      --unia: #3c2673;
+      --accent2: #8c358b;
+      --accent3: #b179b2;
+      --accent4: #dbbfdd; /* Grundform Rechteck (4. Farbe) */
+      --accent5: #eddeee;
+      --gray: #e6e6e6;
+      --ink: #000000;
+      --muted: #353535;
       --white: #ffffff;
-      --footer: #9a9a9a;
+      --footer: #6e6e6e;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; height: 100%;
-      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      font-family: Barlow, "Segoe UI", sans-serif;
       color: var(--ink); background: #111;
     }
     .deck { height: 100%; overflow: hidden; }
     .slide {
       display: none; position: relative; height: 100%; width: 100%;
-      padding: 3.2rem 4.2rem 3.6rem; background: var(--white);
+      /* 16:9 Inhalt, Satzspiegel ~2 cm */
+      padding: 0 5.5% 4.5%;
+      background: var(--white);
       flex-direction: column;
     }
     .slide.active { display: flex; }
 
-    .unia-logo {
-      display: inline-flex; align-items: center; gap: 0.55rem;
-      color: var(--med-purple); line-height: 1.05;
-    }
-    .unia-logo .mark { font-weight: 700; font-size: 1.55rem; letter-spacing: -0.03em; }
-    .unia-logo .name {
-      font-size: 0.58rem; font-weight: 700; letter-spacing: 0.04em;
-      text-transform: uppercase; max-width: 6.2rem;
-    }
-    .unia-logo.sm .mark { font-size: 1.05rem; }
-    .unia-logo.sm .name { font-size: 0.48rem; max-width: 5.2rem; }
+    .logo { height: 2.4rem; width: auto; display: block; }
+    .logo.sm { height: 1.35rem; }
 
-    .slide-title {
+    /* Titelfolie / Schluss: festes dunkles Motiv (Master) */
+    .slide-hero {
       padding: 0;
       background:
-        radial-gradient(ellipse 80% 60% at 70% 20%, #6b4aad 0%, transparent 55%),
-        radial-gradient(ellipse 70% 80% at 90% 90%, #2d1a55 0%, transparent 50%),
-        linear-gradient(145deg, #4b2e83 0%, #3a2468 45%, #5a3a9a 100%);
-      overflow: hidden;
+        radial-gradient(ellipse 65% 50% at 82% 12%, rgba(140, 53, 139, 0.45) 0%, transparent 58%),
+        radial-gradient(ellipse 50% 60% at 95% 90%, rgba(30, 16, 60, 0.5) 0%, transparent 55%),
+        linear-gradient(135deg, #2a1a52 0%, var(--unia) 42%, #4a2d7a 100%);
+      color: var(--white);
     }
-    .slide-title::before {
-      content: ""; position: absolute; inset: -20% -10% -30% 25%;
-      background:
-        radial-gradient(ellipse 55% 40% at 40% 30%, rgba(255,255,255,0.08), transparent 70%),
-        radial-gradient(ellipse 50% 45% at 75% 70%, rgba(0,0,0,0.18), transparent 65%);
-      border-radius: 45% 55% 40% 60% / 50% 40% 60% 50%;
-      transform: rotate(-8deg); pointer-events: none;
-    }
-    .title-panel {
-      position: relative; z-index: 1; width: min(42%, 28rem); height: 100%;
-      background: var(--white); padding: 2.4rem 2.6rem 3rem;
+    .slide-hero .inner {
+      height: 100%; padding: 6% 5.5% 5%;
       display: flex; flex-direction: column;
     }
-    .title-panel .title-block { margin-top: auto; padding-bottom: 1rem; }
-    .title-panel h1 {
-      margin: 0 0 0.45rem; font-size: clamp(2rem, 3.4vw, 2.75rem);
-      font-weight: 700; color: var(--med-purple); line-height: 1.12;
+    .slide-hero .faculty {
+      margin: 0 0 auto; font-size: 0.95rem; font-weight: 500;
+      letter-spacing: 0.02em; color: rgba(255,255,255,0.85);
     }
-    .title-panel .lede {
-      margin: 0; font-size: 1.2rem; color: var(--med-purple); line-height: 1.35;
+    .slide-hero .title-block { max-width: 38rem; margin-top: auto; }
+    .slide-hero h1 {
+      margin: 0 0 0.5rem; font-size: clamp(2.4rem, 4.2vw, 3.4rem);
+      font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; color: #fff;
     }
-    .title-panel .meta-line {
-      margin-top: 1.4rem; font-size: 0.92rem; color: var(--muted); line-height: 1.4;
+    .slide-hero .lede {
+      margin: 0; font-size: 1.25rem; font-weight: 500; color: rgba(255,255,255,0.92);
+    }
+    .slide-hero .meta {
+      margin-top: 1.4rem; font-size: 1rem; line-height: 1.5; color: rgba(255,255,255,0.75);
+    }
+    .slide-hero .bar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 0.35rem;
+      background: var(--accent4);
     }
 
-    .slide h1 {
-      margin: 0; font-size: clamp(1.7rem, 2.6vw, 2.15rem);
-      font-weight: 700; color: var(--med-purple); line-height: 1.2;
+    /* Inhaltsfolien: Überschrift Barlow ~26pt, schwarz, max. 2 Zeilen */
+    .slide > h1 {
+      margin: 0; padding-top: 3.2%;
+      font-size: clamp(1.55rem, 2.35vw, 1.85rem);
+      font-weight: 700; color: var(--ink); line-height: 1.15;
+      min-height: 2.4rem; display: flex; align-items: flex-end;
     }
-    .rule {
-      margin: 0.85rem 0 1.15rem; border: 0;
-      border-top: 2px solid var(--med-purple); width: 100%;
+    .sub {
+      margin: 0.55rem 0 1.1rem; font-size: 1.02rem; line-height: 1.45;
+      color: var(--muted); max-width: 56rem;
     }
-    .intro {
-      margin: 0 0 1.2rem; font-size: 1.1rem; line-height: 1.5;
-      color: var(--ink); max-width: 52rem;
-    }
-    .intro strong { font-weight: 700; }
+    .sub strong { color: var(--unia); font-weight: 600; }
 
     .footer {
-      margin-top: auto; padding-top: 1.1rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      margin-top: auto; padding-top: 0.85rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--gray);
+      font-size: 0.72rem; color: var(--footer);
     }
-    .footer .page { font-size: 0.78rem; color: var(--footer); white-space: nowrap; }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; }
+    .grid-agenda {
+      display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.55rem 1rem;
+      align-items: baseline; max-width: 40rem; margin-top: 0.5rem;
+    }
+    .grid-agenda .n { font-weight: 700; color: var(--unia); font-size: 1.15rem; }
+    .grid-agenda .t { font-size: 1.15rem; font-weight: 500; padding: 0.35rem 0; border-bottom: 1px solid var(--gray); }
 
-    .box { border-radius: 0.85rem; padding: 1.1rem 1.2rem 1.2rem; }
-    .box-soft { background: var(--med-lavender); color: var(--ink); }
-    .box-strong { background: var(--med-purple); color: var(--white); }
-    .box h3 { margin: 0 0 0.55rem; font-size: 1.08rem; font-weight: 700; }
-    .box-soft h3 { color: var(--med-purple); }
-    .box ul { margin: 0; padding-left: 1.1rem; }
-    .box li { margin: 0.3rem 0; font-size: 0.98rem; line-height: 1.4; }
+    /* Rechtecke: 4. Farbe, keine Rundungen, keine Schatten (Guidelines) */
+    .box {
+      background: var(--accent4); color: var(--ink);
+      padding: 1.1rem 1.2rem 1.25rem; border-radius: 0;
+    }
+    .box.strong { background: var(--unia); color: var(--white); }
+    .box h3 {
+      margin: 0 0 0.65rem; font-size: 1.05rem; font-weight: 700;
+    }
+    .box.strong h3 { color: #fff; }
+    .box ul { margin: 0; padding-left: 1.05rem; }
+    .box li { margin: 0.35rem 0; font-size: 0.98rem; line-height: 1.4; }
+
+    .pm { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; }
+    .pm .col { display: flex; flex-direction: column; }
+    .pm .head {
+      background: var(--accent4); color: var(--ink);
+      padding: 0.55rem 1rem; font-weight: 700; font-size: 1.05rem;
+      display: flex; align-items: center; gap: 0.55rem;
+    }
+    .pm .head.minus { background: var(--gray); }
+    .pm .sign { font-size: 1.25rem; font-weight: 700; color: var(--unia); }
+    .pm .body {
+      background: var(--accent5); padding: 1rem 1.15rem 1.2rem; flex: 1;
+    }
+    .pm .body ul { margin: 0; padding-left: 1.05rem; }
+    .pm .body li { margin: 0.4rem 0; font-size: 0.98rem; line-height: 1.4; }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
     th, td {
-      border: 1px solid #d9d0e6; padding: 0.55rem 0.7rem;
+      border: 1px solid #d0d0d0; padding: 0.55rem 0.7rem;
       text-align: left; vertical-align: top; line-height: 1.35;
     }
-    th { background: var(--med-lavender); color: var(--med-purple); font-weight: 700; }
-    td.hl { background: var(--med-lavender-soft); }
-    .checks { margin: 0; padding-left: 1.2rem; }
-    .checks li { margin: 0.45rem 0; font-size: 1.08rem; line-height: 1.4; }
+    th { background: var(--accent5); font-weight: 700; }
+    td.hl { background: var(--accent5); font-weight: 600; }
+    .checks { margin: 0.2rem 0 0; padding-left: 1.15rem; }
+    .checks li { margin: 0.55rem 0; font-size: 1.08rem; line-height: 1.4; }
 
     .nav {
       position: fixed; right: 1.1rem; bottom: 1rem;
       display: flex; gap: 0.45rem; z-index: 20;
     }
     .nav button {
-      border: 0; border-radius: 0.4rem;
-      background: rgba(75, 46, 131, 0.85); color: #fff;
-      padding: 0.4rem 0.7rem; cursor: pointer; font: inherit;
+      border: 0; border-radius: 0; background: var(--unia); color: #fff;
+      padding: 0.4rem 0.75rem; cursor: pointer; font: inherit;
     }
     .progress {
       position: fixed; left: 0; right: 0; bottom: 0; height: 3px;
-      background: rgba(75, 46, 131, 0.15); z-index: 15;
+      background: rgba(60, 38, 115, 0.12); z-index: 15;
     }
     .progress > span {
-      display: block; height: 100%; width: 0;
-      background: var(--med-purple); transition: width 0.2s ease;
+      display: block; height: 100%; width: 0; background: var(--unia);
+      transition: width 0.2s ease;
     }
     @media print {
       .nav, .progress { display: none !important; }
@@ -143,33 +164,46 @@
 <body>
   <div class="deck" id="deck">
 
-    <section class="slide slide-title active">
-      <div class="title-panel">
-        <div class="unia-logo" aria-label="Universität Augsburg">
-          <span class="mark">uniA</span>
-          <span class="name">Universität Augsburg</span>
-        </div>
+    <section class="slide slide-hero active">
+      <div class="inner">
+        <img class="logo" src="assets/UNI-A-Logo-RGB_MED_white.png" alt="Universität Augsburg · Medizinische Fakultät">
+        <p class="faculty">Medizinische Fakultät</p>
         <div class="title-block">
           <h1>Digitale Türschilder</h1>
-          <p class="lede">Betriebsmodelle &amp; Pilotentscheidung</p>
-          <p class="meta-line">
+          <p class="lede">Betriebsmodelle und Pilotentscheidung</p>
+          <p class="meta">
             Medizinische Fakultät · RZ · Abtlg. V<br>
             Christian Mögele
           </p>
         </div>
       </div>
+      <div class="bar" aria-hidden="true"></div>
     </section>
 
     <section class="slide">
-      <h1>Ausgangslage &amp; Ziel der Sitzung</h1>
-      <hr class="rule">
-      <p class="intro">
+      <h1>Agenda</h1>
+      <div class="grid-agenda">
+        <div class="n">01</div><div class="t">Ausgangslage und Ziel der Sitzung</div>
+        <div class="n">02</div><div class="t">Hardware: iPad versus Android</div>
+        <div class="n">03</div><div class="t">Betriebsschichten und Zuständigkeiten</div>
+        <div class="n">04</div><div class="t">Betriebsmodelle A / B / C</div>
+        <div class="n">05</div><div class="t">Pilot und Beschlussvorschlag</div>
+      </div>
+      <div class="footer">
+        <img class="logo sm" src="assets/UNI-A-Logo-RGB_MED_Schutzraum.png" alt="">
+        <span><span class="slide-date"></span> · <span class="slide-num"></span></span>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h1>Ausgangslage und Ziel</h1>
+      <p class="sub">
         Digitale Türschilder waren <strong>originärer Bestandteil des Bauprojekts LGB</strong>.
-        Software und Schnittstellen sind weitgehend ausgearbeitet; offen sind vor allem
+        Software und Schnittstellen sind weitgehend ausgearbeitet — offen sind
         <strong>Zuständigkeiten und Betriebsmodell</strong>.
       </p>
       <div class="grid-2">
-        <div class="box box-soft">
+        <div class="box">
           <h3>Bereits vorhanden</h3>
           <ul>
             <li>Raumbezogene Stundenplan-Darstellung</li>
@@ -177,8 +211,8 @@
             <li>Temporärbuchung freier Slots (lokal)</li>
           </ul>
         </div>
-        <div class="box box-strong">
-          <h3>Heute klären</h3>
+        <div class="box strong">
+          <h3>Heute entscheiden</h3>
           <ul>
             <li>Leitstelle für die Endgeräte</li>
             <li>Gerätepfad (iPad vs. Android)</li>
@@ -187,43 +221,45 @@
         </div>
       </div>
       <div class="footer">
-        <div class="unia-logo sm"><span class="mark">uniA</span><span class="name">Universität Augsburg</span></div>
-        <div class="page"><span class="slide-date"></span> · <span class="slide-num"></span></div>
+        <img class="logo sm" src="assets/UNI-A-Logo-RGB_MED_Schutzraum.png" alt="">
+        <span><span class="slide-date"></span> · <span class="slide-num"></span></span>
       </div>
     </section>
 
     <section class="slide">
-      <h1>Hardware: iPad vs. Android</h1>
-      <hr class="rule">
-      <p class="intro">Für Dauerbetrieb am Türschild entscheidend: <strong>Akku/Brandschutz</strong> und <strong>zuverlässige PoE-Versorgung</strong>.</p>
-      <div class="grid-2">
-        <div class="box box-soft">
-          <h3>iPad — kritische Punkte</h3>
-          <ul>
-            <li><strong>Eingebauter Akku</strong> — potenzielles Brandschutzthema bei Wandmontage / Dauerbetrieb</li>
-            <li><strong>Keine zuverlässigen PoE-Lade-/Netzadapter</strong></li>
-            <li>Höhere Stückkosten (ca. 2–3×); MDM denkbar, Zuständigkeit offen</li>
-          </ul>
+      <h1>Hardware: iPad versus Android</h1>
+      <p class="sub">Für Dauerbetrieb entscheidend: <strong>Akku / Brandschutz</strong> und <strong>zuverlässige PoE-Versorgung</strong>.</p>
+      <div class="pm">
+        <div class="col">
+          <div class="head"><span class="sign">+</span> Android</div>
+          <div class="body">
+            <ul>
+              <li>Geräte ohne Akku verfügbar</li>
+              <li>Nativer PoE-Support (Strom und Netz über ein Kabel)</li>
+              <li>Günstiger; Wartung über bestehenden Rahmenvertrag denkbar</li>
+            </ul>
+          </div>
         </div>
-        <div class="box box-strong">
-          <h3>Android — Vorteile</h3>
-          <ul>
-            <li><strong>Geräte ohne Akku</strong> verfügbar</li>
-            <li><strong>Nativer PoE-Support</strong> — Strom und Netz über ein Kabel</li>
-            <li>Günstiger; Wartung über bestehenden Rahmenvertrag denkbar</li>
-          </ul>
+        <div class="col">
+          <div class="head minus"><span class="sign">−</span> iPad</div>
+          <div class="body">
+            <ul>
+              <li>Eingebauter Akku: potenzielles Brandschutzthema bei Wandmontage</li>
+              <li>Keine zuverlässigen PoE-Lade-/Netzadapter</li>
+              <li>Höhere Stückkosten (ca. 2–3×); MDM denkbar, Zuständigkeit offen</li>
+            </ul>
+          </div>
         </div>
       </div>
       <div class="footer">
-        <div class="unia-logo sm"><span class="mark">uniA</span><span class="name">Universität Augsburg</span></div>
-        <div class="page"><span class="slide-date"></span> · <span class="slide-num"></span></div>
+        <img class="logo sm" src="assets/UNI-A-Logo-RGB_MED_Schutzraum.png" alt="">
+        <span><span class="slide-date"></span> · <span class="slide-num"></span></span>
       </div>
     </section>
 
     <section class="slide">
       <h1>Betriebsschichten</h1>
-      <hr class="rule">
-      <p class="intro">Zuständigkeit muss <strong>je Schicht klar</strong> sein — insbesondere bei den Endgeräten.</p>
+      <p class="sub">Zuständigkeit muss <strong>je Schicht klar</strong> sein — insbesondere bei den Endgeräten.</p>
       <table>
         <thead>
           <tr>
@@ -256,14 +292,17 @@
         </tbody>
       </table>
       <div class="footer">
-        <div class="unia-logo sm"><span class="mark">uniA</span><span class="name">Universität Augsburg</span></div>
-        <div class="page"><span class="slide-date"></span> · <span class="slide-num"></span></div>
+        <img class="logo sm" src="assets/UNI-A-Logo-RGB_MED_Schutzraum.png" alt="">
+        <span><span class="slide-date"></span> · <span class="slide-num"></span></span>
       </div>
     </section>
 
     <section class="slide">
       <h1>Mögliche Betriebsmodelle</h1>
-      <hr class="rule">
+      <p class="sub">
+        <strong>Empfehlung Pilot:</strong> Modell C — Netz beim RZ, eine Leitstelle für Endgeräte,
+        bevorzugt Android ohne Akku mit nativem PoE.
+      </p>
       <table>
         <thead>
           <tr>
@@ -306,43 +345,41 @@
           </tr>
         </tbody>
       </table>
-      <p class="intro" style="margin-top:1rem;margin-bottom:0">
-        <strong>Empfehlung für den Pilot:</strong> Modell C — Netz beim RZ, eine Leitstelle für Endgeräte, bevorzugt Android ohne Akku mit nativem PoE.
-      </p>
       <div class="footer">
-        <div class="unia-logo sm"><span class="mark">uniA</span><span class="name">Universität Augsburg</span></div>
-        <div class="page"><span class="slide-date"></span> · <span class="slide-num"></span></div>
+        <img class="logo sm" src="assets/UNI-A-Logo-RGB_MED_Schutzraum.png" alt="">
+        <span><span class="slide-date"></span> · <span class="slide-num"></span></span>
       </div>
     </section>
 
     <section class="slide">
-      <h1>Pilot &amp; Beschlussvorschlag</h1>
-      <hr class="rule">
-      <p class="intro">Investition jetzt nur für <strong>2–3 Testgeräte</strong> — kein Voll-Rollout.</p>
+      <h1>Pilot und Beschlussvorschlag</h1>
+      <p class="sub">Investition jetzt nur für <strong>2–3 Testgeräte</strong> — kein Voll-Rollout.</p>
       <ol class="checks">
         <li><strong>Leitstelle Endgeräte</strong> festlegen: RZ oder Abtlg. V.</li>
-        <li><strong>Netzwerk &amp; Zugang</strong> obliegen dem RZ; Anbindung der Pilotgeräte wird unterstützt.</li>
+        <li><strong>Netzwerk und Zugang</strong> obliegen dem RZ; Anbindung der Pilotgeräte wird unterstützt.</li>
         <li><strong>Pilot:</strong> 2–3 Geräte (bevorzugt Android ohne Akku / natives PoE) zur internen Erprobung.</li>
         <li>Nach Auswertung: Entscheidung zu Produktivbetrieb, SLA und ggf. Rollout.</li>
       </ol>
       <div class="footer">
-        <div class="unia-logo sm"><span class="mark">uniA</span><span class="name">Universität Augsburg</span></div>
-        <div class="page"><span class="slide-date"></span> · <span class="slide-num"></span></div>
+        <img class="logo sm" src="assets/UNI-A-Logo-RGB_MED_Schutzraum.png" alt="">
+        <span><span class="slide-date"></span> · <span class="slide-num"></span></span>
       </div>
     </section>
 
-    <section class="slide slide-title">
-      <div class="title-panel">
-        <div class="unia-logo" aria-label="Universität Augsburg">
-          <span class="mark">uniA</span>
-          <span class="name">Universität Augsburg</span>
-        </div>
+    <section class="slide slide-hero">
+      <div class="inner">
+        <img class="logo" src="assets/UNI-A-Logo-RGB_MED_white.png" alt="Universität Augsburg · Medizinische Fakultät">
         <div class="title-block">
-          <h1>Fragen &amp; Abstimmung</h1>
+          <h1>Fragen und Abstimmung</h1>
           <p class="lede">Leitstelle Endgeräte — und welcher Gerätepfad für den Pilot?</p>
-          <p class="meta-line">Medizinische Fakultät · RZ · Abtlg. V</p>
+          <p class="meta">
+            Christian Mögele<br>
+            Medizinische Fakultät<br>
+            Universität Augsburg
+          </p>
         </div>
       </div>
+      <div class="bar" aria-hidden="true"></div>
     </section>
 
   </div>
