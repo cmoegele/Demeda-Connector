@@ -19,7 +19,8 @@
       --ink: #000000;
       --muted: #353535;
       --white: #ffffff;
-      --footer: #6e6e6e;
+      --med: #3c5697; /* Fakultätsfarbe Medizin */
+      --med-bg: #c5cce0;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -37,8 +38,16 @@
     }
     .slide.active { display: flex; }
 
-    .logo { height: 2.4rem; width: auto; display: block; }
-    .logo.sm { height: 1.35rem; }
+    .logo {
+      height: 2.4rem;
+      width: auto;
+      max-width: 16rem;
+      object-fit: contain;
+      object-position: left center;
+      align-self: flex-start;
+      flex: 0 0 auto;
+    }
+    .logo.sm { height: 1.25rem; max-width: 11rem; }
 
     /* Titelfolie / Schluss: festes dunkles Motiv (Master) */
     .slide-hero {
@@ -138,6 +147,77 @@
     td.hl { background: var(--accent5); font-weight: 600; }
     .checks { margin: 0.2rem 0 0; padding-left: 1.15rem; }
     .checks li { margin: 0.55rem 0; font-size: 1.08rem; line-height: 1.4; }
+
+    /* Architektur-Grafik Betriebsmodelle (3-Schichten + Legende A/B/C) */
+    .arch {
+      display: grid;
+      grid-template-columns: 1fr 2.4rem 1fr 2.4rem 1fr;
+      align-items: stretch;
+      gap: 0;
+      margin-top: 0.35rem;
+    }
+    .arch-conn {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .arch-conn span {
+      display: block; width: 100%; height: 3px; border-radius: 1px;
+    }
+    .arch-conn.med span { background: var(--med); }
+    .arch-conn.orange span { background: #ef7d00; }
+    .arch-block {
+      border: 2px solid; border-radius: 10px;
+      padding: 0.85rem 0.75rem 0.65rem; min-height: 13.5rem;
+      display: flex; flex-direction: column;
+    }
+    .arch-block.med { background: var(--med-bg); border-color: var(--med); color: var(--med); }
+    .arch-block.purple { background: var(--unia); border-color: var(--unia); color: #fff; }
+    .arch-block.orange { background: #fdede0; border-color: #ef7d00; color: #ef7d00; }
+    .arch-block h3 {
+      margin: 0 0 0.55rem; text-align: center; font-size: 1rem; font-weight: 700;
+    }
+    .arch-block.purple h3 { color: #fff; }
+    .arch-block .eyebrow {
+      margin: 0 0 0.35rem; text-align: center; font-size: 0.72rem;
+      color: var(--accent4); letter-spacing: 0.02em;
+    }
+    .arch-block.purple .body-lines {
+      margin: 0.2rem 0 0.4rem; text-align: center; font-size: 0.82rem; line-height: 1.45; color: #fff;
+    }
+    .arch-inner {
+      background: #fff; border: 1px solid currentColor; border-radius: 8px;
+      padding: 0.55rem 0.5rem; margin-bottom: 0.45rem; text-align: center;
+    }
+    .arch-inner strong { display: block; font-size: 0.88rem; color: var(--ink); }
+    .arch-inner span { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 0.15rem; }
+    .arch-foot {
+      margin-top: auto; text-align: center; font-size: 0.72rem; font-weight: 700;
+    }
+    .arch-block.purple .arch-foot { color: var(--accent4); font-weight: 400; }
+    .legend-layers {
+      display: flex; gap: 1.4rem; flex-wrap: wrap;
+      margin: 0.85rem 0 0.35rem; font-size: 0.78rem; color: var(--muted);
+    }
+    .legend-layers span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .legend-layers i {
+      display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 1px;
+    }
+    .legend-layers i.med { background: var(--med); }
+    .legend-layers i.purple { background: var(--unia); }
+    .legend-layers i.orange { background: #ef7d00; }
+    .legend-models { margin-top: 0.15rem; }
+    .legend-row {
+      display: grid; grid-template-columns: 2rem 1fr; gap: 0.55rem; align-items: center;
+      padding: 0.35rem 0.45rem; margin-bottom: 0.25rem; font-size: 0.84rem; line-height: 1.35;
+    }
+    .legend-row.highlight { background: var(--accent5); outline: 1px solid var(--unia); }
+    .legend-badge {
+      width: 1.65rem; height: 1.65rem; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #fff; font-size: 0.85rem;
+    }
+    .legend-badge.a { background: var(--med); }
+    .legend-badge.b { background: #ef7d00; }
+    .legend-badge.c { background: var(--unia); }
 
     .nav {
       position: fixed; right: 1.1rem; bottom: 1rem;
@@ -300,51 +380,54 @@
     <section class="slide">
       <h1>Mögliche Betriebsmodelle</h1>
       <p class="sub">
-        <strong>Empfehlung Pilot:</strong> Modell C — Netz beim RZ, eine Leitstelle für Endgeräte,
-        bevorzugt Android ohne Akku mit nativem PoE.
+        Gemeinsame Architektur. Offen: <strong>Gerätepfad</strong> und
+        <strong>eine Leitstelle für die Endgeräte</strong> (RZ oder Abtlg. V).
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th></th>
-            <th>A · RZ / iPad</th>
-            <th>B · Abtlg. V / Android</th>
-            <th>C · Hybrid</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th>Endgerät</th>
-            <td>RZ (MDM)</td>
-            <td>Abtlg. V (+ Wartungsvertrag)</td>
-            <td class="hl">eine Leitstelle festlegen</td>
-          </tr>
-          <tr>
-            <th>Netz</th>
-            <td>RZ</td>
-            <td>RZ (Koordination nötig)</td>
-            <td class="hl">RZ verbindlich</td>
-          </tr>
-          <tr>
-            <th>Akku / PoE</th>
-            <td>kritisch</td>
-            <td class="hl">ohne Akku / natives PoE</td>
-            <td>je nach Gerät</td>
-          </tr>
-          <tr>
-            <th>Kosten Pilot</th>
-            <td>höher (~900 €)</td>
-            <td class="hl">niedriger</td>
-            <td>je nach Gerät</td>
-          </tr>
-          <tr>
-            <th>Voraussetzung</th>
-            <td>RZ übernimmt Endgeräte</td>
-            <td>Abtlg. V übernimmt Endgeräte</td>
-            <td class="hl">klare Leitstelle + RZ-Netz</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="arch">
+        <div class="arch-block med">
+          <h3>Fach &amp; Anwendung</h3>
+          <div class="arch-inner"><strong>Display-Software</strong><span>Raumplan · Temporärbuchung</span></div>
+          <div class="arch-inner"><strong>Schnittstellen</strong><span>Moses · Digicampus</span></div>
+          <div class="arch-foot">Medizinische Fakultät</div>
+        </div>
+        <div class="arch-conn med"><span></span></div>
+        <div class="arch-block purple">
+          <p class="eyebrow">RZ · verbindlich</p>
+          <h3>Netz &amp; Infrastruktur</h3>
+          <div class="body-lines">
+            VLAN · Firewall · PoE<br>
+            Zugang Medizinnetz<br>
+            Verkabelung / Anbindung
+          </div>
+          <div class="arch-foot">in allen Modellen A / B / C</div>
+        </div>
+        <div class="arch-conn orange"><span></span></div>
+        <div class="arch-block orange">
+          <h3>Endgeräte</h3>
+          <div class="arch-inner"><strong>Türschilder LGB</strong><span>2–3 Geräte Pilot</span></div>
+          <div class="arch-inner"><strong>Hardware</strong><span>Android bevorzugt · PoE</span></div>
+          <div class="arch-foot">Leitstelle = Unterschied A/B/C</div>
+        </div>
+      </div>
+      <div class="legend-layers">
+        <span><i class="med"></i> Fach / Anwendung</span>
+        <span><i class="purple"></i> Netz (RZ)</span>
+        <span><i class="orange"></i> Endgeräte</span>
+      </div>
+      <div class="legend-models">
+        <div class="legend-row">
+          <div class="legend-badge a">A</div>
+          <div><strong>iPad</strong> — MDM denkbar · PoE kritisch · höhere Kosten (~900 €)</div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-badge b">B</div>
+          <div><strong>Android</strong> — ohne Akku / natives PoE · günstiger</div>
+        </div>
+        <div class="legend-row highlight">
+          <div class="legend-badge c">C</div>
+          <div><strong>Hybrid (Pilot-Empfehlung)</strong> — Netz RZ · eine Leitstelle für Endgeräte · Android ohne Akku bevorzugt</div>
+        </div>
+      </div>
       <div class="footer">
         <img class="logo sm" src="assets/UNI-A-Logo-RGB_MED_Schutzraum.png" alt="">
         <span><span class="slide-date"></span> · <span class="slide-num"></span></span>
@@ -355,7 +438,7 @@
       <h1>Pilot und Beschlussvorschlag</h1>
       <p class="sub">Investition jetzt nur für <strong>2–3 Testgeräte</strong> — kein Voll-Rollout.</p>
       <ol class="checks">
-        <li><strong>Leitstelle Endgeräte</strong> festlegen: RZ oder Abtlg. V.</li>
+        <li><strong>Leitstelle für die Endgeräte</strong> festlegen (RZ oder Abtlg. V).</li>
         <li><strong>Netzwerk und Zugang</strong> obliegen dem RZ; Anbindung der Pilotgeräte wird unterstützt.</li>
         <li><strong>Pilot:</strong> 2–3 Geräte (bevorzugt Android ohne Akku / natives PoE) zur internen Erprobung.</li>
         <li>Nach Auswertung: Entscheidung zu Produktivbetrieb, SLA und ggf. Rollout.</li>

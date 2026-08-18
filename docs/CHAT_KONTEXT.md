@@ -4,6 +4,19 @@ Kurzprotokoll für Folge-Chats: Was wurde geändert, warum, offene Punkte.
 
 ## Protokoll
 
+### 2026-08-18 — Grafikfarben MED, Logo-Fix, Modelle neutral
+
+- **Farbe:** linker Block Fakultätsfarbe Medizin `#3C5697` / `#C5CCE0` statt Cyan
+- **HTML-Logo:** Schutzraum-PNG zugeschnitten; `object-fit` + `align-self` gegen Stretch in Flex-Spalte
+- **Modelle A/B/C:** Gerätepfad (iPad vs. Android) getrennt von Leitstelle; Android nicht an Abtlg. V gebunden
+- **Dateien:** `docs/build_betriebsmodelle_pptx.py`, `docs/praesentation-tuerdisplays-betriebsmodelle.{pptx,html}`, `docs/assets/UNI-A-Logo-RGB_MED_*.png`
+
+### 2026-08-18 — Betriebsmodelle als Architektur-Grafik (Folie 6)
+
+- **Statt Tabelle:** Drei-Schichten-Diagramm (Fach · Netz/RZ · Endgeräte) wie CMS-Skizze; Verbindungslinien blau/orange
+- **Legende:** Schichtfarben + Zeilen A/B/C (Endgerät-Leitstelle, PoE, Kosten); Modell C hervorgehoben
+- **Dateien:** `docs/build_betriebsmodelle_pptx.py`, `docs/praesentation-tuerdisplays-betriebsmodelle.{pptx,html}`
+
 ### 2026-08-17 — Präsentation auf offiziellem Folienmaster (GL)
 
 - **Quellen:** `docs/PPT Vorlage Folienmaster - Deutsch.potx`, `docs/Powerpoint Guidelines and How Tos.pdf`, `docs/UNI-A-Logo-RGB_MED_Schutzraum.png`
