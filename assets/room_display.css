@@ -48,8 +48,8 @@ body {
 .mrd-topbar {
     --mrd-headline-height: clamp(4.5rem, 6.5vw, 5.5rem);
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
-    gap: 1rem 1.5rem;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 0.75rem 1.25rem;
     align-items: center;
     padding: 0.75rem 1.25rem 0.85rem;
     background: var(--mrd-panel);
@@ -59,7 +59,14 @@ body {
 .mrd-title-block {
     justify-self: center;
     text-align: center;
-    max-width: min(1100px, 100%);
+    max-width: min(42rem, 100%);
+}
+
+.mrd-topbar-end {
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
 }
 
 .mrd-title-inner {
@@ -110,16 +117,24 @@ body {
 }
 
 .mrd-topbar-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     justify-self: end;
-    align-self: start;
+    align-self: center;
     width: 2.75rem;
     height: 2.75rem;
+    margin: 0;
+    padding: 0;
     border: 2px solid var(--ua-violett);
     border-radius: 50%;
     background: #fff;
     color: var(--ua-violett);
-    font-size: 1.75rem;
+    font-family: var(--ua-font-body);
+    font-size: 1.65rem;
+    font-weight: 400;
     line-height: 1;
+    text-decoration: none;
     cursor: pointer;
     flex-shrink: 0;
 }
@@ -140,11 +155,11 @@ body {
 .mrd-clock-wrap {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 0.75rem 1rem;
     min-height: var(--mrd-headline-height);
-    justify-self: center;
-    width: 100%;
+    justify-self: start;
+    width: auto;
 }
 
 .mrd-date {
@@ -173,6 +188,7 @@ body {
 }
 
 .mrd-temp-book {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -197,13 +213,39 @@ body {
     color: var(--ua-violett);
 }
 
-.mrd-temp-book-hint {
+.mrd-temp-book-hint,
+.mrd-temp-book-tip {
     margin-top: 0.2rem;
     font-family: var(--ua-font-body);
     font-size: clamp(0.85rem, 1.5vw, 1.05rem);
     font-weight: 500;
     line-height: 1.25;
     color: var(--ua-med);
+}
+
+.mrd-temp-book-tip {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 0.35rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(18rem, 70vw);
+    margin-top: 0;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.35rem;
+    background: var(--ua-violett);
+    color: #fff;
+    font-size: 0.85rem;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(60, 38, 115, 0.25);
+}
+
+.mrd-temp-book:hover .mrd-temp-book-tip,
+.mrd-temp-book:focus-visible .mrd-temp-book-tip,
+.mrd-temp-book:focus-within .mrd-temp-book-tip {
+    display: block;
 }
 
 a.mrd-temp-book:hover .mrd-temp-book-label,
@@ -327,6 +369,10 @@ a.mrd-temp-book:focus-visible .mrd-temp-book-label {
     color: var(--ua-violett);
 }
 
+.mrd-day-short {
+    display: none;
+}
+
 .mrd-grid-daydate {
     display: block;
     font-size: 1.05rem;
@@ -433,79 +479,116 @@ a.mrd-temp-book:focus-visible .mrd-temp-book-label {
 }
 
 .mrd-event {
+    container: event / size;
     position: absolute;
     left: 3px;
     right: 3px;
     top: calc(var(--mrd-top) * var(--mrd-slot-height));
     height: calc(var(--mrd-span) * var(--mrd-slot-height) - 4px);
     overflow: hidden;
-    border: 1px solid rgba(34, 34, 34, 0.55);
-    background: #fff;
-    padding: 0.35rem 0.45rem;
+    border: 1px solid hsl(var(--mrd-hue, 270), 32%, 72%);
+    background: hsl(var(--mrd-hue, 270), 62%, 90%);
+    padding: 0.12rem 0.28rem;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
     text-align: center;
-    gap: 0.2rem;
-    font-size: 0.9rem;
-    line-height: 1.25;
+    gap: 0;
+    font-size: 1rem;
+    line-height: 1.15;
     cursor: pointer;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
 .mrd-event-current {
-    box-shadow: inset 0 0 0 2px var(--ua-secondary);
+    z-index: 4;
+    box-shadow: inset 0 0 0 2px var(--ua-violett);
+}
+
+.mrd-event-current::after {
+    content: "läuft";
+    order: -1;
+    margin-bottom: 0.08rem;
+    padding: 0 0.38rem;
+    border-radius: 999px;
+    background: var(--ua-violett);
+    color: #fff;
+    font-family: var(--ua-font-body);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
 }
 
 .mrd-event-title {
     font-family: var(--ua-font-head);
-    font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+    font-size: 1rem;
     font-weight: 700;
     color: #1a1a1a;
     overflow: hidden;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 1;
     width: 100%;
     text-align: center;
+    line-height: 1.15;
 }
 
 .mrd-event-time {
     display: block;
     width: 100%;
-    font-size: clamp(1rem, 1.45vw, 1.25rem);
-    font-weight: 800;
+    font-size: 0.92rem;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: var(--ua-violett);
-    letter-spacing: 0.03em;
+    letter-spacing: 0.01em;
     text-align: center;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 
 .mrd-event-subtitle {
-    margin-top: auto;
-    color: var(--mrd-muted);
-    font-size: 0.78rem;
-    font-weight: 500;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    display: none;
 }
 
-.mrd-mod-default { background: #f7f7f7; border-color: #bdbdbd; }
-.mrd-mod-1  { background: #e8f5e9; border-color: #81c784; }
-.mrd-mod-2  { background: #e3f2fd; border-color: #64b5f6; }
-.mrd-mod-3  { background: #fff3e0; border-color: #ffb74d; }
-.mrd-mod-4  { background: #f3e5f5; border-color: #ba68c8; }
-.mrd-mod-5  { background: #e0f7fa; border-color: #4dd0e1; }
-.mrd-mod-6  { background: #fff9c4; border-color: #fff176; }
-.mrd-mod-7  { background: #fce4ec; border-color: #f48fb1; }
-.mrd-mod-8  { background: #ede7f6; border-color: #b39ddb; }
-.mrd-mod-9  { background: #dcedc8; border-color: #aed581; }
-.mrd-mod-10 { background: #ffe0b2; border-color: #ffcc80; }
-.mrd-mod-11 { background: #c8e6c9; border-color: #66bb6a; }
-.mrd-mod-12 { background: #b3e5fc; border-color: #4fc3f7; }
+@container event (max-height: 36px) {
+    .mrd-event-current::after {
+        display: none;
+    }
+
+    .mrd-event-title {
+        -webkit-line-clamp: 1;
+        font-size: 0.72rem;
+    }
+
+    .mrd-event-time {
+        font-size: 0.68rem;
+    }
+}
+
+@container event (min-height: 72px) {
+    .mrd-event-title {
+        -webkit-line-clamp: 2;
+    }
+}
+
+@container event (min-height: 110px) {
+    .mrd-event-title {
+        font-size: 1.05rem;
+        -webkit-line-clamp: 3;
+    }
+
+    .mrd-event-time {
+        font-size: 0.95rem;
+    }
+}
+
+.mrd-mod-default,
+.mrd-mod-1, .mrd-mod-2, .mrd-mod-3, .mrd-mod-4,
+.mrd-mod-5, .mrd-mod-6, .mrd-mod-7, .mrd-mod-8,
+.mrd-mod-9, .mrd-mod-10, .mrd-mod-11, .mrd-mod-12 {
+    background: hsl(var(--mrd-hue, 270), 62%, 90%);
+    border-color: hsl(var(--mrd-hue, 270), 32%, 72%);
+}
 
 .mrd-event-reservation {
     border-style: dashed;
@@ -587,6 +670,24 @@ a.mrd-temp-book:focus-visible .mrd-temp-book-label {
     font-weight: 700;
 }
 
+.mrd-choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+}
+
+.mrd-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin: 0.45rem 0;
+    font-weight: 600;
+}
+
+.mrd-check input {
+    margin-top: 0.2rem;
+}
+
 .mrd-field-hint {
     display: block;
     margin-top: 0.35rem;
@@ -596,6 +697,31 @@ a.mrd-temp-book:focus-visible .mrd-temp-book-label {
 
 .mrd-contact-hint {
     margin: -0.5rem 0 1rem;
+}
+
+.mrd-cancel-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.mrd-cancel-choice {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--mrd-line-strong);
+    border-radius: 0.4rem;
+    background: #fff;
+    font-weight: 600;
+}
+
+.mrd-cancel-choice input {
+    margin-top: 0.2rem;
+}
+
+.mrd-modal-cancel {
+    margin-top: 0.85rem;
 }
 
 .mrd-idle-hint {
@@ -659,6 +785,13 @@ a.mrd-temp-book:focus-visible .mrd-temp-book-label {
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     border: 0;
+}
+
+.mrd-flash-warn {
+    background: #fff8e1;
+    border: 1px solid #ffb300;
+    color: #6d4c00;
+    font-weight: 600;
 }
 
 .mrd-flash-error {
@@ -931,45 +1064,22 @@ a.mrd-temp-book:focus-visible .mrd-temp-book-label {
 
 @media (max-width: 900px) {
     .mrd-topbar {
-        grid-template-columns: 1fr auto;
-        grid-template-areas:
-            "clock close"
-            "title title";
-    }
-
-    .mrd-clock-wrap {
-        grid-area: clock;
-        justify-content: flex-start;
-        justify-self: start;
-    }
-
-    .mrd-title-block {
-        grid-area: title;
-    }
-
-    .mrd-topbar-close {
-        grid-area: close;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 0.5rem 0.75rem;
     }
 
     .mrd-title-inner {
         flex-direction: row;
         flex-wrap: wrap;
-        align-items: stretch;
-        justify-content: center;
-    }
-
-    .mrd-temp-book {
-        max-width: 100%;
-        width: 100%;
         align-items: center;
-        text-align: center;
+        justify-content: center;
     }
 
     .mrd-logo {
         height: var(--mrd-headline-height);
-        min-height: var(--mrd-headline-height);
+        min-height: 0;
         max-height: var(--mrd-headline-height);
-        max-width: min(280px, 52vw);
+        max-width: min(220px, 34vw);
     }
 
     .mrd-modal-content {
@@ -987,5 +1097,224 @@ a.mrd-temp-book:focus-visible .mrd-temp-book-label {
 
     .mrd-grid-body {
         grid-template-columns: 3rem 1fr;
+    }
+}
+
+/* Übliche Handy-Querformate: kurze Höhe, die ganze Woche sichtbar. */
+@media (orientation: landscape) and (max-height: 500px) {
+    html,
+    body.moses-room-display:not(.moses-room-booking) {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) {
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-topbar {
+        --mrd-headline-height: 2.05rem;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: none;
+        gap: 0.25rem 0.5rem;
+        padding: 0.2rem 0.4rem 0.25rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-clock-wrap,
+    body.moses-room-display:not(.moses-room-booking) .mrd-title-block,
+    body.moses-room-display:not(.moses-room-booking) .mrd-topbar-close {
+        grid-area: auto;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-clock-wrap {
+        width: auto;
+        min-height: 0;
+        justify-content: flex-start;
+        gap: 0.4rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-analog-clock,
+    body.moses-room-display:not(.moses-room-booking) .mrd-room-meta,
+    body.moses-room-display:not(.moses-room-booking) .mrd-event-subtitle {
+        display: none;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-date {
+        font-size: 0.78rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-digital-clock {
+        font-size: 1rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-room-heading {
+        font-size: 0.92rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-logo {
+        max-width: 6.5rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-title-inner {
+        min-height: 0;
+        gap: 0.4rem;
+        flex-wrap: nowrap;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-temp-book {
+        width: auto;
+        max-width: none;
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-temp-book-label {
+        font-size: 0.95rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-topbar-close {
+        width: 1.7rem;
+        height: 1.7rem;
+        font-size: 1.15rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-calendar {
+        flex: 1 1 auto;
+        min-height: 0;
+        height: auto;
+        padding: 0.15rem 0.15rem 0.25rem;
+        gap: 0.1rem;
+        grid-template-rows: minmax(0, 1fr);
+        overflow: hidden;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-nav {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 1.5rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-grid-wrap {
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-grid-head {
+        grid-template-columns: 2.15rem repeat(5, minmax(0, 1fr));
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-grid-body,
+    body.moses-room-display:not(.moses-room-booking) .mrd-day-columns,
+    body.moses-room-display:not(.moses-room-booking) .mrd-day-column {
+        min-height: 0;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-grid-body {
+        grid-template-columns: 2.15rem 1fr;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-grid-dayhead {
+        padding: 0.08rem 0.1rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-grid-dayname {
+        font-size: 0.7rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-grid-daydate,
+    body.moses-room-display:not(.moses-room-booking) .mrd-kw-label {
+        font-size: 0.62rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-hour-label {
+        font-size: 0.62rem;
+        padding: 0 0.15rem 0 0;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-event {
+        padding: 0 0.12rem;
+        gap: 0;
+        justify-content: center;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-event-title,
+    body.moses-room-display:not(.moses-room-booking) .mrd-event-time {
+        font-size: 0.62rem;
+        line-height: 1.05;
+        -webkit-line-clamp: 2;
+    }
+}
+
+/* Handy hoch: Uhr weg, Logo links, Buchen als Button rechts, kurze Wochentage. */
+@media (orientation: portrait) and (max-width: 700px) {
+    body.moses-room-display:not(.moses-room-booking) .mrd-clock-wrap {
+        display: none;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-topbar {
+        --mrd-headline-height: 2.5rem;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.35rem;
+        padding: 0.45rem 0.55rem 0.4rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-topbar-end {
+        justify-self: stretch;
+        justify-content: flex-start;
+        gap: 0.55rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-topbar-close {
+        margin-left: auto;
+        width: 2rem;
+        height: 2rem;
+        font-size: 1.25rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-logo {
+        height: 2.4rem;
+        min-height: 0;
+        max-height: 2.4rem;
+        max-width: 8.5rem;
+        object-position: left center;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-temp-book {
+        width: auto;
+        max-width: none;
+        margin-left: 0.15rem;
+        align-items: center;
+        text-align: center;
+        border: 2px solid var(--ua-violett);
+        border-radius: 0.45rem;
+        padding: 0.35rem 0.75rem;
+        background: #fff;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-temp-book-label {
+        font-size: 1rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-room-heading {
+        font-size: 1.05rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-room-meta {
+        font-size: 0.85rem;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-day-full {
+        display: none;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-day-short {
+        display: inline;
+    }
+
+    body.moses-room-display:not(.moses-room-booking) .mrd-grid-dayname {
+        font-size: 0.95rem;
     }
 }

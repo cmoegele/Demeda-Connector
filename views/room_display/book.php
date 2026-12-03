@@ -12,8 +12,7 @@
 <body class="moses-room-display moses-room-booking"
       data-min-minutes="<?= (int) $min_booking_minutes ?>"
       data-max-minutes="<?= (int) $max_booking_minutes ?>"
-      data-display-url="<?= htmlReady($display_url) ?>"
-      data-idle-seconds="20">
+      data-display-url="<?= htmlReady($display_url) ?>">
 
 <header class="mrd-topbar mrd-booking-topbar">
     <div class="mrd-clock-wrap">
@@ -24,9 +23,9 @@
     <div class="mrd-title-block">
         <div class="mrd-title-inner">
             <img class="mrd-logo" src="<?= htmlReady($logo_url) ?>" alt="<?= _('Universität Augsburg — Medizinische Fakultät') ?>">
-            <div class="mrd-temp-book mrd-temp-book-static">
-                <span class="mrd-temp-book-label"><?= _('Temporär buchen') ?></span>
-                <span class="mrd-temp-book-hint"><?= _('Hinweis für ungestörtes Lernen hier Temporär buchen!') ?></span>
+            <div class="mrd-temp-book mrd-temp-book-static" title="<?= _('Stundenplanänderungen haben immer Vorrang') ?>">
+                <span class="mrd-temp-book-label"><?= _('BUCHEN') ?></span>
+                <span class="mrd-temp-book-tip" role="tooltip"><?= _('Stundenplanänderungen haben immer Vorrang') ?></span>
             </div>
         </div>
     </div>
@@ -36,8 +35,6 @@
 
 <main class="mrd-booking-form">
     <h1 class="mrd-booking-room"><?= htmlReady($room->name) ?></h1>
-
-    <p class="mrd-idle-hint" id="mrd-idle-hint" aria-live="polite"></p>
 
     <? if (!empty($error_message)): ?>
         <div class="mrd-flash mrd-flash-error" role="alert"><?= htmlReady($error_message) ?></div>
@@ -84,6 +81,29 @@
             </div>
         </fieldset>
 
+        <fieldset class="mrd-booking-fieldset">
+            <legend><?= _('Wer bucht?') ?> <span class="mrd-required">*</span></legend>
+            <div class="mrd-choice-row">
+                <label class="mrd-check">
+                    <input type="radio" name="party" value="einzel" required>
+                    <span><?= _('Einzelperson') ?></span>
+                </label>
+                <label class="mrd-check">
+                    <input type="radio" name="party" value="gruppe">
+                    <span><?= _('Lerngruppe') ?></span>
+                </label>
+            </div>
+        </fieldset>
+
+        <label class="mrd-check">
+            <input type="checkbox" name="open_for_others" value="1">
+            <span><?= _('Zusätzliche Teilnehmer erwünscht') ?></span>
+        </label>
+        <label class="mrd-check">
+            <input type="checkbox" name="undisturbed" value="1">
+            <span><?= _('Ungestört lernen') ?></span>
+        </label>
+
         <label>
             <?= _('Zweck / Kommentar') ?> <span class="mrd-required">*</span>
             <textarea name="comment" id="mrd-comment" rows="3" required minlength="3"
@@ -93,11 +113,13 @@
         </label>
 
         <label>
-            <?= _('Kontakt-E-Mail') ?>
+            <?= _('Kontakt-E-Mail') ?> <span class="mrd-required">*</span>
             <input type="text" name="contact_email" id="mrd-contact-email"
                    data-vk="email"
                    inputmode="email"
+                   required
                    placeholder="<?= _('name@uni-augsburg.de') ?>">
+            <span class="mrd-field-hint"><?= _('Pflichtfeld. An diese Adresse geht die Bestätigung mit Kalenderdatei und einem Link zum Stornieren.') ?></span>
         </label>
 
         <label>
@@ -105,19 +127,20 @@
             <input type="text" name="contact_phone" id="mrd-contact-phone"
                    data-vk="phone"
                    inputmode="tel"
-                   placeholder="<?= _('z. B. 0171 1234567') ?>">
+                   placeholder="<?= _('freiwillig, z. B. 0171 1234567') ?>">
+            <span class="mrd-field-hint"><?= _('Freiwillig.') ?></span>
         </label>
-        <p class="mrd-field-hint mrd-contact-hint">
-            <span class="mrd-required">*</span>
-            <?= _('Mindestens E-Mail oder Handynummer angeben (für Rückfragen).') ?>
-        </p>
 
         <p class="mrd-hint" id="mrd-booking-hint"></p>
+        <p class="mrd-field-hint">
+            <?= _('Stornieren gilt nur für eine Buchung von diesem Display, nicht für den Stundenplan. Den Link dafür schicken wir mit der Bestätigung. Am Display können Sie die Buchung auch selbst auswählen und dieselbe E-Mail angeben. Erst nach dem Versand der Stornierungsmail verschwindet der Termin aus dem Plan.') ?>
+        </p>
 
         <div class="mrd-booking-actions">
             <button type="submit" class="mrd-btn mrd-btn-primary">
                 <?= _('Buchen') ?>
             </button>
+            <a class="mrd-btn" href="<?= htmlReady($cancel_url) ?>"><?= _('Stornieren') ?></a>
             <a class="mrd-btn" href="<?= htmlReady($display_url) ?>"><?= _('Zurück') ?></a>
         </div>
     </form>
@@ -130,8 +153,6 @@
     const root = document.body;
     const minMinutes = Math.max(15, parseInt(root.dataset.minMinutes, 10) || 15);
     const maxMinutes = Math.max(minMinutes, parseInt(root.dataset.maxMinutes, 10) || 480);
-    const displayUrl = root.dataset.displayUrl || '';
-    const idleSeconds = Math.max(5, parseInt(root.dataset.idleSeconds, 10) || 20);
     const beginDate = document.getElementById('mrd-begin-date');
     const endDate = document.getElementById('mrd-end-date');
     const beginHour = document.getElementById('mrd-begin-hour');
@@ -139,16 +160,12 @@
     const endHour = document.getElementById('mrd-end-hour');
     const endMinute = document.getElementById('mrd-end-minute');
     const hintEl = document.getElementById('mrd-booking-hint');
-    const idleHint = document.getElementById('mrd-idle-hint');
     const form = document.getElementById('mrd-booking-form');
     const contactEmail = document.getElementById('mrd-contact-email');
     const contactPhone = document.getElementById('mrd-contact-phone');
     const commentField = document.getElementById('mrd-comment');
     const clockEl = document.getElementById('mrd-clock');
     const dateEl = document.getElementById('mrd-date');
-
-    let idleRemaining = idleSeconds;
-    let idleTimer = null;
 
     function pad(n) {
         return String(n).padStart(2, '0');
@@ -253,38 +270,12 @@
         updateHint();
     }
 
-    function resetIdleTimer() {
-        idleRemaining = idleSeconds;
-        updateIdleHint();
-        if (idleTimer) {
-            clearInterval(idleTimer);
-        }
-        idleTimer = setInterval(function () {
-            idleRemaining -= 1;
-            updateIdleHint();
-            if (idleRemaining <= 0) {
-                clearInterval(idleTimer);
-                if (displayUrl) {
-                    window.location.href = displayUrl;
-                }
-            }
-        }, 1000);
-    }
-
-    function updateIdleHint() {
-        if (!idleHint) {
-            return;
-        }
-        idleHint.textContent = '<?= _('Zurück zur Übersicht in') ?> ' + idleRemaining + ' <?= _('Sekunden (bei Eingabe wird der Timer zurückgesetzt).') ?>';
-    }
-
     [beginDate, beginHour, beginMinute, endDate, endHour, endMinute].forEach(function (el) {
         el.addEventListener('change', function () {
             if (el === beginDate) {
                 endDate.value = beginDate.value;
             }
             updateHint();
-            resetIdleTimer();
         });
     });
     beginHour.addEventListener('change', onBeginChange);
@@ -306,11 +297,6 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    ['click', 'touchstart', 'keydown', 'input', 'change'].forEach(function (eventName) {
-        document.addEventListener(eventName, resetIdleTimer, { passive: true });
-    });
-    resetIdleTimer();
-
     form.addEventListener('submit', function (ev) {
         onBeginChange();
         const begin = readDateTime(beginDate, beginHour, beginMinute);
@@ -323,14 +309,24 @@
             ev.preventDefault();
             return;
         }
+        if (!form.querySelector('input[name="party"]:checked')) {
+            ev.preventDefault();
+            alert('<?= _('Bitte Einzelperson oder Lerngruppe wählen.') ?>');
+            return;
+        }
         if (comment.length < 3) {
             ev.preventDefault();
             alert('<?= _('Bitte einen Zweck/Kommentar mit mindestens 3 Zeichen angeben.') ?>');
             return;
         }
-        if (!email && !phone) {
+        if (!email || email.indexOf('@') < 1) {
             ev.preventDefault();
-            alert('<?= _('Bitte E-Mail oder Handynummer angeben.') ?>');
+            alert('<?= _('Bitte eine E-Mail-Adresse angeben.') ?>');
+            return;
+        }
+        if (phone && phone.replace(/\D/g, '').length < 6) {
+            ev.preventDefault();
+            alert('<?= _('Die Handynummer ist freiwillig. Wenn Sie eine angeben, bitte vollständig.') ?>');
             return;
         }
         const minutes = durationMinutes(begin, end);

@@ -12,8 +12,8 @@
     const homeUrl = root.dataset.homeUrl || '/';
     const refreshMs = Math.max(15000, parseInt(root.dataset.refresh, 10) || 60000);
     const resetMs = Math.max(30000, parseInt(root.dataset.reset, 10) || 120000);
-    const modalCloseMs = Math.max(5000, parseInt(root.dataset.modalCloseSeconds, 10) || 15000);
-    const modalCloseContactExtraMs = 5000;
+    const modalCloseSeconds = Math.max(5, parseInt(root.dataset.modalCloseSeconds, 10) || 30);
+    const modalCloseMs = modalCloseSeconds * 1000;
 
     let activeWeek = getMonday(new Date());
     let lastInteraction = Date.now();
@@ -48,6 +48,7 @@
         modalModulesWrap: document.getElementById('mrd-modal-modules-wrap'),
         modalModules: document.getElementById('mrd-modal-modules'),
         modalContactWrap: document.getElementById('mrd-modal-contact-wrap'),
+        modalCancel: document.getElementById('mrd-modal-cancel'),
         qrCalendar: document.getElementById('mrd-qr-calendar'),
         qrContact: document.getElementById('mrd-qr-contact'),
         icsLink: document.getElementById('mrd-ics-link'),
@@ -182,6 +183,16 @@
             clearQr(els.qrCalendar);
         }
 
+        if (els.modalCancel) {
+            if (detail.is_kiosk && detail.cancel_url) {
+                els.modalCancel.hidden = false;
+                els.modalCancel.href = detail.cancel_url;
+            } else {
+                els.modalCancel.hidden = true;
+                els.modalCancel.removeAttribute('href');
+            }
+        }
+
         const hasContactQr = Boolean(detail.contact_qr);
         if (els.modalContactWrap) {
             if (hasContactQr) {
@@ -196,10 +207,7 @@
         els.modal.hidden = false;
         document.body.style.overflow = 'hidden';
 
-        const closeDuration = hasContactQr
-            ? modalCloseMs + modalCloseContactExtraMs
-            : modalCloseMs;
-        scheduleModalClose(closeDuration);
+        scheduleModalClose(modalCloseMs);
     }
 
     function toggleSection(wrap, list, items) {
@@ -242,17 +250,31 @@
             const num = parseInt(med[1], 10) || 1;
             return 'mrd-mod-' + (((num - 1) % 12) + 1);
         }
-        const code = title.match(/\[([A-Z]{2,4})\]/);
-        if (code) {
-            let hash = 0;
-            const key = code[1].toUpperCase();
-            for (let i = 0; i < key.length; i++) {
-                hash = ((hash << 5) - hash) + key.charCodeAt(i);
-                hash |= 0;
-            }
-            return 'mrd-mod-' + (Math.abs(hash) % 12 + 1);
+        const code = title.match(/\[([^\]]{2,20})\]/);
+        const key = (code ? code[1].replace(/\s+/g, '') : title).toUpperCase().replace(/\s+/g, ' ').trim();
+        if (!key) {
+            return 'mrd-mod-default';
         }
-        return 'mrd-mod-default';
+        let hash = 2166136261;
+        for (let i = 0; i < key.length; i++) {
+            hash ^= key.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+        }
+        return 'mrd-mod-' + ((hash >>> 0) % 12 + 1);
+    }
+
+    function moduleHue(title) {
+        const code = String(title || '').match(/\[([^\]]{2,20})\]/);
+        const key = (code ? code[1].replace(/\s+/g, '') : String(title || '')).toUpperCase().replace(/\s+/g, ' ').trim();
+        if (!key) {
+            return 270;
+        }
+        let hash = 2166136261;
+        for (let i = 0; i < key.length; i++) {
+            hash ^= key.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+        }
+        return (hash >>> 0) % 360;
     }
 
     function bindEventElement(article, event) {
@@ -315,8 +337,9 @@
                 const head = document.createElement('div');
                 head.className = 'mrd-grid-dayhead';
                 head.dataset.date = column.date;
-                head.innerHTML = '<span class="mrd-grid-dayname"></span><span class="mrd-grid-daydate"></span>';
-                head.querySelector('.mrd-grid-dayname').textContent = column.label;
+                head.innerHTML = '<span class="mrd-grid-dayname"><span class="mrd-day-full"></span><span class="mrd-day-short"></span></span><span class="mrd-grid-daydate"></span>';
+                head.querySelector('.mrd-day-full').textContent = column.label || '';
+                head.querySelector('.mrd-day-short').textContent = column.short || String(column.label || '').slice(0, 2);
                 head.querySelector('.mrd-grid-daydate').textContent = column.sublabel;
                 els.gridHead.appendChild(head);
             });
@@ -356,6 +379,7 @@
             article.setAttribute('tabindex', '0');
             article.style.setProperty('--mrd-top', event.top);
             article.style.setProperty('--mrd-span', event.span);
+            article.style.setProperty('--mrd-hue', String(event.hue != null ? event.hue : moduleHue(event.title || '')));
 
             const title = document.createElement('span');
             title.className = 'mrd-event-title';
@@ -381,6 +405,30 @@
         });
 
         updateNowMarker();
+        fitPhoneLandscape();
+    }
+
+    const phoneLandscapeQuery = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
+
+    function fitPhoneLandscape() {
+        if (!els.gridBody) {
+            return;
+        }
+        if (!phoneLandscapeQuery.matches) {
+            els.gridBody.style.removeProperty('--mrd-slot-height');
+            return;
+        }
+        const wrap = els.gridBody.parentElement;
+        if (!wrap || !els.gridHead) {
+            return;
+        }
+        const count = parseInt(els.gridBody.style.getPropertyValue('--mrd-slot-count'), 10) || 26;
+        const available = wrap.clientHeight - els.gridHead.offsetHeight;
+        if (available < 80) {
+            return;
+        }
+        const slot = Math.floor((available / count) * 100) / 100;
+        els.gridBody.style.setProperty('--mrd-slot-height', slot + 'px');
     }
 
     function applyPayload(payload) {
@@ -552,8 +600,7 @@
             if (els.modal.hidden) {
                 return;
             }
-            const hasContact = els.modalContactWrap && !els.modalContactWrap.hidden;
-            scheduleModalClose(hasContact ? modalCloseMs + modalCloseContactExtraMs : modalCloseMs);
+            scheduleModalClose(modalCloseMs);
         });
     }
 
@@ -590,6 +637,13 @@
 
     updateClock();
     updateNowMarker();
+    fitPhoneLandscape();
+    window.addEventListener('resize', fitPhoneLandscape);
+    window.addEventListener('orientationchange', fitPhoneLandscape);
+    if (window.ResizeObserver && els.gridBody && els.gridBody.parentElement) {
+        const landscapeObserver = new ResizeObserver(fitPhoneLandscape);
+        landscapeObserver.observe(els.gridBody.parentElement);
+    }
     setInterval(updateClock, 1000);
     scheduleRefresh();
 })();

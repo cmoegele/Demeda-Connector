@@ -101,7 +101,9 @@ $config_entries = [
     ['MOSES_TEMP_BOOKING_MIN_HOURS', '1', 'integer', 'Veraltet: Mindestdauer in Stunden (siehe MOSES_TEMP_BOOKING_MIN_MINUTES)'],
     ['MOSES_TEMP_BOOKING_MAX_HOURS', '8', 'integer', 'Höchstdauer temporärer Buchungen in Stunden'],
     ['MOSES_TEMP_BOOKING_MIN_MINUTES', '15', 'integer', 'Mindestdauer temporärer Buchungen in Minuten'],
-    ['MOSES_KIOSK_BOOKING_ENABLED', '1', 'boolean', 'Temporäre Raumbuchung am Kiosk ohne Anmeldung'],
+    ['MOSES_KIOSK_BOOKING_ENABLED', '1', 'boolean', 'Raumbuchung am Türschild und im Browser anbieten. Aus = kein Buchen und kein Stornieren.'],
+    ['MOSES_KIOSK_CANCEL_EMAIL', '', 'string', 'Zusätzliche Empfängeradresse für Stornierungs-Mails (Kopie)'],
+    ['MOSES_KIOSK_MAIL_FROM', '', 'string', 'Absenderadresse der Kiosk-Mails, leer = Stud.IP-Absender'],
     ['MOSES_ROOM_DISPLAY_HINT', '', 'string', 'Hinweistext unter dem Raumnamen (z. B. Türöffnung)'],
 ];
 

@@ -19,7 +19,7 @@ class KioskAnonymousBooking extends Migration
             'type'        => 'boolean',
             'range'       => 'global',
             'section'     => 'Moses-Connector',
-            'description' => 'Temporäre Raumbuchung am Kiosk ohne Anmeldung erlauben',
+            'description' => 'Raumbuchung am Türschild und im Browser anbieten. Aus = kein Buchen und kein Stornieren.',
         ]);
     }
 

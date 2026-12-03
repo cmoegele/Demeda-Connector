@@ -74,6 +74,19 @@ final class KioskBookingWriter
         return $booking_id;
     }
 
+    public static function remove(string $bookingId, string $roomId): void
+    {
+        $db = DBManager::get();
+        $db->execute(
+            'DELETE FROM resource_booking_intervals WHERE booking_id = ? AND resource_id = ?',
+            [$bookingId, $roomId]
+        );
+        $db->execute(
+            'DELETE FROM resource_bookings WHERE id = ? AND resource_id = ?',
+            [$bookingId, $roomId]
+        );
+    }
+
     private static function stableId(string $seed): string
     {
         return substr(md5('moses-kiosk-' . $seed), 0, 32);

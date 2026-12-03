@@ -4,6 +4,286 @@ Kurzprotokoll für Folge-Chats: Was wurde geändert, warum, offene Punkte.
 
 ## Protokoll
 
+### 2026-12-03 — Server-Update nach Projekt Raumbuchung
+
+- GitHub (`main`, `cursor/kiosk-demo-seed`): keine neuen Commits. Einzige neue Connector-Änderung ist `room_display/belegung` vom 02.12., genutzt von `Veranstaltungs-Raumbuchung/lib/Moses.php`.
+- `demeda-dev01:8010` leitet auf diese VM; das Plugin ist ein Symlink auf dieses Repo, der Code war also schon live.
+- Plugin-Migrationen 18 und 19 nachgezogen (`php -d short_open_tag=On /var/www/studip-test/cli/studip plugin:migrate Moses-Connector`). Stand jetzt 19.
+- Geprüft: Türschild 200, `belegung` liefert 171 Räume. Buchung bleibt aus.
+- Offen: `.git/refs/remotes/origin` gehört root, deshalb aktualisiert `git fetch` die Remote-Referenz nicht. Lokale Änderungen seit Nov. sind nicht committet.
+
+### 2026-12-02 — Belegung für die Lernorte-Tour
+
+- Neue öffentliche Aktion `room_display/belegung`: belegte Zeiten öffentlicher Räume, nur ID, Name, Datum, von, bis. Keine Veranstaltungsnamen, keine Personen.
+- Parameter `from`, `to` (höchstens 186 Tage), `rooms` (Komma-IDs, sonst alle öffentlichen Räume).
+- Lernorte ersetzt damit die Excel-Liste, sobald dieses Plugin auf `:8010` liegt.
+- Dateien: `controllers/room_display.php`, `lib/RoomDisplay/RoomScheduleService.php`
+
+### 2026-11-05 — Buchung abschaltbar
+
+- Option in den Moses-Einstellungen: „Raumbuchung am Türschild und im Browser anbieten“. Aus = kein Buchen, kein Stornieren, Plan bleibt.
+- Auf dieser Instanz ist die Option aus (`MOSES_KIOSK_BOOKING_ENABLED=0`). Direkte Buchungsadresse zeigt einen Hinweis, keinen Login. Storno-Links aus schon versendeten Mails bleiben gültig.
+- Dateien: `controllers/admin.php`, `views/admin/index.php`, `lib/RoomDisplay/RoomScheduleService.php`
+
+### 2026-11-04 — Kalenderlink in der Bestätigungsmail
+
+- Bestätigungsmail enthält den https-Link „Termin im Browser öffnen“ (dieselbe ICS-Adresse wie der QR-Code am Display), zusätzlich zum Anhang `buchung.ics` und zum Storno-Link.
+- Datei: `lib/RoomDisplay/TemporaryBookingService.php`
+
+### 2026-11-04 — Detailfenster 30 Sekunden
+
+- Termin-Fenster am Display bleibt 30 Sekunden offen, damit der QR-Code mit dem Handy gescannt werden kann. Vorher wurden die 15 Sekunden aus dem Attribut als Millisekunden gelesen und auf 5 Sekunden begrenzt.
+- Dateien: `assets/room_display.js`, `views/room_display/index.php`
+
+### 2026-11-04 — Hinweis bei Stundenplan-Überschneidung, https-Links
+
+- Nach dem Moses-API-Import: eine Mail, wenn ein neuer Stundenplan-Termin eine bestehende Kiosk-Buchung schneidet. Buchung bleibt. Dieselbe Überschneidung wird nicht erneut geschickt (`data/kiosk_schedule_notices.json`).
+- Storno-Links in den Mails fest auf `https://demeda-dev01.med.uni-augsburg.de:8010/...`. Abweichende Basis nur per `MOSES_KIOSK_PUBLIC_URL` (muss https sein). Die RZ-Liste war schon https.
+- Dateien: `MosesCsvScheduleImporter.php`, `cli/import_moses_api_schedule.php`, `ScheduleConflictMailer.php`, `TemporaryBookingService.php`
+
+### 2026-11-04 — Buchungsmail und Art der Buchung
+
+- Betreff: `Buchung {Gebäude} Raum {Name}, {Zweck}, {Datum} {Uhrzeit}`. Wort „temporär“ aus der Mail.
+- HTML: „Stundenplanänderungen haben immer Vorrang.“ fett, 18px. Storno-Satz mit Link.
+- Formular: Einzelperson oder Lerngruppe Pflicht; Haken „Zusätzliche Teilnehmer erwünscht“ und „Ungestört lernen“ optional. Steht im Plan hinter dem Zweck.
+- Stundenplan-Import löscht Kiosk-Buchungen nicht und schickt keine Verdrängungsmail. Adresse liegt in der Buchung, Automatik fehlt.
+- Dateien: `TemporaryBookingService.php`, `controllers/room_display.php`, `views/room_display/book.php`, `assets/room_display.css`
+
+### 2026-11-04 — SMTP-Test: Anmeldung weiter abgelehnt
+
+- `config_local.inc.php`: Port 587, `SMTP_SECURE=tls`, Weiterleitung auf `MAIL_SMTP_OPTIONS` korrekt (`start_tls=1`, `ssl=0`)
+- Testversand an den Absender: Google `535 Username and Password not accepted`. Buchung bleibt gespeichert, Bestätigungsmail nicht
+
+### 2026-11-04 — Buchung trotz Mailfehler, Tastatur im Browser
+
+- Gmail lehnt das hinterlegte SMTP-Passwort ab (535). `SMTP_*` in `config_local.inc.php` wird jetzt auf `MAIL_HOST_NAME` / `MAIL_SMTP_OPTIONS` gelegt.
+- Schlägt der Versand fehl, bleibt die Buchung gespeichert, Hinweis `booking_nomail`.
+- Desktop-Browser (`hover` + feiner Zeiger): normale Tastatur, keine Bildschirmtastatur. Touch-Türschild behält die Bildschirmtastatur.
+- Dateien: `assets/room_display_keyboard.js`, `TemporaryBookingService.php`, `controllers/room_display.php`, `views/room_display/index.php`, `/var/www/studip-test/config/config_local.inc.php`
+
+### 2026-11-04 — Moses-API-Import WiSe 26/27 erneut
+
+- `php cli/import_moses_api_schedule.php --semester-eid='WiSe 26/27' --replace-csv`
+- Gelesen 12547, importiert 6433, gelöscht 6423, Online 1176, ungemappt 5249
+- Gegenüber 14.10.: +10 Buchungen. Klinik-Treffpunkte weiter ohne Raum
+
+### 2026-11-04 — RaumbelegungWiSe2627.csv nicht importiert
+
+- Datei `/home/moegelch-test/Downloads/RaumbelegungWiSe2627.csv` nie eingespielt, 0 Buchungen mit diesem Dateinamen
+- Ähnliche Excel `RaumbelegungWiSe26_27.xlsx` ebenfalls nicht. Aktueller Plan bleibt der Moses-API-Import vom 14.10.2026 (6423 Buchungen)
+
+### 2026-11-04 — Buchungsmail mit ICS und Stornierungslink
+
+- Bestätigung an die Kontakt-E-Mail, Anhang `buchung.ics`, unten Link zur Bestätigungsseite. Mail muss raus, sonst wird die Buchung nicht gespeichert.
+- Absender: Config `MOSES_KIOSK_MAIL_FROM` (Migration 19), leer = Stud.IP-Absender. Kein eigenes Stud.IP-Konto nötig. Kopie weiter über `MOSES_KIOSK_CANCEL_EMAIL`.
+- X in der Buchungsmaske zentriert im Kreis. Storno-Text in `book.php` und `cancel.php`.
+- Dateien: `TemporaryBookingService.php`, `controllers/room_display.php`, `views/room_display/book.php`, `cancel.php`, `cancel_link.php`, `assets/room_display.css`
+
+### 2026-11-04 — Statistik und Online-Buchung am Display
+
+- Stud.IP-Buchung (normal, Reservierung, Sperre) erscheint am Türdisplay, Mo–Fr 8–21, Refresh ca. 60 s. Offene Raumanfrage erst nach Annahme.
+- Keine Nutzungsstatistik eingebaut. Zählbar aus `resource_bookings`: Kiosk (`Kiosk temporäre Buchung`), Stud.IP-Buchung mit Benutzer, Moses über Import-Vermerk. Storno löscht die Zeile. Display-Aufrufe und echte Raumnutzung werden nicht erfasst.
+
+### 2026-11-04 — Kiosk-Linkliste fürs RZ
+
+- 171 Räume mit öffentlichem Belegungsplan
+- Basis `https://demeda-dev01.med.uni-augsburg.de:8010/plugins.php/mosesconnector/room_display/index/{id}`
+- Liste: `docs/kiosk-links-rz.txt`
+
+### 2026-11-04 — Kiosk: Stornierung per E-Mail, Maske ohne Timer
+
+- Buchung und Stornierung bleiben offen, bis Zurück gewählt wird
+- E-Mail Pflicht, Handynummer freiwillig
+- Stornieren nur für temporäre Kiosk-Buchungen, E-Mail muss zur Buchung passen; Mail an diese Adresse, Buchung erst danach weg
+- Optionale Kopie: Config `MOSES_KIOSK_CANCEL_EMAIL` (Migration 18)
+- Dateien: `views/room_display/book.php`, `views/room_display/cancel.php`, `views/room_display/index.php`, `controllers/room_display.php`, `lib/RoomDisplay/TemporaryBookingService.php`, `lib/RoomDisplay/KioskBookingWriter.php`, `assets/room_display.js`, `assets/room_display.css`
+
+### 2026-11-04 — Kiosk: Desktop-Schrift, Handy-Hochformat
+
+- Desktop: Raumname mittig, Termintext größer (ca. 16 px), Uhrzeit bleibt im kurzen Block sichtbar
+- Hochformat: Uhr weg, Logo links, BUCHEN als umrandeter Button daneben, Wochentage Mo–Fr
+- Querformat unverändert
+- Dateien: `views/room_display/index.php`, `assets/room_display.css`, `assets/room_display.js`, `lib/RoomDisplay/RoomScheduleService.php`
+
+### 2026-11-04 — Buchung: Tastatur je nach Gerät
+
+- Handy (iPhone, Android Mobile, kleiner Touchscreen): keine Bildschirmtastatur der Seite, normale Handytastatur
+- Türschild/PC: Systemtastatur aus (`readonly`, `inputmode=none`), Tastatur der Seite bleibt
+- Datei: `assets/room_display_keyboard.js`
+
+### 2026-11-04 — Kiosk: Pastell, läuft, kurze Termine
+
+- Termine wieder pastell, Farbton stabil nach dem Kürzel in eckigen Klammern
+- Laufender Termin mit Rand und dem Hinweis „läuft“
+- Im Block nur noch eine kurze Titelzeile und die Uhrzeit; Details bleiben im Klick
+- Dateien: `assets/room_display.css`, `assets/room_display.js`, `lib/RoomDisplay/RoomScheduleService.php`, `views/room_display/index.php`
+
+### 2026-11-04 — Importfelder für eine Belegungsliste
+
+- CSV mit Semikolon, Pflichtspalten: Buchung ID, Veranstaltungsname, Raumname, ISO Beginn, ISO Ende
+- Zeiten Europe/Berlin, z. B. 2026-10-05T08:15. Raumname muss zum Stud.IP-Raum passen. Online/ohne Ort wird übersprungen.
+- Die Excel-Datei bleibt draußen.
+
+### 2026-11-04 — Kiosk: BUCHEN, Handy-Querformat
+
+- Button heißt **BUCHEN**, Tooltip „Stundenplanänderungen haben immer Vorrang“ (`views/room_display/index.php`, `book.php`)
+- Woche im Querformat unter 500px Höhe auf den Bildschirm gerechnet (`assets/room_display.css`, `room_display.js`)
+- Excel `RaumbelegungWiSe26_27.xlsx` nicht importiert: nur Ort/Raum/Beginn/Ende, keine Veranstaltungsnamen, viele Zeilen ohne Raum
+
+### 2026-10-21 — 10"-Displays, Orientierung Preise
+
+- PoE ohne Akku: ALLNET PrimeOne-100 ca. 349 € brutto; ProDVX APPC-10 ca. 450–660 € netto; Qbic/IAdea eher 700–1.210 € netto
+- Signage mit Player: iiyama TW1023ASC-B3P ca. 285 € brutto, Philips 10BDL5051T ca. 371 € brutto. Beide PoE+.
+- Nur zur eigenen Orientierung, nicht in die RZ-Folien.
+
+### 2026-10-21 — Empfehlung reine Raumbelegung
+
+- Für den Start: bestehender Kiosk auf dem Stud.IP-Test. Nicht weil flexibler, sondern weil die Anzeige schon steht.
+- DemedaSync als Anzeigequelle erst, wenn die Schilder von Stud.IP losgelöst werden sollen.
+- Beides nicht in die RZ-Folien. Persönliche Überlegung.
+
+### 2026-10-21 — Kiosk ohne Stud.IP, andere Bildschirme
+
+- Kiosk ist eine feste HTTPS-Seite pro Raum. DemedaSync könnte sie direkt aus Moses ausliefern. Pilot bleibt beim med-internen Stud.IP-Test, weil Ansicht und Raumbuchungen dort schon stehen.
+- Gerät braucht nur Browser plus Kiosk-Sperre. Neben Android-Tablets: PoE-Raumdisplay ohne Akku, Signage mit eingebautem Player. E-Paper taugt nicht für das Wochenraster.
+
+### 2026-10-21 — Grafik: Test, ohne JSON-API
+
+- Mitte: „Stud.IP med-intern (Test)“, Zeile nur noch „Kiosk hier ergänzt“
+- Bild in Folie 7 „Datenfluss im Pilot“ der bestehenden PPTX ersetzt
+
+### 2026-10-21 — Wem gehört das Plugin?
+
+- Ganzes Plugin: nicht allein von uns, Basis Uni Oldenburg
+- Kiosk-Anzeige und Belegungsimport: hier entwickelt
+
+### 2026-10-21 — Formulierung Oldenburger Plugin
+
+- Sagbar: Moses-Connector der Uni Oldenburg, Kiosk-Anzeige hier ergänzt
+- Nicht sagbar: unverändert das Oldenburger Plugin, der Kiosk gehöre dazu
+
+### 2026-10-21 — Stud.IP hat keinen Kioskmodus
+
+- Kern hat Ressourcen und Raumbuchungen in der normalen Oberfläche
+- Vollbild-Raumplan ohne Menü, fest an einem Raum, ist das Plugin (Optik angelehnt an Oldenburger Raumaushang)
+
+### 2026-10-21 — Präsentation: nur ein Datenweg
+
+- Course API (OpenAPI 0.3, `api.php`) ist die **alte REST-API**, nicht `jsonapi.php`. Für die Türschilder nicht nötig.
+- Folien 3, 4, 6 und die Datenfluss-Grafik nennen nur noch Moses → med-internes Stud.IP → Kiosk.
+
+### 2026-10-21 — Grafik: Plugin-Herkunft
+
+- Kiosk ist **kein** Stud.IP-JSON-API und kein Kern-Plugin
+- Basis: Moses-Connector Uni Oldenburg (UOL); Kiosk und Raumbuchungs-Import hier ergänzt
+- Grafik Folie 7 und `docs/assets/datenfluss-pilot-tuerschilder.png` entsprechend ergänzt
+
+### 2026-10-21 — Stud.IP-API: nur Course API v0.3, Singledates
+
+- Digicampus Course API OpenAPI **0.3**, Basis `…/api.php`, Auth `PRIVATE-TOKEN`
+- Genutzt: GET/POST `/uaux/course/{id}/singledates`, PUT/DELETE `…/singledates/{singledate_id}`
+- Kiosk/Import schreibt **direkt** `resource_bookings` (keine Stud.IP-JSON-API). Plugin `studipMinVersion=5.0`
+
+### 2026-10-21 — Datenfluss-Folie fürs RZ
+
+- **Bestehende PPTX nicht neu generiert** (manuell überarbeitet, Pilot-Fokus)
+- **Neu:** Folie 7 „Datenfluss im Pilot“ plus `docs/assets/datenfluss-pilot-tuerschilder.png`
+- **Inhalt:** Moses-API → Stud.IP med-intern (Import, Raumbuchung, Raum-Link) → Türschild-Kiosk; Footer Uni-Netz / HTTPS / nicht öffentlich
+- **Nicht** die Django/Celery-VM aus dem anderen DEMEDA-Sync-Bild
+
+### 2026-10-20 — Präsentation: Formulierungen entschlackt
+
+- **Ziel:** weniger „KI-Ton“ (Gedankenstriche, Floskeln wie „tragfähig“, „nachvollziehbar machen“)
+- **Umgesetzt:** kurze Sätze, wir-Form, konkrete Fragen; Agenda/Titel gekürzt
+- **Dateien:** `docs/build_betriebsmodelle_pptx.py`, `…betriebsmodelle.{pptx,html}`
+
+### 2026-10-15 — Präsentation nach Vorbesprechung umgebaut
+
+- **Ton:** früher Einstieg; „vorgesehen“ statt originär; Demeda-Vorarbeit; keine Leitstelle/Vorgaben
+- **Inhalt:** Hausaufgaben, Kiosk erklärt, Datenanbindung→Raumplan, Demo-Screenshot, Temporärbuchung nur Ausblick
+- **Hardware:** iPad/Android nur Text, gleiche Gestaltung (keine Ampelfarben)
+- **Leitfragen:** Netz, Apple/Android, Hardwarebetreuung, Wartungsvertrag, Pilot
+- **Ziel:** RZ oder Medientechnik bereit für Hardware
+- **Dateien:** `docs/build_betriebsmodelle_pptx.py`, `…betriebsmodelle.{pptx,html}`, `docs/assets/demo-raumplan-kiosk.png`
+
+### 2026-10-14 — Moses-API-Import WiSe 26/27 → Stud.IP
+
+- **Token neu:** Live-API jetzt mit Rechten; `mplstundenplan` **12532** Einträge (`WiSe 26/27`)
+- **Neu:** `cli/import_moses_api_schedule.php` + `importApiItems()`; Raum bevorzugt `raumgruppeNames` (z. B. großer Hörsaal LGB)
+- **Import:** **6423** Buchungen; 1172 Online; 5246 ungemappt (Klinik-Treffpunkte o. ä.)
+- **großer Hörsaal KW42:** 12 Termine (u. a. BuE, BPS, DUT Patho/Labor, SIN2) — passt zu Moses-UI
+- **Hinweis:** CSV `raumNames` waren oft HS1/HS2, Display-Raum = Raumgruppe
+
+### 2026-10-08 — Präsentation: Technik + 3 Flussdiagramme
+
+- **Ziel:** einfach bleiben, aber technische Tiefe; 3 Flüsse eingebaut
+- **Neu Folien:** Datenfluss Belegung→Display; Zwei Integrationspfade (Digicampus vs Kiosk); Pilot Netz-/Gerätefluss
+- **Geschärft:** Funktionskarten, Betriebsschichten (resource_bookings, Course API), Agenda 8 Punkte
+- **Dateien:** `docs/build_betriebsmodelle_pptx.py`, `docs/praesentation-tuerdisplays-betriebsmodelle.{pptx,html}`
+
+### 2026-10-01 — RZ-Liste für Tobias (versandfertig)
+
+- **Datei:** `docs/digicampus-routen-fuer-RZ-Tobias.md` — komplette Routen/Attribute ohne interne Notizen
+- Inhalt: Course API voll, Singledates/Cycledates/pgroups, MVV/cms/multiaccount, Kursfelder inkl. `anmeldung_verbindlich`
+
+### 2026-09-30 — Digicampus-Routen für RZ-Freigabe (Live)
+
+- **Abgleich:** MosesConnector + **Digicampus-LV-Anlegen** + RZ-Mails Aug/Sep 2026
+- **Doku:** `docs/digicampus-routen-freigabe.md` — einmalige Gesamtliste (nicht nur OpenAPI-Singledates)
+- **A)** komplette Course API v0.3 inkl. cycledates/pgroups; Felder `nummer`, `sichtbarkeit`, `anmeldung_verbindlich`, `max_teilnehmer`
+- **B)** zusätzlich produktiv: `cms/courses`, `mvv/modulteil`, `mvv/lvgruppe`, `PUT …/lvgruppe/{id}/course/{cid}`, `multiaccount/…/dozent`
+- **Prod-Bug:** POST/PUT singledates 405; **nicht nachfragen:** modulteil/lvgruppe-Suffix, institute/courses, admission-Routen
+- **Spiegel:** `Dokumente/Digicampus-LV-Anlegen/docs/RZ_FREIGABE_KOMPLETT.md`
+
+### 2026-09-25 — Fehlende Räume + WiSe-Termine nachgezogen
+
+- **Räume neu:** Skills Lab 1–4 (Lehrgebäude), Praktikum Physiologie SIP (Sigmapark)
+- **Mapping:** `VG3 VG3_*` → `VG3_*`, `SIP SIP_*` → `SIP_*`, `AKK LB*` → `LB*`
+- **Re-Import:** `Moses-export-WiSe_2026.csv` → **3735** Buchungen, **0** ungemappt (584 Online)
+- **Zeitraum:** 2026-07-21 … 2027-04-13; u. a. Skills Lab 4=86, VG3_0.049=168
+- **Datei:** `lib/MosesCsvScheduleImporter.php`
+
+### 2026-09-25 — WiSe 2026 Moses-CSV → studip-test importiert
+
+- **Datei:** `/home/moegelch-test/Downloads/Moses-export-WiSe_2026.csv` (~3,4 MB, 3519 Zeilen)
+- **Import:** `php cli/import_moses_csv_schedule.php …` → **3230** `resource_bookings` (Zeitraum 2026-09-28 … 2027-04-13)
+- **Übersprungen:** 584 Online/ohne Ort; 374 ungemappt (v. a. Skills Lab, VG3, SIP — fehlen in Stud.IP)
+- **Mapping-Fix:** AKK SR* → SR*, AKK SR3.x/MKx → SR3.x-MKx, LGB Hörsaal → Hörsaal; Mehrfachräume kommagetrennt
+- **Demo-Räume:** SR1.2=71, SR1.3=74, Hörsaal 2 LGB=94 Termine
+- **Nicht Digicampus** — nur lokales Stud.IP auf dieser VM
+
+### 2026-09-25 — Klärung: CSV → lokales studip-test (nicht Digicampus/API)
+
+- **Ziel:** Raumbelegung für Displays = `resource_bookings` auf `/var/www/studip-test`
+- **Weg:** `cli/import_moses_csv_schedule.php` / `import_all_moses_csv_schedules.php` (nicht Digicampus-Bridge)
+- **Vorhanden:** nur SoSe-2026-Exporte `~/Downloads/Moses-export-{2,6,10}.Sem.SoSe2026.csv` (Juni)
+- **Fehlt:** Moses-Stundenplan-CSV für **WiSe 26/27** (Spalte u. a. `Buchung ID`)
+- **Live-API:** weiterhin Token ok, aber 403 auf `mplstundenplan` — CSV ist der praktikable Weg
+
+### 2026-09-25 — Moses Live-Token: Auth ok, Rechte fehlen
+
+- **Host:** Live `https://moses.med.uni-augsburg.de/moses/api/v1/`
+- **Ping:** `pong` (Token gültig)
+- **403:** `semester`, `mplstundenplan`, `raum`, `gebaeude`, `mplmodul` — „not permitted“
+- **Env:** `MOSES_SEMESTER_EID=WiSe 26/27` (Slash bricht unquotiertes `source`)
+- **Nächster Schritt:** MathPlan/API-Rechte freischalten (`api_rechte.html` o. ä.), dann Sync erneut
+
+### 2026-09-25 — Moses Live WS26/27 → Stud.IP: Sync blockiert
+
+- **Ziel:** Live-Stundenplan/Raumbelegung WS 26/27 für Kiosk-/Display-Anzeigen
+- **Ist:** `data/local.env` zeigt nur **Moses-Test** (`moses-unia-test.mathplan.de`), Semester `SS2025`
+- **Probe:** `php cli/moses_api_probe.php` → **HTTP 401 Invalid API-token**
+- **Kein Live-Host** in lokalen Configs hinterlegt; Digicampus-Ziel weiter `dc-dev-02`
+- **Pfad für Displays:** Kiosk liest `resource_bookings` (CSV-Import oder Plugin-API-Import); Digicampus-Bridge schreibt `singledates` (nicht direkt Kiosk)
+- **Offen vom Nutzer:** Live-`MOSES_API_URL` + gültiger Token, Semester-EID (z. B. `WS2026`), Zielsystem (studip-test vs. Digicampus)
+
+### 2026-09-08 — Präsentation erweitert (mehr Detail + Grafiken)
+
+- **Umfang:** 8 → **12 Folien** (GL will mehr Details)
+- **Neu grafisch:** Funktionsumfang (4 Kacheln), Hardware-Vergleich detailliert, Modelle A/B/C als Karten, Pilot-Scope + Timeline, Entscheidungsbedarf (3 Felder)
+- **Inhalt:** Demo-Räume SR1.2/SR1.3/01.003, Seed bis 30.09., Moses/Digicampus, Temporärbuchung; Modelle weiter **neutral** (Leitstelle offen, Android nicht an Abtlg. V fixiert)
+- **Dateien:** `docs/build_betriebsmodelle_pptx.py`, `docs/praesentation-tuerdisplays-betriebsmodelle.{pptx,html}`
+
 ### 2026-08-18 — Grafikfarben MED, Logo-Fix, Modelle neutral
 
 - **Farbe:** linker Block Fakultätsfarbe Medizin `#3C5697` / `#C5CCE0` statt Cyan

@@ -77,7 +77,7 @@ final class RoomScheduleService
 
         $now = new DateTime();
         $ics_base = $this->icsBaseUrl();
-        $grid = $this->buildGrid($slots, $week_start, $now, $ics_base);
+        $grid = $this->buildGrid($slots, $week_start, $now, $ics_base, $this->cancelBaseUrl());
 
         return [
             'room' => [
@@ -135,6 +135,20 @@ final class RoomScheduleService
         );
     }
 
+    private function cancelBaseUrl(): string
+    {
+        $plugin = \PluginManager::getInstance()->getPlugin('MosesConnector');
+        if (!$plugin) {
+            return '';
+        }
+
+        return \PluginEngine::getURL(
+            $plugin,
+            [],
+            'room_display/cancel/' . $this->room->id
+        );
+    }
+
     private function eventSubtitle(ResourceBooking $booking): string
     {
         if (TemporaryBookingService::isKioskBooking($booking)) {
@@ -170,7 +184,7 @@ final class RoomScheduleService
      * @param array<int, array<string, mixed>> $slots
      * @return array<string, mixed>
      */
-    private function buildGrid(array $slots, DateTime $week_start, DateTime $now, string $ics_base): array
+    private function buildGrid(array $slots, DateTime $week_start, DateTime $now, string $ics_base, string $cancel_base = ''): array
     {
         $hour_start = self::GRID_HOUR_START;
         $hour_end   = self::GRID_HOUR_END;
@@ -190,6 +204,7 @@ final class RoomScheduleService
                 'index'    => $index,
                 'date'     => $day->format('Y-m-d'),
                 'label'    => self::weekdayLabel($weekday),
+                'short'    => self::weekdayShort($weekday),
                 'sublabel' => $day->format('d.m.'),
             ];
             $date_by_column[$day->format('Y-m-d')] = $index;
@@ -222,6 +237,15 @@ final class RoomScheduleService
 
             $slot_begin_ts = $begin->getTimestamp();
             $slot_end_ts   = $end->getTimestamp();
+            $detail = $slot['detail'];
+            if (
+                KioskBookingPolicy::isEnabled()
+                && $cancel_base !== ''
+                && !empty($detail['is_kiosk'])
+                && !empty($detail['key'])
+            ) {
+                $detail['cancel_url'] = $cancel_base . '?event=' . rawurlencode((string) $detail['key']);
+            }
 
             $events[] = [
                 'column'   => $date_by_column[$date],
@@ -232,8 +256,9 @@ final class RoomScheduleService
                 'time'     => $begin->format('H:i') . '–' . $end->format('H:i'),
                 'type'     => $slot['type'],
                 'module'   => $slot['module'] ?? self::moduleCssClass((string) $slot['title']),
+                'hue'      => self::moduleHue((string) $slot['title']),
                 'current'  => $slot_begin_ts <= $now_ts && $now_ts < $slot_end_ts,
-                'detail'   => $slot['detail'],
+                'detail'   => $detail,
                 'ics_url'  => $ics_base !== '' && isset($slot['detail']['key'])
                     ? $ics_base . '/' . rawurlencode((string) $slot['detail']['key'])
                     : '',
@@ -266,6 +291,20 @@ final class RoomScheduleService
             5 => _('Freitag'),
             6 => _('Samstag'),
             7 => _('Sonntag'),
+            default => '',
+        };
+    }
+
+    private static function weekdayShort(int $weekday): string
+    {
+        return match ($weekday) {
+            1 => _('Mo'),
+            2 => _('Di'),
+            3 => _('Mi'),
+            4 => _('Do'),
+            5 => _('Fr'),
+            6 => _('Sa'),
+            7 => _('So'),
             default => '',
         };
     }
@@ -340,13 +379,59 @@ final class RoomScheduleService
             return 'mrd-mod-' . ((($num - 1) % 12) + 1);
         }
 
-        if (preg_match('/\[([A-Z]{2,4})\]/', $title, $matches)) {
-            $bucket = crc32(strtoupper($matches[1])) % 12 + 1;
-
-            return 'mrd-mod-' . $bucket;
+        if (preg_match('/\[([^\]]{2,20})\]/u', $title, $matches)) {
+            return 'mrd-mod-' . self::colorBucket((string) preg_replace('/\s+/u', '', $matches[1]));
         }
 
-        return 'mrd-mod-default';
+        $plain = trim((string) preg_replace('/\s+/u', ' ', $title));
+        if ($plain === '') {
+            return 'mrd-mod-default';
+        }
+
+        return 'mrd-mod-' . self::colorBucket($plain);
+    }
+
+    /**
+     * Pastell-Farbton 0–359, stabil pro Modulkürzel.
+     */
+    public static function moduleHue(string $title): int
+    {
+        if (preg_match('/\[([^\]]{2,20})\]/u', $title, $matches)) {
+            $key = (string) preg_replace('/\s+/u', '', $matches[1]);
+        } else {
+            $key = trim((string) preg_replace('/\s+/u', ' ', $title));
+        }
+        if ($key === '') {
+            return 270;
+        }
+
+        $key = mb_strtoupper($key, 'UTF-8');
+        $utf16 = mb_convert_encoding($key, 'UTF-16LE', 'UTF-8');
+        $units = $utf16 === '' ? [] : (unpack('v*', $utf16) ?: []);
+        $hash = 2166136261;
+        foreach ($units as $code) {
+            $hash ^= (int) $code;
+            $hash = ($hash * 16777619) & 0xFFFFFFFF;
+        }
+
+        return $hash % 360;
+    }
+
+    /**
+     * Gleicher 32-bit-Hash wie im Kiosk-JavaScript, damit die Farbe beim Nachladen bleibt.
+     */
+    private static function colorBucket(string $key): int
+    {
+        $key = mb_strtoupper($key, 'UTF-8');
+        $utf16 = mb_convert_encoding($key, 'UTF-16LE', 'UTF-8');
+        $units = $utf16 === '' ? [] : (unpack('v*', $utf16) ?: []);
+        $hash = 2166136261;
+        foreach ($units as $code) {
+            $hash ^= (int) $code;
+            $hash = ($hash * 16777619) & 0xFFFFFFFF;
+        }
+
+        return ($hash % 12) + 1;
     }
 
     /**
@@ -400,5 +485,114 @@ final class RoomScheduleService
         }
 
         return null;
+    }
+
+    /**
+     * Belegte Zeiten öffentlicher Räume, ohne Titel, Personen oder Kontakt.
+     * Für die Lernorte-Tour statt des Excel-Stundenplans.
+     *
+     * @param Room[] $rooms
+     * @return list<array{id: string, name: string, blocks: list<array{datum: string, von: int, bis: int}>}>
+     */
+    public static function occupancyForRooms(array $rooms, DateTime $from, DateTime $to): array
+    {
+        $from = (clone $from)->setTime(0, 0, 0);
+        $to   = (clone $to)->setTime(23, 59, 59);
+        $out  = [];
+
+        foreach ($rooms as $room) {
+            if (!$room instanceof Room || !$room->booking_plan_is_public) {
+                continue;
+            }
+
+            $bookings = ResourceBooking::findByResourceAndTimeRanges(
+                $room,
+                [
+                    [
+                        'begin' => $from->getTimestamp(),
+                        'end'   => $to->getTimestamp(),
+                    ],
+                ],
+                [
+                    ResourceBooking::TYPE_NORMAL,
+                    ResourceBooking::TYPE_RESERVATION,
+                    ResourceBooking::TYPE_LOCK,
+                ]
+            );
+
+            $blocks = [];
+            foreach ($bookings as $booking) {
+                foreach ($booking->getEventDataForTimeRange($from, $to) as $event) {
+                    $begin = $event->begin instanceof DateTime ? $event->begin : new DateTime($event->begin);
+                    $end   = $event->end instanceof DateTime ? $event->end : new DateTime($event->end);
+                    self::appendDayBlocks($blocks, $begin, $end);
+                }
+            }
+
+            $out[] = [
+                'id'     => (string) $room->id,
+                'name'   => (string) $room->name,
+                'blocks' => self::mergeDayBlocks($blocks),
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * @param list<array{datum: string, von: int, bis: int}> $blocks
+     */
+    private static function appendDayBlocks(array &$blocks, DateTime $begin, DateTime $end): void
+    {
+        if ($end <= $begin) {
+            return;
+        }
+
+        $day = (clone $begin)->setTime(0, 0, 0);
+        $last = (clone $end)->setTime(0, 0, 0);
+        $end_min = (int) $end->format('G') * 60 + (int) $end->format('i');
+        if ($end_min === 0) {
+            $last->modify('-1 day');
+        }
+        if ($last < $day) {
+            return;
+        }
+
+        for ($cursor = clone $day; $cursor <= $last; $cursor->modify('+1 day')) {
+            $iso = $cursor->format('Y-m-d');
+            $von = $iso === $begin->format('Y-m-d')
+                ? (int) $begin->format('G') * 60 + (int) $begin->format('i')
+                : 0;
+            $bis = $iso === $end->format('Y-m-d') ? $end_min : 1440;
+            if ($bis <= $von) {
+                continue;
+            }
+            $blocks[] = ['datum' => $iso, 'von' => $von, 'bis' => $bis];
+        }
+    }
+
+    /**
+     * @param list<array{datum: string, von: int, bis: int}> $blocks
+     * @return list<array{datum: string, von: int, bis: int}>
+     */
+    private static function mergeDayBlocks(array $blocks): array
+    {
+        usort($blocks, static function (array $a, array $b): int {
+            return [$a['datum'], $a['von']] <=> [$b['datum'], $b['von']];
+        });
+
+        $out = [];
+        foreach ($blocks as $block) {
+            $last = $out[count($out) - 1] ?? null;
+            if ($last && $last['datum'] === $block['datum'] && $block['von'] <= $last['bis']) {
+                if ($block['bis'] > $last['bis']) {
+                    $out[count($out) - 1]['bis'] = $block['bis'];
+                }
+                continue;
+            }
+            $out[] = $block;
+        }
+
+        return $out;
     }
 }

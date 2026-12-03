@@ -42,6 +42,7 @@ class AdminController extends PluginController
         $this->buildings = Building::findAll();
         $this->locations = Location::findAll();
         $this->location_id = Config::get()->MOSES_LOCATION_ID ?: '';
+        $this->kiosk_booking_enabled = \MosesConnector\RoomDisplay\KioskBookingPolicy::isEnabled();
 
         //
         $this->type_paths = $this->getTypePaths();
@@ -62,6 +63,10 @@ class AdminController extends PluginController
         Config::get()->store('MOSES_API_TOKEN', Request::get('api_token'));
         Config::get()->store('MOSES_ORGANISATIONSEINHEITEN', Request::optionArray('organisational_units'));
         Config::get()->store('MOSES_LOCATION_ID', Request::option('location_id'));
+        Config::get()->store(
+            'MOSES_KIOSK_BOOKING_ENABLED',
+            Request::int('kiosk_booking_enabled', 0) ? '1' : '0'
+        );
 
         PageLayout::postSuccess(_('Die Einstellungen wurden gespeichert'));
 

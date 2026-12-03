@@ -16,6 +16,7 @@
  * @var string[] $units
  * @var Location[] $locations
  * @var string $location_id
+ * @var bool $kiosk_booking_enabled
  * @var User|null $user
  */
 ?>
@@ -122,6 +123,14 @@
             <? endforeach; ?>
             </select>
         </label>
+
+        <label>
+            <input type="checkbox" name="kiosk_booking_enabled" value="1" <? if (!empty($kiosk_booking_enabled)) echo 'checked'; ?>>
+            <?= _('Raumbuchung am Türschild und im Browser anbieten') ?>
+        </label>
+        <p class="small">
+            <?= _('Ausgeschaltet gibt es weder Buchen noch Stornieren. Der Belegungsplan bleibt sichtbar.') ?>
+        </p>
 
         <label>
             <?= _('URL zur API') ?>

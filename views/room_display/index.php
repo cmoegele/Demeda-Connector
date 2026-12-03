@@ -21,10 +21,10 @@
       data-room-title="<?= htmlReady($room_title) ?>"
       data-calendar-week="<?= (int) $calendar_week ?>"
       data-home-url="<?= htmlReady($home_url) ?>"
-      data-modal-close-seconds="15">
+      data-modal-close-seconds="30">
 
 <? if (!empty($status_message)): ?>
-    <div class="mrd-flash"><?= htmlReady($status_message) ?></div>
+    <div class="mrd-flash<?= !empty($status_is_warning) ? ' mrd-flash-warn' : '' ?>"><?= htmlReady($status_message) ?></div>
 <? endif ?>
 
 <header class="mrd-topbar">
@@ -40,24 +40,22 @@
     </div>
 
     <div class="mrd-title-block">
-        <div class="mrd-title-inner">
-            <div class="mrd-title-text">
-                <h1 class="mrd-room-heading" id="mrd-room-title"><?= htmlReady($room_title) ?></h1>
-                <? if ($seats): ?>
-                    <p class="mrd-room-meta" id="mrd-room-meta"><?= htmlReady(sprintf(_('%d Plätze'), $seats)) ?></p>
-                <? endif ?>
-            </div>
-            <img class="mrd-logo" src="<?= htmlReady($logo_url) ?>" alt="<?= _('Universität Augsburg — Medizinische Fakultät') ?>">
-            <? if (!empty($kiosk_booking_enabled)): ?>
-                <a class="mrd-temp-book" href="<?= htmlReady($book_url) ?>">
-                    <span class="mrd-temp-book-label"><?= _('Temporär buchen') ?></span>
-                    <span class="mrd-temp-book-hint"><?= _('Hinweis für ungestörtes Lernen hier Temporär buchen!') ?></span>
-                </a>
-            <? endif ?>
-        </div>
+        <h1 class="mrd-room-heading" id="mrd-room-title"><?= htmlReady($room_title) ?></h1>
+        <? if ($seats): ?>
+            <p class="mrd-room-meta" id="mrd-room-meta"><?= htmlReady(sprintf(_('%d Plätze'), $seats)) ?></p>
+        <? endif ?>
     </div>
 
-    <button type="button" class="mrd-topbar-close" id="mrd-exit" aria-label="<?= _('Schließen') ?>" title="<?= _('Zurück / Schließen') ?>">×</button>
+    <div class="mrd-topbar-end">
+        <img class="mrd-logo" src="<?= htmlReady($logo_url) ?>" alt="<?= _('Universität Augsburg — Medizinische Fakultät') ?>">
+        <? if (!empty($kiosk_booking_enabled)): ?>
+            <a class="mrd-temp-book" href="<?= htmlReady($book_url) ?>" title="<?= _('Stundenplanänderungen haben immer Vorrang') ?>">
+                <span class="mrd-temp-book-label"><?= _('BUCHEN') ?></span>
+                <span class="mrd-temp-book-tip" role="tooltip"><?= _('Stundenplanänderungen haben immer Vorrang') ?></span>
+            </a>
+        <? endif ?>
+        <button type="button" class="mrd-topbar-close" id="mrd-exit" aria-label="<?= _('Schließen') ?>" title="<?= _('Zurück / Schließen') ?>">×</button>
+    </div>
 </header>
 
 <section class="mrd-calendar" aria-label="<?= _('Wochenbelegung') ?>">
@@ -71,7 +69,10 @@
             <? foreach ($grid['columns'] as $column): ?>
                 <div class="mrd-grid-dayhead<?= ($column['date'] ?? '') === $kiosk_today ? ' mrd-grid-dayhead-today' : '' ?>"
                      data-date="<?= htmlReady($column['date']) ?>">
-                    <span class="mrd-grid-dayname"><?= htmlReady($column['label']) ?></span>
+                    <span class="mrd-grid-dayname">
+                        <span class="mrd-day-full"><?= htmlReady($column['label']) ?></span>
+                        <span class="mrd-day-short"><?= htmlReady($column['short'] ?? '') ?></span>
+                    </span>
                     <span class="mrd-grid-daydate"><?= htmlReady($column['sublabel']) ?></span>
                 </div>
             <? endforeach ?>
@@ -106,7 +107,7 @@
                                 <article class="mrd-event mrd-event-<?= htmlReady($event['type']) ?><?= !empty($event['current']) ? ' mrd-event-current' : '' ?> <?= htmlReady($event['module'] ?? \MosesConnector\RoomDisplay\RoomScheduleService::moduleCssClass((string) ($event['title'] ?? ''))) ?>"
                                          role="button"
                                          tabindex="0"
-                                         style="--mrd-top: <?= (int) $event['top'] ?>; --mrd-span: <?= (int) $event['span'] ?>;"
+                                         style="--mrd-top: <?= (int) $event['top'] ?>; --mrd-span: <?= (int) $event['span'] ?>; --mrd-hue: <?= (int) ($event['hue'] ?? 270) ?>;"
                                          data-detail="<?= htmlReady(json_encode($event['detail'] ?? [], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT)) ?>"
                                          data-ics-url="<?= htmlReady($event['ics_url'] ?? '') ?>">
                                     <span class="mrd-event-title"><?= htmlReady($event['title']) ?></span>
@@ -149,6 +150,7 @@
                 </section>
 
                 <p class="mrd-modal-countdown" id="mrd-modal-countdown" aria-live="polite"></p>
+                <a class="mrd-btn mrd-modal-cancel" id="mrd-modal-cancel" hidden><?= _('Stornieren') ?></a>
             </div>
 
             <aside class="mrd-modal-side">

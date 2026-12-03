@@ -251,7 +251,45 @@
         insertText(transformChar(key));
     }
 
+    function isPhone() {
+        const ua = navigator.userAgent || '';
+        if (/iPhone|iPod|Windows Phone|IEMobile|BlackBerry|Opera Mini/i.test(ua)) {
+            return true;
+        }
+        if (/Android/i.test(ua) && /Mobile/i.test(ua)) {
+            return true;
+        }
+        const shortSide = Math.min(window.screen.width || 0, window.screen.height || 0);
+        return window.matchMedia('(pointer: coarse)').matches && shortSide > 0 && shortSide <= 520;
+    }
+
+    function enableNativeKeyboard() {
+        document.querySelectorAll('[data-vk]').forEach(function (input) {
+            input.removeAttribute('readonly');
+            const kind = input.dataset.vk || 'text';
+            if (kind === 'email') {
+                input.setAttribute('inputmode', 'email');
+                input.setAttribute('autocomplete', 'email');
+            } else if (kind === 'phone') {
+                input.setAttribute('inputmode', 'tel');
+                input.setAttribute('autocomplete', 'tel');
+            } else {
+                input.setAttribute('inputmode', 'text');
+                input.setAttribute('autocomplete', 'off');
+            }
+        });
+    }
+
+    function hasHardwareKeyboard() {
+        return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    }
+
     function bindInputs() {
+        if (isPhone() || hasHardwareKeyboard()) {
+            enableNativeKeyboard();
+            return;
+        }
+
         document.querySelectorAll('[data-vk]').forEach(function (input) {
             input.setAttribute('readonly', 'readonly');
             input.setAttribute('autocomplete', 'off');
